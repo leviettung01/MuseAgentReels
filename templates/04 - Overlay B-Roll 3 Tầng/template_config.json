@@ -1,0 +1,95 @@
+{
+  "code": "04",
+  "id": "overlay_broll_3tang",
+  "folder_name": "04 - Overlay B-Roll 3 Tầng",
+  "name": "04 - Overlay B-Roll 3 Tầng Pro",
+  "subtitle": "KOC Nói Chuyên Gia + Lớp Phủ B-Roll 3 Tầng (Triệu Chứng • Nguyên Liệu • SP Thật) • Chống Che Mặt KOC & Lộ Mặt Người Khác • Sub CapCut Pro",
+  "badge": "04 • OVERLAY 3 TẦNG PRO",
+  "category": "Đa ngành (Sức khỏe, Làm đẹp & Gia dụng)",
+  "description": "Template 04 chuẩn hóa trọn vẹn dạng video Overlay B-Roll 3 Tầng chuẩn CapCut Affiliate (Standard #19 + #20): KOC AI ngồi chuyên gia nói liền mạch kết hợp 6–8 nhịp B-Roll bo góc viền trắng đổ bóng mềm đồng bộ theo từng câu thoại (Tầng 1 Triệu chứng/Nỗi đau → Tầng 2 Nguyên liệu/Thảo mộc/Chất liệu → Tầng 3 Video quay thật sản phẩm). Tích hợp sẵn bộ lọc OpenCV YuNet chạy offline 0đ: (1) Tải 6–10 video từ ChoCode TikTok API rồi cắt nhiều đoạn 0% lộ mặt người khác & tự crop sạch chữ, xoay vòng phân bổ khác nhau cho 3–5 video cùng sản phẩm không bị trùng lặp; (2) Tự đo vị trí cằm nhân vật đang nói để khóa khung B-Roll TUYỆT ĐỐI không che mặt/cằm KOC, không che thẻ comment và không che phụ đề Karaoke CapCut chuyên nghiệp.",
+  "demo_video_path": "demo.mp4",
+  "preferred_character_keys": [
+    "nv1",
+    "nv5",
+    "nv6",
+    "nv2",
+    "nv3"
+  ],
+  "scenes_per_video": 4,
+  "scene_duration_sec": 10,
+  "video_aspect": "9:16",
+  "video_resolution": "1080p • 30 FPS",
+  "continuity_mode": "anchor_locked",
+  "playback_speed": 1.04,
+  "trim_scene_silence": true,
+  "max_internal_pause_sec": 0.44,
+  "smooth_transitions": false,
+  "voice_clone_unify": true,
+  "voice_clone_f0": true,
+  "voice_clone_steps": 24,
+  "voice_clone_cfg_rate": 0.55,
+  "has_subtitles": true,
+  "default_subtitle": "SUB-002",
+  "overlay_layout": "none",
+  "enable_comment_card": false,
+  "enable_health_disclaimer": false,
+  "broll_overlay": {
+    "enabled": true,
+    "avoid_speaker_face": true,
+    "avoid_other_person_face": true,
+    "card_w": 680,
+    "card_h": 560,
+    "radius": 34,
+    "shadow_pad": 28,
+    "fade_sec": 0.25,
+    "min_chin_clearance": 68,
+    "min_sub_clearance": 68,
+    "beats_per_video": 7,
+    "research_source": "chocode_only",
+    "target_research_videos": 8,
+    "product_video_quota": 5,
+    "symptom_video_quota": 2,
+    "ingredient_video_quota": 2
+  },
+  "tags": [
+    "04",
+    "Overlay B-Roll 3 Tầng",
+    "Chống Che Mặt KOC",
+    "0% Lộ Mặt Người Khác",
+    "6-10 Nguồn Chống Trùng",
+    "Sạch Policy TikTok",
+    "Sub CapCut Karaoke"
+  ],
+  "highlights": [
+    "Ghép 6–8 nhịp B-Roll động 3 tầng (Triệu chứng → Nguyên liệu → Sản phẩm thật) bo góc 34px, viền trắng 5px, đổ bóng mềm, tắt 100% âm gốc",
+    "Khóa an toàn mặt nhân vật đang nói (Speaker Face-Safe): tự đo tọa độ cằm KOC qua OpenCV, luôn chừa >= 68px dưới cằm và >= 68px trên phụ đề",
+    "Lọc offline 0đ bằng OpenCV YuNet: tải 6–10 video từ ChoCode TikTok API, lọc sạch đoạn 0% mặt người khác, tự crop vùng giữa sạch chữ và xoay vòng không trùng giữa 3–5 video cùng SP",
+    "Bật sẵn phụ đề Karaoke CapCut chuyên nghiệp (SUB-002) tự ngắt gọn 4–6 từ/nhịp + thanh kích thước thực tế (Standard #20) sạch 100% chính sách TikTok Shop"
+  ],
+  "scene_breakdown": [
+    {
+      "scene": 1,
+      "title": "Cảnh 1 (0–10s) — Hook Nỗi Đau / Đọc Comment + Tầng 1 Triệu Chứng",
+      "purpose": "Mở đầu bằng câu Hook triệu chứng sát sườn (hoặc đọc nguyên văn thẻ Comment 0–5.5s theo 3 nhịp chuẩn). Nếu không có Comment Card, bật B-Roll Tầng 1 minh họa triệu chứng (sạch mặt người, sạch Policy) từ 1.2s; nếu có Comment Card, đợi sau 5.65s mới bật B-Roll.",
+      "camera": "Trung cận ngang ngực, khuôn mặt KOC ở nửa trên khung hình thoáng sạch, chừa không gian dưới cằm từ y >= 820 cho thẻ B-Roll"
+    },
+    {
+      "scene": 2,
+      "title": "Cảnh 2 (10–20s) — Giải Pháp & Tầng 2 Nguyên Liệu / Thảo Mộc / Chất Liệu",
+      "purpose": "Giới thiệu sản phẩm + phân tích 2–3 thành phần/chất liệu chủ lực; đồng bộ 2–3 nhịp B-Roll Tầng 2 cận cảnh thảo mộc, lá, hoa, chất liệu thật sắc nét (mỗi nhịp 2.0–2.8s).",
+      "camera": "KOC giữ sản phẩm chuẩn tỷ lệ 1:1, tay rảnh ra hiệu nhẹ; B-Roll hiện mượt dưới cằm tuyệt đối không che mặt"
+    },
+    {
+      "scene": 3,
+      "title": "Cảnh 3 (20–30s) — Tầng 3 Video Sản Phẩm Thật (Mở Hộp • Vỉ/Viên • Bảng Thành Phần)",
+      "purpose": "Cắt ghép 2–3 nhịp ngắn (1.8–2.8s) từ pool 6–10 video thật của sản phẩm trên TikTok (hoặc ảnh PDP chạy Ken Burns): cận tay mở hộp, lấy vỉ/viên, soi bảng thông số, cầm dùng thực tế — 0% lộ mặt creator khác.",
+      "camera": "KOC nói giọng trầm ấm chắc chắn, xoay vòng nguồn clip khác nhau giữa các biến thể video V1–V5"
+    },
+    {
+      "scene": 4,
+      "title": "Cảnh 4 (30–40s) — Liều Dùng / Cách Dùng + Tắt B-Roll Chốt Mềm Góc Trái",
+      "purpose": "Chốt gọn cách dùng/độ dôi theo ngày; tắt hoàn toàn B-Roll ở 3.5–5 giây cuối để KOC giao tiếp trực diện 100% với camera, cười ấm áp và chỉ nhẹ góc trái màn hình.",
+      "camera": "Không còn B-Roll ở 3.5s cuối; phụ đề CapCut + thanh kích thước thực tế rõ nét sát đáy"
+    }
+  ]
+}

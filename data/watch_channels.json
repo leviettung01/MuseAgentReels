@@ -1,0 +1,79 @@
+{
+  "daumegym31": {
+    "username": "daumegym31",
+    "created_at": 1796951384,
+    "last_checked_at": 1797074059,
+    "videos_per_new_post": 3,
+    "template_strategy": "3_distinct_incl_channel_clone",
+    "seen_aweme_ids": [
+      "7714567240179272981",
+      "7715125316892560660",
+      "7715325095845039380",
+      "7715858542405651732",
+      "7715873523205491989",
+      "7716231921293905173",
+      "7716603178011151637",
+      "7716967467368697109",
+      "7716990788034563349",
+      "7717721943780101397",
+      "7717914617036459284",
+      "7717980190873275669",
+      "7718001017010294017",
+      "7718092395178462485"
+    ],
+    "latest_aweme_id": "7718092395178462485",
+    "latest_create_time": 1797008432,
+    "latest_desc": "#tiktokshop1212 #saletochotnam #miengdanchan #xuhuong1212",
+    "latest_views": 7839
+  },
+  "ongchukhotinh2026": {
+    "username": "ongchukhotinh2026",
+    "created_at": 1796952090,
+    "last_checked_at": 1797074068,
+    "videos_per_new_post": 3,
+    "template_strategy": "3_distinct_incl_channel_clone",
+    "seen_aweme_ids": [
+      "7717488941716344084",
+      "7717490412944002310",
+      "7717490520892771604",
+      "7717573813260520725",
+      "7717573927119228181",
+      "7717595281692396820",
+      "7717844697363844353",
+      "7717844703844027669",
+      "7717844708931816724",
+      "7717844779383426310",
+      "7718207664043478293",
+      "7718207818037284116",
+      "7718207953995582721",
+      "7718208176419622165"
+    ],
+    "latest_aweme_id": "7718208176419622165",
+    "latest_create_time": 1797035390,
+    "latest_desc": "#fodtalent #omega3 #dauca #vitamin",
+    "latest_views": 1
+  },
+  "truongdoithuong6688": {
+    "username": "truongdoithuong6688",
+    "created_at": 1796953090,
+    "last_checked_at": 1797074079,
+    "videos_per_new_post": 3,
+    "template_strategy": "3_distinct_incl_channel_clone",
+    "seen_aweme_ids": [
+      "7717528940134288646",
+      "7717528864397790516",
+      "7717528799042211078",
+      "7717528799566433537",
+      "7717528774195023156",
+      "7717528699809172743",
+      "7717528651129965876",
+      "7717528433756032262",
+      "7717528474696600833",
+      "7717521147751025926"
+    ],
+    "latest_aweme_id": "7717528940134288646",
+    "latest_create_time": 1796877242,
+    "latest_desc": "",
+    "latest_views": 266
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "code": "020",
+  "id": "chuyen_gia_thu_thi",
+  "name": "020 - Chuyên Gia Thủ Thỉ 4 Phần Liền Mạch",
+  "category": "Mỹ phẩm & Sức khỏe",
+  "scenes_per_video": 4,
+  "scene_duration_sec": 10,
+  "video_aspect": "9:16",
+  "overlay_layout": "top_left_compact",
+  "has_subtitles": true,
+  "enable_health_disclaimer": false,
+  "playback_speed": 1.22,
+  "trim_scene_silence": true,
+  "max_internal_pause_sec": 0.28
+}

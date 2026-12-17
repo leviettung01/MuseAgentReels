@@ -1,0 +1,35 @@
+{
+  "manifest_version": 3,
+  "name": "Muse Auto Upload — Facebook Reels Worker",
+  "version": "1.4.1",
+  "description": "Kết nối cục bộ với Muse Agent Studio (127.0.0.1:18630) để quét Fanpage, tự động đăng Facebook Reels và comment link Affiliate 100% bằng thao tác trình duyệt thật (KHÔNG dùng Graph API).",
+  "permissions": [
+    "tabs",
+    "scripting",
+    "storage",
+    "alarms"
+  ],
+  "host_permissions": [
+    "http://127.0.0.1:18630/*",
+    "http://localhost:18630/*",
+    "https://www.facebook.com/*",
+    "https://business.facebook.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Muse Auto Upload — Reels Worker",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

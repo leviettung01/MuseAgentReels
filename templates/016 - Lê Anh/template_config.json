@@ -1,0 +1,137 @@
+{
+  "code": "016",
+  "id": "le_anh",
+  "folder_name": "016 - Lê Anh",
+  "name": "016 - Lê Anh",
+  "subtitle": "Sườn Dạng 6 Thách Đố • 4 phần (190–200 ký tự/phần) • Văn phong nông dân chân chất",
+  "badge": "016 • DẠNG 6 LÊ ANH",
+  "category": "Sức khỏe & Làm đẹp",
+  "description": "Template kịch bản 016 - Lê Anh (Sườn Dạng 6 + Chuẩn TikTok Affiliate): Xưng em gọi các bác, văn phong mộc mạc chân chất kiểu nông dân, chia nhiều câu ngắn liệt kê dồn dập vấn đề sinh hoạt chung (không nêu nghề nghiệp hẹp). 4 phần 190–200 ký tự/phần không lặp ý: (1) Em đố bác nào... liệt kê vấn đề & chốt ưng ý; (2) Thành phần chính bình dân hỗ trợ Phần 1; (3) Trải nghiệm thực tế, tiện lợi & tiết kiệm (không lặp 'Nên bác nào...'); (4) Nên bác nào hay gặp tình trạng... dùng ngay, bấm giỏ hàng trái vì hôm nay giá tốt, mai giá đổi.",
+  "default_videos_per_character": 1,
+  "preferred_character_keys": [
+    "nv1",
+    "nv2",
+    "nv3",
+    "nv4"
+  ],
+  "character_assignment_rule": "distinct_character_and_outfit_per_product",
+  "one_character_per_product": true,
+  "only_preferred_characters": false,
+  "scenes_per_video": 4,
+  "scene_duration_sec": 10,
+  "video_aspect": "9:16",
+  "image_resolution": "2K (1536x2752)",
+  "video_resolution": "1080p • 30 FPS",
+  "skip_thumbnail": true,
+  "use_first_frame_i2v": true,
+  "use_ai_script": true,
+  "enable_comment_hook": false,
+  "postprocess_speech_continuity": true,
+  "max_internal_pause_sec": 0.16,
+  "speech_tempo": 1.0,
+  "playback_speed": 1.0,
+  "trim_scene_silence": true,
+  "overlay_layout": "top_left_compact",
+  "overlay_box_size": 310,
+  "enable_health_disclaimer": true,
+  "randomize_health_disclaimer": true,
+  "health_disclaimer_text": "Tác dụng trải nghiệm sản phẩm là của chính tôi.\nKết quả với mỗi người dùng có thể khác nhau.",
+  "health_disclaimer_pool": [
+    "Tác dụng trải nghiệm sản phẩm là của chính tôi.\nKết quả với mỗi người dùng có thể khác nhau.",
+    "Trải nghiệm thực tế từ cá nhân người dùng.\nKết quả nhanh hay chậm tùy cơ địa mỗi người.",
+    "Chia sẻ dựa trên cảm nhận cá nhân và thông tin bao bì.\nHiệu quả tùy thuộc vào cơ địa của mỗi người."
+  ],
+  "has_subtitles": true,
+  "tags": [
+    "016 - Lê Anh",
+    "Dạng 6 Thách Đố",
+    "190–200 ký tự / phần",
+    "Tươi nghiêm túc & Cắt nhanh",
+    "Chuẩn Policy TikTok Shop"
+  ],
+  "script_structure": {
+    "parts_count": 4,
+    "target_chars_per_part": 195,
+    "char_range_per_part": [
+      190,
+      200
+    ],
+    "max_chars_per_part": 200,
+    "addressing": "em / các bác / anh chị",
+    "tone": "Mộc mạc, chân chất kiểu nông dân, gần gũi, dễ nghe; câu ngắn liệt kê dồn dập; thần thái tươi tắn nhưng nghiêm túc, nói rõ ràng dứt khoát",
+    "broad_targeting_rule": "Tuyệt đối không nêu nghề nghiệp cụ thể (dân công sở, mẹ bỉm, chạy xe...); chỉ gọi chung theo tình trạng và thói quen sinh hoạt (bác nào hay ra nắng, bác nào bận rộn, bác nào hay thức khuya...)",
+    "forbidden_words": [
+      "bệnh",
+      "bệnh lý",
+      "bệnh tật",
+      "điều trị",
+      "chữa trị",
+      "chữa khỏi",
+      "đặc trị",
+      "khỏi hẳn",
+      "thuốc",
+      "cam kết",
+      "tuyệt đối",
+      "100%",
+      "dứt điểm",
+      "trị dứt điểm",
+      "nhất",
+      "số 1",
+      "tốt nhất",
+      "rẻ nhất",
+      "vĩnh viễn",
+      "ép giá",
+      "công dụng thần kỳ",
+      "freeship",
+      "giỏ hàng vàng"
+    ],
+    "parts": [
+      {
+        "part": 1,
+        "title": "Mở đầu thách đố giữ chân 2–3s đầu (190–200 ký tự)",
+        "rule": "Mở đầu bằng câu thách đố 'Em đố bác nào...', vào thẳng vấn đề không rào đón, chia câu ngắn liệt kê dồn dập nhiều tình trạng khó chịu phổ biến, chốt lại là dùng sản phẩm này sẽ thấy ưng ý hoặc thay đổi rõ rệt."
+      },
+      {
+        "part": 2,
+        "title": "Thành phần chính bình dân hỗ trợ Phần 1 (190–200 ký tự)",
+        "rule": "Nêu bật các thành phần chính của sản phẩm bằng từ ngữ bình dân dễ hiểu, nhấn mạnh từng thành phần đó hỗ trợ tốt cho các vấn đề khó chịu đã nêu ở Phần 1 (không lặp ý Phần 1)."
+      },
+      {
+        "part": 3,
+        "title": "Trải nghiệm thực tế, tiện lợi & tiết kiệm (190–200 ký tự)",
+        "rule": "Tập trung hẳn vào trải nghiệm thực tế, sự tiện lợi và tiết kiệm khi dùng hằng ngày (dùng êm ái, tiết kiệm thời gian, dung tích/quy cách dùng được lâu...), tuyệt đối KHÔNG lặp lại câu 'Nên bác nào...' của Phần 4."
+      },
+      {
+        "part": 4,
+        "title": "Lời khuyên 'Nên bác nào...' & Chốt giỏ hàng giá đổi (190–200 ký tự)",
+        "rule": "Mở đầu bằng 'Nên bác nào hay gặp tình trạng...' thì dùng ngay đi các bác nhé, sau đó kêu gọi bấm vào giỏ hàng bên tay trái xem chi tiết, nhấn mạnh hôm nay giá đang rất tốt, đến ngày mai giá thay đổi."
+      }
+    ]
+  },
+  "scene_breakdown": [
+    {
+      "scene": 1,
+      "title": "Phần 1 (0–10s): Mở đầu 'Em đố bác nào...' (190–200 ký tự)",
+      "purpose": "2–3s đầu thách đố 'Em đố bác nào...', liệt kê dồn dập tình trạng khó chịu sinh hoạt và chốt dùng sản phẩm sẽ thấy ưng ý/thay đổi rõ rệt.",
+      "camera": "Medium close-up cầm sản phẩm ngang ngực, thần thái tươi tắn rạng rỡ, phấn khởi, giàu năng lượng (không nhăn mày, không cười thành tiếng), nói rõ ràng dứt khoát rồi dứt câu chuyển cảnh luôn."
+    },
+    {
+      "scene": 2,
+      "title": "Phần 2 (10–20s): Thành phần chính bình dân (190–200 ký tự)",
+      "purpose": "Nêu các thành phần chính bằng lời dễ hiểu, chỉ rõ từng thành phần hỗ trợ tốt cho các vấn đề nêu ở Phần 1.",
+      "camera": "Đưa nhẹ sản phẩm rõ nhãn về ống kính, đếm nhịp tự nhiên, biểu cảm phấn khởi rạng rỡ, giàu năng lượng dứt khoát và chuyển cảnh ngay khi dứt chữ."
+    },
+    {
+      "scene": 3,
+      "title": "Phần 3 (20–30s): Trải nghiệm thực tế & Tiết kiệm (190–200 ký tự)",
+      "purpose": "Tập trung cảm giác dùng êm ái, tiện lợi, tiết kiệm thời gian và dùng được lâu (tuyệt đối không dùng 'Nên bác nào...').",
+      "camera": "Thao tác thực tế sản phẩm trên tay, giữ ánh mắt sáng lôi cuốn, phấn khởi tràn đầy năng lượng, dứt câu cắt cảnh ngay."
+    },
+    {
+      "scene": 4,
+      "title": "Phần 4 (30–40s): 'Nên bác nào hay gặp...' & Giỏ trái (190–200 ký tự)",
+      "purpose": "Mở bằng 'Nên bác nào hay gặp tình trạng...' dùng ngay đi các bác nhé, mời bấm giỏ hàng bên tay trái vì hôm nay giá tốt, mai giá đổi.",
+      "camera": "Thần thái tươi tắn rạng rỡ, phấn khởi, giàu năng lượng & cuốn hút (không nhăn mày, không cau có, không cười thành tiếng), chỉ dứt khoát về góc trái màn hình rồi dứt câu chuyển cảnh luôn."
+    }
+  ]
+}

@@ -1,0 +1,124 @@
+{
+  "code": "021",
+  "id": "gia_dung_thuc_chien",
+  "folder_name": "Gia dụng",
+  "name": "Gia dụng",
+  "subtitle": "Hệ Thống 19 Video Mẫu Thực Chiến • 10 Hook Chuyển Đổi • 7 Archetype Góc Máy & Thao Tác Mọi Ngành Gia Dụng",
+  "badge": "021 • GIA DỤNG PRO",
+  "category": "Gia dụng",
+  "description": "Bộ Template Gia dụng chuyên nghiệp đúc kết toàn diện từ 19 video mẫu thắng lớn trên TikTok Shop (phụ kiện bếp, vòi xoay, giá kệ inox, thau rổ bát đĩa, quạt & điện gia dụng, giá phơi gấp gọn, rèm cửa & tranh dán tường, dép đúc & phụ kiện, khăn ướt & tiêu hao nhà cửa). Tự động nhận diện 7 nhóm sản phẩm để chọn đúng bối cảnh, góc camera (cận bàn đen, bàn gỗ gia đình, toàn cảnh phòng khách sofa, góc rộng toàn thân sàn gỗ, đứng cạnh tường/cửa sổ thực tế, tiền cảnh xóa phông), chuyển động đẩy cận Macro thao tác thật 1:1 và xoay vòng 10 mẫu Hook + 4 mẫu Chốt Deal chống trùng lặp kịch bản.",
+  "default_videos_per_character": 1,
+  "preferred_character_keys": [
+    "nv1",
+    "nv2",
+    "nv3",
+    "nv4"
+  ],
+  "scenes_per_video": 4,
+  "scene_duration_sec": 10,
+  "video_aspect": "9:16",
+  "video_resolution": "1080p • 30 FPS",
+  "continuity_mode": "anchor_locked",
+  "playback_speed": 1.22,
+  "trim_scene_silence": true,
+  "max_internal_pause_sec": 0.28,
+  "overlay_layout": "top_left_compact",
+  "overlay_box_size": 300,
+  "enable_comment_hook": false,
+  "enable_health_disclaimer": false,
+  "has_subtitles": true,
+  "tags": [
+    "Gia dụng đa năng",
+    "10 Hook thực chiến",
+    "7 Góc máy theo SP",
+    "Chống trùng lặp kịch bản",
+    "100% viết số bằng chữ"
+  ],
+  "product_archetypes": [
+    {
+      "key": "tabletop_hand_tool",
+      "name": "A. Phụ kiện bếp & Dụng cụ cầm tay (Vòi nước, giá dao inox, kéo, khóa, bình giữ nhiệt)",
+      "setting": "Bàn đen phẳng hiện đại, hậu cảnh gian bếp/kệ gia dụng mờ nhẹ",
+      "camera": "Locked Tripod ngang ngực-mắt 9:16 + Cảnh 3 đẩy cận Hand-Driven Macro 15-18cm bấm nút/chỉ mối hàn"
+    },
+    {
+      "key": "combo_stack_tabletop",
+      "name": "B. Thau rổ, Bát đĩa, Hộp thực phẩm & Đồ bàn ăn/bày lễ (Combo rổ chậu, đĩa thuyền, bộ nồi)",
+      "setting": "Bàn gỗ mộc ấm cúng, hậu cảnh phòng ăn/rèm ấm gia đình",
+      "camera": "Trung cảnh ngang bụng-đầu chúc nhẹ 5° ôm trọn bộ/chồng SP + Cảnh 3 nâng cận khoe lòng sâu & đế vững"
+    },
+    {
+      "key": "floor_appliance_living",
+      "name": "C. Thiết bị điện & Đồ phòng khách (Quạt cây, máy hút bụi, cây lau, nồi chiên, đèn xoay decor)",
+      "setting": "Phòng khách hiện đại có sofa, thảm sàn sạch, đèn decor ấm",
+      "camera": "Trung-rộng toàn cảnh thấy trọn dáng đứng 1:1 cạnh nhân vật + Cảnh 2-3 đẩy máy trung-cận bảng LED/cánh/remote"
+    },
+    {
+      "key": "standing_rack_furniture",
+      "name": "D. Giá phơi, Kệ tầng, Thang gấp & Nội thất gấp gọn (Giá phơi chữ X bánh xe, kệ đa năng)",
+      "setting": "Phòng thoáng sàn gỗ sáng / khu ban công gia đình sạch đẹp",
+      "camera": "Góc rộng toàn thân 9:16 từ sàn tới đỉnh khung 1:1 + Cảnh 3 đẩy trung-cận khớp gập & ống thép không gỉ"
+    },
+    {
+      "key": "wall_curtain_decor",
+      "name": "E. Rèm cửa, Tranh dán tường & Decor không gian (Rèm gấm 3 lớp, tranh lụa, kệ dán không khoan)",
+      "setting": "Đứng trực tiếp cạnh khung cửa sổ / mảng tường đã lắp/dán phẳng sản phẩm thực tế",
+      "camera": "Góc trung-rộng nghiêng 15° thấy cả người và toàn bộ rèm/tranh + Cảnh 2-3 cận cảnh vê mép vải/lớp keo dán"
+    },
+    {
+      "key": "flexible_footwear_wearable",
+      "name": "F. Giày dép EVA, Đồ dẻo đàn hồi & Phụ kiện tinh xảo (Dép đúc nguyên khối, đồng hồ, phụ kiện)",
+      "setting": "Bàn trưng bày studio ánh sáng nét căng, hậu cảnh gỗ/cây xanh ấm",
+      "camera": "Tiền cảnh xóa phông f/2.0 (1 chiếc đặt bàn + 1 chiếc nâng sát ống kính 18-20cm uốn dẻo & lật thẳng mặt đế)"
+    },
+    {
+      "key": "consumable_wipe_household",
+      "name": "G. Đồ tiêu hao, Khăn ướt, Vệ sinh & Khử mùi nhà cửa (Combo khăn lau, nước giặt, thảo mộc)",
+      "setting": "Bàn trưng bày gia đình xếp chồng combo đầy đặn ngay tiền cảnh",
+      "camera": "Trung-cận ngang ngực + Cảnh 2-3 đưa mẫu rút thử/kéo căng ngang trước ống kính kiểm chứng độ dai dày"
+    }
+  ],
+  "script_structure": {
+    "parts_count": 4,
+    "words_per_part": [
+      31,
+      35
+    ],
+    "addressing": "em / các bác / các bác nhà mình / anh chị",
+    "tone": "Giọng review gia dụng thực chiến tươi sáng, giàu năng lượng, dứt khoát, tròn vành rõ chữ tốc độ 1.0x (không nói vội, không nuốt chữ, khớp 100% khẩu hình); thần thái tự tin tỉnh táo KHÔNG cười nhe răng, KHÔNG cười thành tiếng; dứt câu chuyển cảnh gọn.",
+    "hook_variants": [
+      "Hook 1 — Phản đòn bình luận thách giá mua mười cái",
+      "Hook 2 — Giải thích lệch giá 'Tùy từng tài khoản mới có mã trợ giá'",
+      "Hook 3 — Đếm ngược bậc thang giá 'Đừng có mua!' (3x -> 2x -> 1.5x -> Giá kênh)",
+      "Hook 4 — Đếm tăng số lượng combo 'Cũng đừng mua!' (So giá lẻ vs trọn bộ)",
+      "Hook 5 — Đếm trực diện từng món trên tay & Gộp trọn bộ hời",
+      "Hook 6 — Neo giá mồi chợ truyền thống nhanh hỏng vs Mã cao cấp dày dặn",
+      "Hook 7 — Độ bền truyền đời 'Dùng bền bỉ hàng chục năm không hỏng'",
+      "Hook 8 — Chấm dứt nỗi bực mình sinh hoạt hàng ngày ('Từ nay không còn lo...')",
+      "Hook 9 — Thay thế giải pháp tiền triệu tốn kém / không cần khoan đục",
+      "Hook 10 — Duy nhất hôm nay / Sàn trợ giá trực tiếp số lượng có hạn"
+    ],
+    "parts": [
+      {
+        "part": 1,
+        "title": "Phần 1 (0–10s): 1 trong 10 Hook Thực Chiến + Khoe Diện Mạo Sản Phẩm Thật 1:1 & Chỉ Giỏ Góc Trái",
+        "rule": "Chọn Hook khớp nhất với đặc tính sản phẩm (hoặc xoay vòng chống lặp), khoe ngay sản phẩm thật 1:1 đã bóc hộp đúng bối cảnh sử dụng và hướng người xem kiểm tra mã trợ giá ở giỏ góc trái."
+      },
+      {
+        "part": 2,
+        "title": "Phần 2 (10–20s): Chất Liệu Cốt Lõi / Độ Bền Thực Tế + So Sánh Giá Hoặc Giải Pháp Cũ Bất Tiện",
+        "rule": "Bóc tách chất liệu thật (inox không gỉ, nhựa EVA nguyên khối, vải gấm ba lớp, lõi đồng, vải không dệt...) đặt cạnh giá ngoài tiệm hoặc cách làm truyền thống tốn công, kèm thao tác tay trực tiếp trên sản phẩm."
+      },
+      {
+        "part": 3,
+        "title": "Phần 3 (20–30s): Cận Cảnh Macro / Thao Tác Kiểm Chứng Công Năng Đặc Trưng Từng Nhóm Gia Dụng",
+        "rule": "Đẩy cận chi tiết hoặc thao tác trực quan đúng ngành hàng: bấm nút/gạt cần, nhấc tách lòng rổ-chậu, bật cấp gió/remote, kéo giãn-gấp phẳng giá kệ, vê vải-dán tường không khoan, uốn dẻo-lật đế chống trượt, hoặc kéo thử độ dai dày."
+      },
+      {
+        "part": 4,
+        "title": "Phần 4 (30–40s): 4 Biến Thể Chốt Deal Tùy Tài Khoản + Lưu Ý Giá Chỉ Trong Hôm Nay & Bấm Góc Trái",
+        "rule": "Nhắc lại mức trợ giá chưa tới [mốc giá] tùy tài khoản, giơ ngón trỏ lưu ý rõ 'giá ưu đãi chỉ diễn ra trong ngày hôm nay và sẽ thay đổi khi kết thúc chương trình', chỉ dứt khoát xuống giỏ góc trái chốt đơn."
+      }
+    ]
+  }
+}

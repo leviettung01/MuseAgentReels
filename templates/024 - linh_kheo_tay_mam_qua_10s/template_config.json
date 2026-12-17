@@ -1,0 +1,117 @@
+{
+  "code": "024",
+  "id": "linh_kheo_tay_mam_qua_10s",
+  "is_custom": true,
+  "name": "Linh Khéo Tay — Mâm quả cận tay 10s",
+  "subtitle": "1 cảnh 10s dọc 9:16 (1080x1920 30fps) • Cận tay chính diện hơi cao • Khóa vật lý • Đồng bộ voice linh_kheo_tay_voice_v1",
+  "badge": "LINH KHÉO TAY • 10S POV",
+  "description": "Template POV cận tay không nhân vật: nghiên cứu ảnh đế/tem Shopee + mẫu mâm thật, khóa sản phẩm bằng ref, 1 cảnh 10s chỉ hai tay, dán tem Phúc/Lộc/Tài/Tết, voice đồng bộ, affiliate caption/comment.",
+  "category": "Thủ công & Đời sống (POV Cận Tay)",
+  "channel_name": "Linh Khéo Tay",
+  "continuity_mode": "anchor_locked",
+  "overlay_layout": "none",
+  "default_character_id": "",
+  "anchor_prompt_template": "Photorealistic premium 9:16 vertical tabletop still for '{topic}', static slightly elevated front-POV (~45 degrees), dark wooden table, soft window daylight, elegant Vietnamese Tet home altar softly blurred behind. Use the attached real references in order: finished five-fruit tray composition, the exact Shopee hero product, and the exact Phúc/Lộc/Tài/Tết fruit sticker. The exact hero product (tray base or sticker set) is centered and clearly visible, empty and ready to arrange; fresh bananas, pomelo, oranges, apples, grapes and small pink flowers are separated neatly around it; one unused red-gold calligraphy sticker lies flat beside the tray. Only elegant forearms/hands with cream-white ruffled sleeves and a thin gold bracelet enter from both sides holding the first base piece. Preserve the hero product's exact shape, color, material and proportions from its reference; do not redesign it. No face, no torso, no shop logo, no price card, no watermark, no overlay text. The only readable text allowed is the correct calligraphy on the real sticker.",
+  "scene_prompt_template": "[PRODUCTION_CONTEXT] HARD POV SETTING: Generate ONE vertical 9:16 exactly 10-second photorealistic image-to-video clip using attached Anchor as exact first frame. LOCKED TABLETOP FRAMING entire 10 seconds, camera fixed looking DOWN 40-45 degrees, never tilts up, never zooms out, never reveals room/person. NO PERSON EXISTS: no presenter, face, head, torso, shoulders, body, lip-sync. ONLY exactly two female hands/forearms with cream ruffled cuffs cropped by frame edges. Timeline 0-1 base, 1-3 pomelo, 3-6 arrange fruit, 6-8 apply correct sticker, 8-10 withdraw hero shot. Strict physics, no overlay/logo/UI/watermark. OFF-CAMERA VOICEOVER ONLY {voice}",
+  "video_resolution": "1080x1920 • 30 FPS",
+  "video_aspect": "9:16",
+  "scenes_per_video": 1,
+  "scene_duration_sec": 10,
+  "needs_character": false,
+  "needs_product": false,
+  "preserve_prompt": true,
+  "has_subtitles": false,
+  "trim_scene_silence": false,
+  "playback_speed": 1.0,
+  "tags": [
+    "Linh Khéo Tay",
+    "POV Cận Tay",
+    "10s Chuẩn",
+    "Khóa Vật Lý",
+    "Voice Đồng Bộ"
+  ],
+  "highlights": [
+    "Nghiên cứu Shopee trước khi tạo: đế mâm, tem Phúc/Lộc/Tài/Tết và mẫu mâm thật làm ref khóa cứng.",
+    "Một video bán một sản phẩm chính; caption + comment ghim gắn affiliate_url của chủ kênh.",
+    "Đúng 1 cảnh 10s, 1080x1920, trim_scene_silence=false, playback_speed=1.0.",
+    "Timeline có thao tác dán tem 6–8s và hero shot 8–10s thấy rõ sản phẩm.",
+    "Voice linh_kheo_tay_voice_v1 đồng bộ, 24–28 từ, xong trước 9.0s."
+  ],
+  "physics_rules": [
+    "Exact Shopee hero product preserved from reference: same shape, color, material, proportions; never redesigned.",
+    "Sticker appears only after hands peel and press it onto fruit; correct Phúc/Lộc/Tài/Tết calligraphy adhered to curved rind.",
+    "Hands grasp and lift each fruit before moving; real weight, friction and contact shadows.",
+    "Five natural fingers per hand; no floating, teleport, morph, duplication or extra fingers.",
+    "Locked static camera, hands only, no face/torso, no overlay text/logo/UI/price card/watermark."
+  ],
+  "scene_breakdown": [
+    {
+      "scene": 1,
+      "title": "0–1s: Khay trống & tay vào khung",
+      "purpose": "Khay/mâm trống đặt cố định giữa bàn gỗ tối, ánh sáng cửa sổ dịu, hai bàn tay từ hai bên bước vào khung cầm vật đế.",
+      "camera": "Máy cố định chính diện hơi cao 45°"
+    },
+    {
+      "scene": 2,
+      "title": "1–3s: Đặt đế & vật lớn chủ đạo",
+      "purpose": "Đặt chắc nải chuối làm đế vòng ngoài và kê quả lớn (bưởi/dưa) làm trụ giữa vững vàng.",
+      "camera": "Giữ nguyên khung máy cố định"
+    },
+    {
+      "scene": 3,
+      "title": "3–6s: Xếp xen màu cân hai bên",
+      "purpose": "Lần lượt cầm và xếp cam/quýt/táo/nho xen kẽ màu sắc hài hòa hai bên mâm có bóng tiếp xúc thật.",
+      "camera": "Giữ nguyên khung máy cố định"
+    },
+    {
+      "scene": 4,
+      "title": "6–8s: Điểm hoa & cân chỉnh tinh tế",
+      "purpose": "Cài thêm hoa/lá trang trí, chỉnh nhẹ độ cân đối toàn mâm.",
+      "camera": "Giữ nguyên khung máy cố định"
+    },
+    {
+      "scene": 5,
+      "title": "8–10s: Rút tay & giữ Hero Shot",
+      "purpose": "Hai tay rút gọn khỏi khung hình, giữ nguyên thành phẩm trọn vẹn rõ nét đến hết giây thứ 10.",
+      "camera": "Giữ nguyên khung máy cố định, không cắt im lặng"
+    }
+  ],
+  "voice_profile": {
+    "voice_id": "linh_kheo_tay_voice_v1",
+    "character_id": "linh_kheo_tay",
+    "language": "vi-VN",
+    "region": "Northern Vietnam",
+    "tone": "warm gentle intimate home creator, never sales shouting",
+    "word_budget": "24-28 Vietnamese words, 1 single sentence, spoken once, finish before 9.0s",
+    "voice_prompt_en": "LOCKED VOICE linh_kheo_tay_voice_v1: warm gentle Vietnamese female creator voice, about 28 years old, clear Northern Vietnamese pronunciation, friendly intimate home-arranging narration, natural smile, crisp consonants, accurate tones, medium pace, same voice identity pitch timbre and loudness in every video; exactly one short voiceover line per 10-second video, speak it once and finish by 9.0 seconds; no sales shouting, no announcer voice."
+  },
+  "post_production": {
+    "target_resolution": "1080x1920",
+    "fps": 30,
+    "playback_speed": 1.0,
+    "trim_scene_silence": false,
+    "smooth_transitions": false,
+    "audio_loudnorm": true,
+    "subtitle": {
+      "enabled": false,
+      "template_id": "SUB-001"
+    },
+    "product_slide_overlay": {
+      "enabled": false,
+      "layout": "none",
+      "images": []
+    },
+    "comment_card": {
+      "enabled": false
+    },
+    "health_disclaimer": {
+      "enabled": false,
+      "text": ""
+    },
+    "bgm": {
+      "enabled": false,
+      "file": "",
+      "volume": 0.18
+    }
+  }
+}

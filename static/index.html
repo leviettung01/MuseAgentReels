@@ -1,0 +1,2220 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Muse Agent Studio — Quản Trị Video AI Đa Luồng</title>
+  <link rel="stylesheet" href="/static/styles.css?v=20261217v10" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Left Navigation Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-logo">M</div>
+        <div>
+          <div class="brand-title">Muse Agent Studio</div>
+          <div class="brand-sub">Multi-Account · MCP · 1080p</div>
+        </div>
+      </div>
+
+      <nav class="nav" id="sidebar-nav">
+        <button class="nav-item active" data-tab="overview">
+          <span>📊</span><span>Tổng Quan</span>
+        </button>
+        <button class="nav-item" data-tab="videos">
+          <span>🎞️</span><span>Tổng Quát Video</span>
+          <span class="nav-badge" id="badge-videos">0</span>
+        </button>
+        <button class="nav-item" data-tab="accounts">
+          <span>🔑</span><span>Tài Khoản & Proxy</span>
+          <span class="nav-badge" id="badge-accounts">0</span>
+        </button>
+        <button class="nav-item" data-tab="characters">
+          <span>🧑</span><span>Nhân Vật (KOC)</span>
+          <span class="nav-badge" id="badge-chars">9</span>
+        </button>
+        <button class="nav-item" data-tab="products">
+          <span>🛍️</span><span>Sản Phẩm & Crawl ID</span>
+          <span class="nav-badge" id="badge-prods">0</span>
+        </button>
+        <button class="nav-item" data-tab="research">
+          <span>🔎</span><span>Research TikTok API</span>
+          <span class="nav-badge" id="badge-ttapi">145</span>
+        </button>
+        <button class="nav-item" data-tab="templates">
+          <span>📚</span><span>Kho Template</span>
+          <span class="nav-badge" id="badge-tpls">8</span>
+        </button>
+        <button class="nav-item" data-tab="jobs">
+          <span>🎬</span><span>Hàng Chờ SLL</span>
+          <span class="nav-badge" id="badge-jobs">0</span>
+        </button>
+        <button class="nav-item" data-tab="reels">
+          <span>📱</span><span>Quản Lý Up Reels</span>
+          <span class="nav-badge" id="badge-reels">0</span>
+        </button>
+        <button class="nav-item" data-tab="agent">
+          <span>🤖</span><span>API & AI Agent</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="status-row">
+          <span class="dot live" id="dot-server"></span>
+          <span id="sb-backend">Backend: auto</span>
+        </div>
+        <div class="status-row">
+          <span class="dot" id="dot-gpu"></span>
+          <span id="sb-gpu">Encoder: ...</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="main-col">
+      <header class="topbar">
+        <h1 class="page-title" id="topbar-title">Tổng Quan Hệ Thống</h1>
+        <div class="topbar-actions">
+          <button class="btn btn-sm" onclick="refreshAll()">↻ Làm mới</button>
+          <button class="btn btn-cyan btn-sm" onclick="triggerKeepaliveAll()">⚡ Keepalive Acc</button>
+          <button class="btn btn-primary btn-sm" onclick="openCreateJobModal()">+ Tạo Video / SLL</button>
+        </div>
+      </header>
+
+      <main class="content">
+        <!-- TAB 1: OVERVIEW -->
+        <section class="tab-panel active" id="tab-overview">
+          <div class="kpi-grid">
+            <div class="kpi-card" style="cursor:pointer" onclick="switchTab('videos')">
+              <div class="kpi-label">Tổng Video Final Đã Tạo</div>
+              <div class="kpi-val" id="kpi-final-videos">0</div>
+              <div class="kpi-meta" id="kpi-final-videos-meta">Đang quét kho final_videos...</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Tài khoản Muse sẵn sàng</div>
+              <div class="kpi-val" id="kpi-accs">0 / 0</div>
+              <div class="kpi-meta" id="kpi-accs-meta">Đang kiểm tra...</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Luồng & Job đang chạy</div>
+              <div class="kpi-val" id="kpi-jobs">0</div>
+              <div class="kpi-meta" id="kpi-jobs-meta">Hoàn tất: 0</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Kho KOC · SP · Ổ Trống</div>
+              <div class="kpi-val" id="kpi-assets">9 KOC</div>
+              <div class="kpi-meta" id="kpi-disk">Ổ đĩa trống: ... GB</div>
+            </div>
+          </div>
+
+          <div class="analytics-grid">
+            <div class="card">
+              <div class="card-header" style="margin-bottom:4px">
+                <div>
+                  <h2 class="card-title">📈 Sản Lượng Video 14 Ngày Qua</h2>
+                  <div class="card-sub" id="ov-trend-sub">Thống kê tự động từ kho data/final_videos</div>
+                </div>
+                <button class="btn btn-sm" onclick="switchTab('videos')">Chi tiết →</button>
+              </div>
+              <div class="trend-chart" id="ov-trend-chart"></div>
+            </div>
+            <div class="card">
+              <div class="card-header" style="margin-bottom:8px">
+                <div>
+                  <h2 class="card-title">🧑 Phân Bổ Theo Nhân Vật (KOC)</h2>
+                  <div class="card-sub">Bấm vào KOC để lọc nhanh video</div>
+                </div>
+              </div>
+              <div class="dist-list" id="ov-char-dist"></div>
+            </div>
+            <div class="card">
+              <div class="card-header" style="margin-bottom:8px">
+                <div>
+                  <h2 class="card-title">📚 Top Video Templates</h2>
+                  <div class="card-sub">Số lượng video theo từng mẫu</div>
+                </div>
+              </div>
+              <div class="dist-list" id="ov-tpl-dist"></div>
+            </div>
+          </div>
+
+          <div class="card" style="margin-bottom:16px">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">🎬 Video Final Mới Nhất — Xem Trực Tiếp Ngay</h2>
+                <div class="card-sub">Bấm vào bất kỳ video nào để mở trình phát Cinema 1080p, tải MP4 hoặc Fast Remux 2s</div>
+              </div>
+              <div class="flex-row">
+                <button class="btn btn-cyan btn-sm" onclick="switchTab('videos')">🎞️ Mở Toàn Bộ Thư Viện (<span id="ov-total-vid-btn">0</span>) →</button>
+                <button class="btn btn-primary btn-sm" onclick="openCreateJobModal()">+ Tạo Video / SLL</button>
+              </div>
+            </div>
+            <div class="vid-grid compact" id="overview-video-grid">
+              <div class="empty-state" style="grid-column:1/-1">Đang tải danh sách video mới nhất...</div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Thao Tác Nhanh</h2>
+                  <div class="card-sub">Điều phối nhanh Research, Crawl ID, Kho Template &amp; Chạy SLL</div>
+                </div>
+              </div>
+              <div class="flex-row">
+                <button class="btn btn-primary" onclick="openCreateJobModal()">🎬 Tạo Video / Lô SLL</button>
+                <button class="btn btn-cyan" onclick="switchTab('videos')">🎞️ Tổng Quát Video</button>
+                <button class="btn" onclick="switchTab('research')">🔎 Research TikTok API</button>
+                <button class="btn" onclick="switchTab('templates')">📚 Kho Template &amp; Demo</button>
+                <button class="btn" onclick="switchTab('products')">🛍️ Crawl SP Bằng ID</button>
+                <button class="btn" onclick="switchTab('agent')">🤖 Kết Nối Muse MCP (44 tools)</button>
+              </div>
+              <div class="spacer"></div>
+              <div class="card-sub" style="line-height:1.65">
+                • Thư mục xuất <span class="mono">data/final_videos/</span> chỉ chứa thuần tệp <b>.mp4 1080×1920</b> sạch (đã bỏ xuất tệp <span class="mono">.srt</span>).<br />
+                • Tích hợp <b>Dual-Platform TikTok API (KaloData AI + ChoCode 145 Endpoints)</b>, <b>Đa Subagent Telegram song song</b>, <b>HTTPS MCP Tunnel kết nối thẳng Muse Extension</b> và <b>MCP Server (/mcp — 44 công cụ)</b>.
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Job Render Gần Đây</h2>
+                  <div class="card-sub">Bấm vào từng dòng để xem từng phân cảnh &amp; Remux 2s</div>
+                </div>
+                <button class="btn btn-sm" onclick="switchTab('jobs')">Xem tất cả →</button>
+              </div>
+              <div id="overview-recent-jobs" class="empty-state">Chưa có job nào.</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 1.5: VIDEO OVERVIEW & GALLERY -->
+        <section class="tab-panel" id="tab-videos">
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-label">Tổng Số Video Final (.mp4)</div>
+              <div class="kpi-val" id="vo-kpi-total">0</div>
+              <div class="kpi-meta" id="vo-kpi-total-meta">Thư mục data/final_videos (không SRT)</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Sản Lượng Hôm Nay / 7 Ngày</div>
+              <div class="kpi-val" id="vo-kpi-recent">0 / 0</div>
+              <div class="kpi-meta" id="vo-kpi-30d">30 ngày gần nhất: 0 video</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Sản Phẩm Đã Có Video</div>
+              <div class="kpi-val" id="vo-kpi-prods">0 SP</div>
+              <div class="kpi-meta" id="vo-kpi-koc-tpl">0 KOC · 0 Mẫu Template</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Tổng Dung Lượng Kho Video</div>
+              <div class="kpi-val" id="vo-kpi-size">0 GB</div>
+              <div class="kpi-meta" id="vo-kpi-matched">Đang hiển thị: 0 video</div>
+            </div>
+          </div>
+
+          <div class="card" style="margin-bottom:14px">
+            <div class="card-header" style="margin-bottom:10px">
+              <div>
+                <h2 class="card-title">🎞️ Thư Viện &amp; Bộ Lọc Tổng Quát Video Final</h2>
+                <div class="card-sub">Tìm theo Product ID, tên sản phẩm, KOC, Template hoặc thời gian — xem trực tiếp 1080p ngay trên giao diện</div>
+              </div>
+              <div class="flex-row">
+                <button class="btn btn-sm" onclick="resetVideoFilters()">↺ Xóa bộ lọc</button>
+                <button class="btn btn-cyan btn-sm" onclick="loadVideoOverview()">↻ Quét lại đĩa</button>
+              </div>
+            </div>
+            <div class="chip-row" id="vo-char-chips" style="margin-bottom:10px"></div>
+            <div class="filter-toolbar">
+              <input class="input" id="vo-search" placeholder="🔍 Tìm Product ID, tên SP, tên file, template..." oninput="debouncedLoadVideos()" />
+              <select class="select" id="vo-char" onchange="loadVideoOverview(0)">
+                <option value="">Tất cả KOC</option>
+              </select>
+              <select class="select" id="vo-tpl" onchange="loadVideoOverview(0)">
+                <option value="">Tất cả Template</option>
+              </select>
+              <select class="select" id="vo-date" onchange="loadVideoOverview(0)">
+                <option value="all">Mọi thời gian</option>
+                <option value="today">Hôm nay</option>
+                <option value="7d">7 ngày qua</option>
+                <option value="30d">30 ngày qua</option>
+              </select>
+              <select class="select" id="vo-sort" onchange="loadVideoOverview(0)">
+                <option value="newest">Mới nhất trước</option>
+                <option value="oldest">Cũ nhất trước</option>
+                <option value="largest">Dung lượng lớn nhất</option>
+                <option value="smallest">Dung lượng nhỏ nhất</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="vid-grid" id="vo-video-grid">
+            <div class="empty-state" style="grid-column:1/-1">Đang tải kho video...</div>
+          </div>
+
+          <div class="flex-row" id="vo-pagination" style="justify-content:center;margin-top:16px"></div>
+        </section>
+
+        <!-- TAB 2: ACCOUNTS & PROXIES -->
+        <section class="tab-panel" id="tab-accounts">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Quản Lý Tài Khoản Muse AI (Đa Luồng)</h2>
+                <div class="card-sub">Mỗi tài khoản chạy Chrome Profile & Proxy tách biệt, tự động gia hạn mỗi 15 phút</div>
+              </div>
+              <div class="flex-row">
+                <button class="btn btn-cyan btn-sm" onclick="importLegacyAccounts()">📥 Đồng bộ từ muse_studio / muse2api</button>
+                <button class="btn btn-sm" onclick="triggerKeepaliveAll()">⚡ Keepalive Tất Cả</button>
+                <button class="btn btn-primary btn-sm" onclick="openAddAccountModal()">+ Nạp Cookie / Auto-Login SLL</button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Tài khoản</th>
+                    <th>Trạng thái</th>
+                    <th>Cookie / Hạn</th>
+                    <th>Proxy</th>
+                    <th>Luồng</th>
+                    <th>Ghi chú</th>
+                    <th>Thao tác</th>
+                  </tr>
+                </thead>
+                <tbody id="accounts-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="spacer"></div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Kho Proxy Cách Ly (US/CA Residential)</h2>
+                <div class="card-sub">Hỗ trợ HTTP/SOCKS5 có mật khẩu qua LocalProxyForwarder tự động</div>
+              </div>
+              <div class="flex-row">
+                <button class="btn btn-sm" onclick="checkAllProxies()">🔍 Check Live & Quốc Gia</button>
+                <button class="btn btn-amber btn-sm" onclick="autoAssignProxies()">🔗 Tự Động Gán 1-1</button>
+              </div>
+            </div>
+            <div class="form-row">
+              <div>
+                <textarea class="textarea" id="proxies-input" rows="3" placeholder="Dán danh sách proxy (mỗi dòng 1 proxy):&#10;host:port:user:pass&#10;http://user:pass@host:port"></textarea>
+              </div>
+              <div style="display:flex;align-items:flex-end">
+                <button class="btn btn-primary" onclick="importProxies()">+ Nạp Proxy Vào Kho</button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Host:Port</th>
+                    <th>Loại</th>
+                    <th>Trạng thái</th>
+                    <th>Quốc gia</th>
+                    <th>Độ trễ</th>
+                    <th>Xóa</th>
+                  </tr>
+                </thead>
+                <tbody id="proxies-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 3: CHARACTERS (KOC) -->
+        <section class="tab-panel" id="tab-characters">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Kho Nhân Vật KOC (Đã Đồng Bộ Sẵn nv1–nv9 Từ Skill-Video-Veo)</h2>
+              <div class="card-sub">Ảnh tham chiếu thật, mô tả ngoại hình nhất quán & hướng dẫn giọng đọc vùng miền cho Muse AI</div>
+            </div>
+            <button class="btn btn-primary btn-sm" onclick="openAddCharModal()">+ Tạo Nhân Vật Mới</button>
+          </div>
+          <div class="char-grid" id="characters-grid"></div>
+        </section>
+
+        <!-- TAB 4: PRODUCTS & CRAWL BY ID -->
+        <section class="tab-panel" id="tab-products">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Tự Động Crawl Sản Phẩm Theo Product ID / Link TikTok Shop</h2>
+                <div class="card-sub">Nhập 1 hoặc nhiều Product ID (mỗi dòng 1 ID hoặc URL) — tự tải ảnh prod_1..N.jpg & info.json</div>
+              </div>
+              <div class="flex-row">
+                <button class="btn btn-cyan btn-sm" onclick="openTiktokChrome()">🌐 Mở Chrome TikTok (:9222)</button>
+                <button class="btn btn-sm" onclick="openManualProdModal()">+ Thêm SP Thủ Công</button>
+              </div>
+            </div>
+            <div class="form-row">
+              <div>
+                <label class="label">Product ID (12–25 chữ số) hoặc Link TikTok Shop (mỗi dòng 1 sản phẩm)</label>
+                <textarea class="textarea" id="crawl-input" rows="3" placeholder="1731538566295553898&#10;https://shop.tiktok.com/vn/pdp/1731538566295553898"></textarea>
+              </div>
+              <div>
+                <label class="label">Nguồn Crawl ưu tiên</label>
+                <select class="select" id="crawl-method">
+                  <option value="auto">Tự động đa tầng (Cache → SPAI Auto → Catalog → ChoCode API → PDP Meta → Chrome CDP)</option>
+                  <option value="spaiauto">SPAI Auto API (nhanh, miễn phí, không cần Chrome)</option>
+                  <option value="chocode">ChoCode TikTok App API (PDP + SKU + Ảnh thật thời gian thực)</option>
+                  <option value="meta">Direct PDP Meta (nhẹ)</option>
+                  <option value="browser">Chrome đã đăng nhập TikTok (--remote-debugging-port=9222)</option>
+                </select>
+                <div class="spacer"></div>
+                <div class="flex-row">
+                  <label style="display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--muted)">
+                    <input type="checkbox" id="crawl-force" /> Bỏ qua cache (crawl mới)
+                  </label>
+                  <button class="btn btn-primary" id="btn-crawl" onclick="runCrawlProducts()">🔍 Crawl Sản Phẩm Ngay</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="spacer"></div>
+          <div class="prod-grid" id="products-grid"></div>
+        </section>
+
+        <!-- TAB 4.5: RESEARCH TIKTOK API (KALODATA + CHOCODE 145 ENDPOINTS) -->
+        <section class="tab-panel" id="tab-research">
+          <div class="card" style="margin-bottom:14px">
+            <div class="card-header" style="margin-bottom:8px">
+              <div>
+                <h2 class="card-title">🔎 Research Sản Phẩm TikTok API — KaloData AI + ChoCode (145 Endpoints)</h2>
+                <div class="card-sub">Phối hợp 2 nền tảng: Lọc sản phẩm thắng trên KaloData → Soi SKU / Hoa hồng / Review / Video KOL & Tải MP4 không logo qua ChoCode → Crawl về Kho tạo Video</div>
+              </div>
+              <div class="flex-row">
+                <button class="btn btn-sm" onclick="loadTikTokApiStatus(true)">⚡ Kiểm tra Health & Quota</button>
+                <button class="btn btn-primary btn-sm" onclick="openTikTokKeysModal()">🔑 Cấu hình Token / API Key</button>
+              </div>
+            </div>
+            <div class="flex-row" id="ttapi-status-bar">
+              <span class="pill" id="ttapi-kalo-pill">KaloData: Đang kiểm...</span>
+              <span class="pill" id="ttapi-cho-pill">ChoCode: Đang kiểm...</span>
+              <span class="pill cyan mono" id="ttapi-ep-pill">145 Endpoints</span>
+              <span class="pill" id="ttapi-quota-pill">Quota: —</span>
+              <span class="pill" id="ttapi-web-pill">Kho Web: —</span>
+            </div>
+          </div>
+
+          <div class="subtabs" id="ttapi-subtabs">
+            <button class="subtab active" data-sub="kalodata">✨ KaloData AI (Lọc SP Thắng)</button>
+            <button class="subtab" data-sub="product">🛍️ Soi Sản Phẩm (ChoCode)</button>
+            <button class="subtab" data-sub="search">🔎 Tìm Kiếm TikTok</button>
+            <button class="subtab" data-sub="creator">👤 Quét Creator / KOL</button>
+            <button class="subtab" data-sub="video">📥 Video & MP4 Không Logo</button>
+            <button class="subtab" data-sub="endpoints">🧭 145 Endpoints Explorer</button>
+          </div>
+
+          <!-- Sub-panel 1: KaloData AI -->
+          <div class="ttapi-panel" id="ttapi-panel-kalodata">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">Phân Tích Thị Trường & Lọc Sản Phẩm Thắng (KaloData KaloPilot)</h3>
+                  <div class="card-sub">Mặc định bật Trial Mode (1 category_id, limit &lt;= 10) để tránh lỗi MEMBERSHIP_REQUIRED và tiết kiệm điểm</div>
+                </div>
+              </div>
+              <div class="chip-row">
+                <button class="chip-btn" onclick="fillKaloPreset('Trong ngành Sức khỏe > Thực phẩm bổ sung tại Việt Nam 7 ngày qua (last7Day), tìm các sản phẩm có lượt bán < 5000, có tín hiệu chạy Ads và tỷ lệ (Số đơn 7 ngày / Số video gắn giỏ 7 ngày) > 3. Liệt kê product_id, giá bán, lượt bán, số video gắn giỏ và link sản phẩm.')">💊 SP Ngách Sức Khỏe (đơn/vid &gt; 3)</button>
+                <button class="chip-btn" onclick="fillKaloPreset('Top 10 sản phẩm ngành Gia dụng & Đời sống tăng trưởng nhanh nhất tại Việt Nam 7 ngày qua (last7Day), kèm product_id, giá bán, lượt bán và tỷ lệ chuyển đổi video gắn giỏ.')">🏠 Top 10 Gia Dụng 7 ngày</button>
+                <button class="chip-btn" onclick="fillKaloPreset('Top 10 sản phẩm ngành Sắc đẹp & Chăm sóc cá nhân tại Việt Nam 7 ngày qua có lượt bán < 5000 và tỷ lệ đơn/video > 3, liệt kê product_id và mức giá.')">💄 SP Ngách Làm Đẹp 7 ngày</button>
+                <button class="chip-btn" onclick="fillKaloPreset('Top 10 video gắn giỏ hàng có doanh thu và ROAS quảng cáo tốt nhất ngành Gia dụng tại Việt Nam 7 ngày qua, kèm link video và product_id.')">🎬 Video Gắn Giỏ ROAS Cao</button>
+              </div>
+              <div class="form-group">
+                <label class="label">Câu hỏi gửi KaloPilot (Tiếng Việt / Tiếng Anh)</label>
+                <textarea class="textarea" id="kalo-query" rows="3" placeholder="VD: Trong ngành Sức khỏe > Thực phẩm bổ sung tại VN 7 ngày qua, tìm sản phẩm có lượt bán < 5000, tỷ lệ đơn/video > 3..."></textarea>
+              </div>
+              <div class="form-row">
+                <div>
+                  <label class="label">Task ID nối tiếp (Multi-turn — để trống nếu hỏi phiên mới)</label>
+                  <div class="flex-row" style="flex-wrap:nowrap">
+                    <input class="input mono" id="kalo-task-id" placeholder="Tự lưu task_id sau mỗi lần hỏi..." style="flex:1" />
+                    <button class="btn btn-sm" onclick="document.getElementById('kalo-task-id').value=''">Phiên mới</button>
+                  </div>
+                </div>
+                <div style="display:flex;flex-direction:column;justify-content:flex-end;gap:8px">
+                  <label style="display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--muted)">
+                    <input type="checkbox" id="kalo-trial-mode" checked /> Bật Trial Mode an toàn (1 category, &lt;= 10 dòng/tool)
+                  </label>
+                  <div class="flex-row">
+                    <button class="btn btn-primary" id="btn-kalo-ask" onclick="runKaloDataAsk()">🚀 Gửi KaloPilot & Chờ Báo Cáo</button>
+                    <button class="btn btn-cyan btn-sm" onclick="checkKaloDataResult()">↻ Kiểm tra Task ID</button>
+                  </div>
+                </div>
+              </div>
+              <div id="kalo-status-msg" class="card-sub" style="margin-top:6px"></div>
+              <div id="kalo-extracted-bar" style="margin-top:10px;display:none"></div>
+              <div id="kalo-result-wrap" style="margin-top:12px;display:none">
+                <div class="flex-row" style="justify-content:space-between;margin-bottom:8px">
+                  <b style="font-size:13px">📄 Báo Cáo KaloData</b>
+                  <button class="btn btn-sm" onclick="copyText(STATE.lastKaloMarkdown || '')">📋 Copy Markdown</button>
+                </div>
+                <div class="md-report" id="kalo-result-md"></div>
+              </div>
+            </div>
+
+            <div class="spacer"></div>
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">Lịch Sử Phân Tích KaloData</h3>
+                  <div class="card-sub">Bấm vào từng dòng để xem lại báo cáo hoặc nối tiếp Multi-turn bằng Task ID</div>
+                </div>
+                <button class="btn btn-sm" onclick="loadTikTokHistory()">↻ Làm mới</button>
+              </div>
+              <div id="kalo-history-list" class="empty-state">Chưa có lịch sử truy vấn KaloData.</div>
+            </div>
+          </div>
+
+          <!-- Sub-panel 2: ChoCode Product Inspector -->
+          <div class="ttapi-panel" id="ttapi-panel-product" style="display:none">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">Soi Sản Phẩm TikTok Shop Thời Gian Thực (ChoCode API)</h3>
+                  <div class="card-sub">Kiểm tra giá từng SKU, % hoa hồng Affiliate thực tế, đọc đánh giá khách mua (Reviews) và lấy Video KOL gắn giỏ</div>
+                </div>
+              </div>
+              <div class="form-row">
+                <div>
+                  <label class="label">Product ID TikTok Shop (12–25 chữ số)</label>
+                  <input class="input mono" id="cho-prod-id" placeholder="VD: 1732173344297682359" />
+                </div>
+                <div>
+                  <label class="label">Dữ liệu cần truy xuất</label>
+                  <select class="select" id="cho-prod-action">
+                    <option value="affiliate_info">💰 Thông tin Affiliate & % Hoa hồng</option>
+                    <option value="detail">📦 Chi tiết PDP (Ảnh gốc, mô tả, sao, shop)</option>
+                    <option value="skus">🏷️ Danh sách Phân loại hàng (SKU & Giá)</option>
+                    <option value="reviews">⭐ Đánh giá khách mua thật (Tìm nỗi đau làm kịch bản)</option>
+                    <option value="affiliate_videos">🎬 Video KOL đang gắn giỏ sản phẩm</option>
+                    <option value="share_link">🔗 Link chia sẻ Affiliate</option>
+                    <option value="enrich">⚡ Enrich Tổng Hợp (Affiliate + SKU + Video KOL)</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-row">
+                <div>
+                  <label class="label">Seller ID (tùy chọn)</label>
+                  <input class="input mono" id="cho-prod-seller" placeholder="Để trống nếu chưa biết" />
+                </div>
+                <div>
+                  <label class="label">Từ khóa tên SP (tùy chọn cho Video KOL) / Số lượng</label>
+                  <div class="flex-row" style="flex-wrap:nowrap">
+                    <input class="input" id="cho-prod-kw" placeholder="VD: Creatine NutraBio" style="flex:1" />
+                    <input class="input" type="number" id="cho-prod-count" value="20" min="1" max="50" style="width:82px" />
+                  </div>
+                </div>
+              </div>
+              <div class="flex-row">
+                <button class="btn btn-primary" id="btn-cho-prod" onclick="runChoCodeProduct()">🔍 Soi Sản Phẩm Ngay</button>
+                <button class="btn btn-cyan" onclick="crawlFromResearch(document.getElementById('cho-prod-id').value.trim(), 'chocode')">🛍️ Crawl SP Về Kho (ChoCode)</button>
+                <button class="btn" onclick="crawlFromResearch(document.getElementById('cho-prod-id').value.trim(), 'auto')">🛍️ Crawl SP (Auto)</button>
+                <button class="btn btn-amber" onclick="openCreateJobFromResearch(document.getElementById('cho-prod-id').value.trim())">🎬 Tạo Video Từ SP Này</button>
+              </div>
+              <div id="cho-prod-summary" style="margin-top:14px"></div>
+              <div id="cho-prod-json-wrap" style="margin-top:12px;display:none">
+                <div class="flex-row" style="justify-content:space-between;margin-bottom:6px">
+                  <span class="card-sub">Dữ liệu JSON gốc từ ChoCode</span>
+                  <button class="btn btn-sm" onclick="copyText(document.getElementById('cho-prod-json').textContent)">📋 Copy JSON</button>
+                </div>
+                <pre class="code-box" id="cho-prod-json" style="max-height:420px;overflow:auto"></pre>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sub-panel 3: ChoCode Search -->
+          <div class="ttapi-panel" id="ttapi-panel-search" style="display:none">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">Tìm Kiếm TikTok & TikTok Shop Thời Gian Thực (ChoCode)</h3>
+                  <div class="card-sub">Tìm sản phẩm Shop, sản phẩm Affiliate, video gắn giỏ, KOL Affiliate, người dùng hoặc phòng Live theo từ khóa</div>
+                </div>
+              </div>
+              <div class="form-row">
+                <div>
+                  <label class="label">Từ khóa tìm kiếm</label>
+                  <input class="input" id="cho-search-kw" placeholder="VD: son colorkey, máy ép chậm, creatine..." />
+                </div>
+                <div>
+                  <label class="label">Loại tìm kiếm & Số lượng</label>
+                  <div class="flex-row" style="flex-wrap:nowrap">
+                    <select class="select" id="cho-search-type" style="flex:1">
+                      <option value="shop_products">🛍️ Sản phẩm TikTok Shop</option>
+                      <option value="affiliate_products">💰 Sản phẩm Affiliate (có hoa hồng)</option>
+                      <option value="affiliate_videos">🎬 Video Affiliate gắn giỏ</option>
+                      <option value="affiliate_creators">👤 KOL / Creator Affiliate</option>
+                      <option value="videos">📹 Video TikTok chung</option>
+                      <option value="general">🌐 Tìm kiếm tổng hợp</option>
+                      <option value="users">👥 Tài khoản người dùng</option>
+                      <option value="live">🔴 Phòng Livestream</option>
+                    </select>
+                    <input class="input" type="number" id="cho-search-count" value="20" min="1" max="50" style="width:82px" />
+                  </div>
+                </div>
+              </div>
+              <button class="btn btn-primary" id="btn-cho-search" onclick="runChoCodeSearch()">🔎 Tìm Kiếm Ngay</button>
+              <div id="cho-search-cards" style="margin-top:14px"></div>
+              <div id="cho-search-json-wrap" style="margin-top:12px;display:none">
+                <div class="flex-row" style="justify-content:space-between;margin-bottom:6px">
+                  <span class="card-sub">Kết quả JSON gốc</span>
+                  <button class="btn btn-sm" onclick="copyText(document.getElementById('cho-search-json').textContent)">📋 Copy JSON</button>
+                </div>
+                <pre class="code-box" id="cho-search-json" style="max-height:420px;overflow:auto"></pre>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sub-panel 4: ChoCode Creator / KOL -->
+          <div class="ttapi-panel" id="ttapi-panel-creator" style="display:none">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">Quét Kênh Creator / KOL TikTok (ChoCode)</h3>
+                  <div class="card-sub">Xem hồ sơ, danh sách video mới nhất gắn giỏ hàng và thống kê Affiliate GMV theo @username</div>
+                </div>
+              </div>
+              <div class="form-row">
+                <div>
+                  <label class="label">@Username TikTok (có hoặc không có @)</label>
+                  <input class="input mono" id="cho-creator-user" placeholder="VD: daumegym31" />
+                </div>
+                <div>
+                  <label class="label">Chế độ · Số lượng · Lọc số ngày</label>
+                  <div class="flex-row" style="flex-wrap:nowrap">
+                    <select class="select" id="cho-creator-mode" style="flex:1">
+                      <option value="videos">🎬 Danh sách Video gắn giỏ mới nhất</option>
+                      <option value="profile">👤 Hồ sơ Creator & Video gần nhất</option>
+                      <option value="affiliate">💰 Hồ sơ Affiliate GMV & Trưng bày</option>
+                    </select>
+                    <input class="input" type="number" id="cho-creator-limit" value="20" min="1" max="50" style="width:74px" title="Số lượng video" />
+                    <input class="input" type="number" id="cho-creator-days" value="7" min="0" max="365" style="width:74px" title="Số ngày gần nhất (0 = tất cả)" />
+                  </div>
+                </div>
+              </div>
+              <div class="flex-row">
+                <button class="btn btn-primary" id="btn-cho-scan-crawl" onclick="runCreatorScanAndCrawl()">⚡ Quét Top View + Crawl SP Về 2 Kho (Tool + Web)</button>
+                <button class="btn btn-cyan" id="btn-cho-creator" onclick="runChoCodeCreator()">👤 Chỉ Quét Kênh</button>
+                <label style="display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--muted)">
+                  <input type="checkbox" id="cho-scan-web" checked /> Đồng bộ lên Kho Web
+                </label>
+              </div>
+              <div id="cho-creator-cards" style="margin-top:14px"></div>
+              <div id="cho-creator-json-wrap" style="margin-top:12px;display:none">
+                <div class="flex-row" style="justify-content:space-between;margin-bottom:6px">
+                  <span class="card-sub">Kết quả JSON gốc</span>
+                  <button class="btn btn-sm" onclick="copyText(document.getElementById('cho-creator-json').textContent)">📋 Copy JSON</button>
+                </div>
+                <pre class="code-box" id="cho-creator-json" style="max-height:420px;overflow:auto"></pre>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sub-panel 5: Video & No-Watermark MP4 Downloads -->
+          <div class="ttapi-panel" id="ttapi-panel-video" style="display:none">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">Tải Video TikTok MP4 Gốc Không Logo (No Watermark) & Soi Bình Luận</h3>
+                  <div class="card-sub">Dán aweme_id hoặc link video TikTok — tải file .mp4 gốc sạch logo lưu ngay trong data/research_downloads/</div>
+                </div>
+              </div>
+              <div class="form-row">
+                <div>
+                  <label class="label">aweme_id hoặc Link Video TikTok (nhiều ID cách nhau dấu phẩy cho Batch)</label>
+                  <input class="input mono" id="cho-vid-id" placeholder="VD: 7714567240179272981 hoặc https://www.tiktok.com/@.../video/..." />
+                </div>
+                <div>
+                  <label class="label">Thao tác</label>
+                  <select class="select" id="cho-vid-action">
+                    <option value="download">⬇ Tải thẳng file .MP4 Không Logo về máy</option>
+                    <option value="play_url">🔗 Chỉ lấy link Play URL không logo</option>
+                    <option value="detail">📦 Chi tiết Video + Sản phẩm gắn giỏ (Shop Anchors)</option>
+                    <option value="comments">💬 Đọc bình luận video</option>
+                    <option value="batch">📋 Tra cứu Batch nhiều aweme_id</option>
+                  </select>
+                </div>
+              </div>
+              <div class="flex-row">
+                <button class="btn btn-primary" id="btn-cho-vid" onclick="runChoCodeVideo()">▶ Thực Thi</button>
+                <button class="btn btn-sm" onclick="loadResearchDownloads()">↻ Tải lại kho MP4</button>
+              </div>
+              <div id="cho-vid-result" style="margin-top:12px"></div>
+            </div>
+
+            <div class="spacer"></div>
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">Kho Video MP4 Không Logo Đã Tải (<span id="dl-count">0</span>)</h3>
+                  <div class="card-sub">Thư mục lưu: <span class="mono">data/research_downloads/</span></div>
+                </div>
+              </div>
+              <div class="video-dl-grid" id="ttapi-downloads-grid"></div>
+            </div>
+          </div>
+
+          <!-- Sub-panel 6: 145 Endpoints Explorer + Universal API Caller -->
+          <div class="ttapi-panel" id="ttapi-panel-endpoints" style="display:none">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">🧭 Kho 145 Endpoints ChoCode TikTok App API (Tra Cứu Offline — 0 Quota)</h3>
+                  <div class="card-sub">Lọc theo nhóm hoặc từ khóa, bấm vào bất kỳ endpoint nào để nạp mẫu và gọi trực tiếp</div>
+                </div>
+              </div>
+              <div class="chip-row" id="ep-tag-chips"></div>
+              <div class="form-group">
+                <input class="input" id="ep-search-kw" placeholder="Tìm endpoint theo tên hoặc mô tả (VD: review, shop, live, trending, comment, order)..." oninput="filterChoCodeEndpoints()" />
+              </div>
+              <div class="ep-split">
+                <div class="ep-list" id="ep-list-box"></div>
+                <div class="card" style="background:#0c121d">
+                  <h3 class="card-title" style="margin-bottom:4px" id="ep-caller-title">Universal ChoCode API Caller</h3>
+                  <div class="card-sub" id="ep-caller-desc" style="margin-bottom:10px">Chọn 1 endpoint bên trái hoặc tự nhập tên endpoint để gọi trực tiếp</div>
+                  <div class="form-row">
+                    <div>
+                      <label class="label">Endpoint</label>
+                      <input class="input mono" id="ep-call-name" placeholder="get_trending_searches" />
+                    </div>
+                    <div>
+                      <label class="label">HTTP Method</label>
+                      <select class="select" id="ep-call-method">
+                        <option value="AUTO">AUTO (tự nhận diện từ OpenAPI)</option>
+                        <option value="GET">GET</option>
+                        <option value="POST">POST</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <label class="label">Query Params (JSON object — tùy chọn)</label>
+                    <textarea class="textarea" id="ep-call-params" rows="3" placeholder='{"keyword": "son colorkey", "count": 10}'></textarea>
+                  </div>
+                  <div class="form-group">
+                    <label class="label">JSON Body (cho POST — tùy chọn)</label>
+                    <textarea class="textarea" id="ep-call-body" rows="3" placeholder='{"product_id": "1732406796958730057"}'></textarea>
+                  </div>
+                  <button class="btn btn-primary" id="btn-ep-call" onclick="runUniversalChoCodeCall()">🚀 Gọi Endpoint</button>
+                  <div id="ep-call-resp-wrap" style="margin-top:12px;display:none">
+                    <div class="flex-row" style="justify-content:space-between;margin-bottom:6px">
+                      <span class="card-sub" id="ep-call-meta">Kết quả</span>
+                      <button class="btn btn-sm" onclick="copyText(document.getElementById('ep-call-resp').textContent)">📋 Copy JSON</button>
+                    </div>
+                    <pre class="code-box" id="ep-call-resp" style="max-height:360px;overflow:auto"></pre>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 5: TEMPLATES HUB -->
+        <section class="tab-panel" id="tab-templates">
+          <div class="subtabs" id="tpl-subtabs">
+            <button class="subtab active" data-sub="video" id="tpl-video-tab-lbl">🎬 Video Templates (14)</button>
+            <button class="subtab" data-sub="subtitles">💬 Phụ Đề ASS (16)</button>
+            <button class="subtab" data-sub="role_skills">🧠 Role Skills (9)</button>
+            <button class="subtab" data-sub="char_sheets">🪪 Character Sheets (7)</button>
+            <button class="subtab" data-sub="thumbnails">🖼️ Thumbnails (24)</button>
+            <button class="subtab" data-sub="fashion">👗 Fashion OOTD (252)</button>
+            <button class="subtab" data-sub="workflows">⚙️ Saved Workflows (12)</button>
+          </div>
+          <div id="tpl-content"></div>
+        </section>
+
+        <!-- TAB 6: JOBS & SLL BATCH QUEUE -->
+        <section class="tab-panel" id="tab-jobs">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Hàng Chờ Sản Xuất Video SLL (Live)</h2>
+                <div class="card-sub">Theo dõi trực tiếp tiến độ từng phân cảnh 10s, xem video Final 1080p & Fast Remux 2s</div>
+              </div>
+              <div class="flex-row">
+                <select class="select" id="jobs-filter" style="width:150px" onchange="loadJobs()">
+                  <option value="">Tất cả trạng thái</option>
+                  <option value="running">Đang chạy</option>
+                  <option value="queued">Đang chờ</option>
+                  <option value="completed">Hoàn tất</option>
+                  <option value="failed">Lỗi</option>
+                  <option value="stopped">Đã dừng</option>
+                </select>
+                <button class="btn btn-primary btn-sm" onclick="openCreateJobModal()">+ Tạo Video / Lô SLL</button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Job / Lô</th>
+                    <th>Template</th>
+                    <th>SP / KOC</th>
+                    <th>Trạng thái</th>
+                    <th>Tiến độ</th>
+                    <th>Thao tác</th>
+                  </tr>
+                </thead>
+                <tbody id="jobs-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 7: API & AI AGENT (MCP) -->
+        <section class="tab-panel" id="tab-agent">
+          <!-- Direct MCP Bridge for Meta Muse Web & Chrome Extension -->
+          <div class="card" style="border:1px solid rgba(56,189,248,0.35);background:linear-gradient(135deg,rgba(15,23,42,0.96),rgba(14,116,144,0.16))">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">🌐 Kết Nối MCP Trực Tiếp Cho Muse AI (Trình Duyệt &amp; Chrome Extension)</h2>
+                <div class="card-sub">Bật HTTPS Tunnel trong 1 bấm (Cloudflare chạy độc lập — giữ nguyên link khi restart server) để bộ não Muse AI (Cloud + Extension) gọi thẳng 66 công cụ của Tool: Tạo Video SLL, Research, Quản lý &amp; Đăng đa Facebook Page, VIA/Proxy sạch, Link Affiliate, Analytics, FB Spy, Inbox/Group và Chat 2 chiều với Antigravity.</div>
+              </div>
+              <div class="flex-row">
+                <span class="pill" id="muse-tunnel-pill">OFFLINE</span>
+                <button class="btn btn-primary btn-sm" id="btn-tunnel-start" onclick="startMuseTunnel()">🚀 Bật HTTPS Tunnel</button>
+                <button class="btn btn-danger btn-sm" id="btn-tunnel-stop" onclick="stopMuseTunnel()" style="display:none">⏹ Tắt Tunnel</button>
+                <button class="btn btn-cyan btn-sm" onclick="verifyMuseTunnel()">🧪 Test MCP Công Khai</button>
+              </div>
+            </div>
+
+            <div class="grid-2" style="gap:12px">
+              <div class="form-group" style="margin-bottom:6px">
+                <label class="label">Public MCP URL (Streamable HTTP — Dùng với Bearer Token / Secure Credentials Store của Muse)</label>
+                <div class="flex-row" style="flex-wrap:nowrap">
+                  <input class="input mono" id="tunnel-mcp-url" readonly placeholder="Bấm 'Bật HTTPS Tunnel' để lấy link https://...trycloudflare.com/mcp" style="flex:1" />
+                  <button class="btn btn-sm" onclick="copyText(document.getElementById('tunnel-mcp-url').value)">Copy</button>
+                </div>
+              </div>
+              <div class="form-group" style="margin-bottom:6px">
+                <label class="label">Public MCP URL Gắn Sẵn Token (1 dòng — Dùng khi Muse không hỏi Header)</label>
+                <div class="flex-row" style="flex-wrap:nowrap">
+                  <input class="input mono" id="tunnel-mcp-url-token" readonly placeholder="https://...trycloudflare.com/mcp/<token>" style="flex:1" />
+                  <button class="btn btn-sm" onclick="copyText(document.getElementById('tunnel-mcp-url-token').value)">Copy</button>
+                </div>
+              </div>
+            </div>
+
+            <details style="margin-top:8px">
+              <summary style="cursor:pointer;font-size:12px;color:#94a3b8">⚙️ Tùy chọn nâng cao: Dùng Domain HTTPS Cố Định (Cloudflare Named Tunnel — URL không đổi khi khởi động lại máy)</summary>
+              <div class="form-row" style="margin-top:10px">
+                <div>
+                  <label class="label">Cloudflare Tunnel Token (để trống = Quick Tunnel miễn phí)</label>
+                  <input class="input mono" id="cfg-cf-token" type="password" placeholder="eyJhIjoi..." />
+                </div>
+                <div>
+                  <label class="label">Domain HTTPS cố định (VD: https://mcp.tenmiencuaban.com)</label>
+                  <input class="input mono" id="cfg-public-base" placeholder="https://mcp.yourdomain.com" />
+                </div>
+              </div>
+              <div class="flex-row" style="margin-top:6px;align-items:center">
+                <label style="font-size:12px;color:#cbd5e1;display:flex;align-items:center;gap:6px;cursor:pointer">
+                  <input type="checkbox" id="cfg-auto-tunnel" /> Tự động bật HTTPS Tunnel mỗi khi khởi động Studio
+                </label>
+                <button class="btn btn-sm" onclick="saveTunnelConfig()">💾 Lưu Cấu Hình Tunnel</button>
+              </div>
+            </details>
+            <div id="tunnel-verify-msg" class="card-sub mono" style="margin-top:8px;min-height:16px"></div>
+          </div>
+
+          <div class="spacer"></div>
+          <!-- Live 2-Way Agent Bridge: Antigravity <-> Meta Muse AI <-> User -->
+          <div class="card" id="ab-card" style="border:1px solid rgba(167,139,250,0.35);background:linear-gradient(135deg,rgba(15,23,42,0.96),rgba(109,40,217,0.12))">
+            <div class="card-header" style="align-items:flex-start">
+              <div>
+                <h2 class="card-title">💬 Phòng Chat 2 Chiều: Antigravity ↔ Muse AI</h2>
+                <div class="card-sub">Cầu nối MCP đối xứng giúp Antigravity và Meta Muse AI hỏi – đáp trực tiếp (long-polling, tự che token/cookie). Bạn xem toàn bộ trực tiếp tại đây và có thể tham gia nhắn xen vào bất cứ lúc nào.</div>
+              </div>
+              <div class="flex-row" style="gap:6px;flex-wrap:wrap">
+                <span class="pill" id="ab-badge-muse" title="Tin chưa đọc chờ Muse AI">Muse chờ: 0</span>
+                <span class="pill" id="ab-badge-anti" title="Tin chưa đọc chờ Antigravity">Anti chờ: 0</span>
+                <button class="btn btn-cyan btn-sm" onclick="copyMuseListenerPrompt()">📋 Copy Prompt Lắng Nghe Cho Muse</button>
+                <button class="btn btn-sm" onclick="loadAgentBridge(false)">↻ Làm mới</button>
+                <button class="btn btn-danger btn-sm" onclick="clearBridgeChat()">🗑 Xóa hội thoại</button>
+              </div>
+            </div>
+            <div id="ab-chat-box" class="ab-chat-box">
+              <div class="ab-empty">Đang tải hội thoại...</div>
+            </div>
+            <div class="ab-composer">
+              <select class="select" id="ab-recipient" style="width:165px;flex-shrink:0">
+                <option value="all">Gửi cho: Cả 2 (Anti &amp; Muse)</option>
+                <option value="muse">Chỉ gửi: Muse AI</option>
+                <option value="anti">Chỉ gửi: Antigravity</option>
+              </select>
+              <input class="input" id="ab-thread" value="default" placeholder="Luồng (default)" style="width:125px;flex-shrink:0" />
+              <input class="input" id="ab-input" placeholder="Nhắn thêm chỉ đạo cho Antigravity / Muse AI rồi nhấn Enter..." style="flex:1" onkeydown="if(event.key==='Enter' && !event.shiftKey){event.preventDefault();sendUserBridgeMsg();}" />
+              <button class="btn btn-primary btn-sm" onclick="sendUserBridgeMsg()">➤ Gửi</button>
+            </div>
+          </div>
+
+          <div class="spacer"></div>
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Khóa Bảo Mật & Cấu Hình Hệ Thống</h2>
+                  <div class="card-sub">Dùng để cấp quyền cho AI Agent ngoài gọi REST API hoặc MCP Server</div>
+                </div>
+                <button class="btn btn-danger btn-sm" onclick="rotateKeys()">🔄 Xoay Mới Key</button>
+              </div>
+
+              <div class="form-group">
+                <label class="label">REST API Key (<span class="mono">Authorization: Bearer</span>)</label>
+                <div class="flex-row" style="flex-wrap:nowrap">
+                  <input class="input mono" id="cfg-api-key" readonly style="flex:1" />
+                  <button class="btn btn-sm" onclick="copyText(document.getElementById('cfg-api-key').value)">Copy</button>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="label">MCP Bearer Token (<span class="mono">POST /mcp</span>)</label>
+                <div class="flex-row" style="flex-wrap:nowrap">
+                  <input class="input mono" id="cfg-mcp-token" readonly style="flex:1" />
+                  <button class="btn btn-sm" onclick="copyText(document.getElementById('cfg-mcp-token').value)">Copy</button>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div>
+                  <label class="label">Backend thực thi Muse AI</label>
+                  <select class="select" id="cfg-backend">
+                    <option value="auto">Tự động (muse2api nếu bật, không thì Chrome CDP)</option>
+                    <option value="multi_profile_cdp">Multi-Profile Chrome CDP (Đa tài khoản + Proxy)</option>
+                    <option value="muse2api">Ủy quyền qua muse2api (:18610)</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="label">GPU Video Encoder</label>
+                  <select class="select" id="cfg-encoder">
+                    <option value="auto">Tự động phát hiện GPU (NVENC/AMF/QSV → CPU)</option>
+                    <option value="h264_nvenc">NVIDIA NVENC (h264_nvenc)</option>
+                    <option value="h264_amf">AMD AMF (h264_amf)</option>
+                    <option value="libx264">CPU libx264</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div>
+                  <label class="label">Tổng luồng tối đa (Global Concurrency)</label>
+                  <input class="input" type="number" id="cfg-concurrency" min="1" max="50" />
+                </div>
+                <div>
+                  <label class="label">Chế độ MCP Server</label>
+                  <select class="select" id="cfg-mcp-enabled">
+                    <option value="true">Đang BẬT (66 công cụ: Muse + Research + Reels/Feed + VIA/Proxy + Links + Analytics/FB Spy + Inbox/Group + Bridge)</option>
+                    <option value="false">Tạm TẮT</option>
+                  </select>
+                </div>
+              </div>
+              <button class="btn btn-primary" onclick="saveAgentSettings()">💾 Lưu Cấu Hình</button>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Cấu Hình Gắn Nhanh Cho AI Agent &amp; Muse Extension</h2>
+                  <div class="card-sub">Copy dán thẳng vào hộp chat Muse trên Chrome Extension hoặc Antigravity / Claude / Cursor</div>
+                </div>
+              </div>
+              <div class="subtabs" id="mcp-cfg-tabs">
+                <button class="subtab active" data-cfg="muse_bearer">🧠 Muse Extension (Bearer)</button>
+                <button class="subtab" data-cfg="muse_url">🔗 Muse (1-Line URL)</button>
+                <button class="subtab" data-cfg="muse_fb">📘 Prompt Auto Tạo+Đăng FB</button>
+                <button class="subtab" data-cfg="json">Antigravity / Claude / Cursor</button>
+                <button class="subtab" data-cfg="toml">Codex (TOML)</button>
+                <button class="subtab" data-cfg="curl">REST API (cURL)</button>
+              </div>
+              <pre class="code-box" id="mcp-cfg-code" style="white-space:pre-wrap">Đang tải...</pre>
+              <div class="spacer"></div>
+              <button class="btn btn-cyan btn-sm" onclick="copyText(document.getElementById('mcp-cfg-code').textContent)">📋 Copy Prompt / Cấu Hình</button>
+            </div>
+          </div>
+
+          <div class="spacer"></div>
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">📘 Sổ Quản Lý Đa Facebook Page &amp; Chống Đăng Trùng (Cho Bộ Não Muse AI)</h2>
+                <div class="card-sub">Khai báo danh sách Page FB + Profile trình duyệt (Chrome/GPM/AdsPower) để Muse gọi MCP tự phân bổ video &amp; tránh đăng lặp</div>
+              </div>
+              <button class="btn btn-sm" onclick="loadFbPages()">↻ Làm mới</button>
+            </div>
+            <div class="form-row" style="grid-template-columns:1.3fr 1.5fr 1fr 0.8fr 0.8fr 0.6fr auto;gap:8px;align-items:end;margin-bottom:12px">
+              <div>
+                <label class="label">Tên Facebook Page *</label>
+                <input class="input" id="fbp-name" placeholder="VD: Góc Sức Khỏe Gia Đình" />
+              </div>
+              <div>
+                <label class="label">Link Meta Business Suite / Page</label>
+                <input class="input mono" id="fbp-url" placeholder="https://business.facebook.com/latest/home?asset_id=..." />
+              </div>
+              <div>
+                <label class="label">Profile trình duyệt / GPM</label>
+                <input class="input" id="fbp-profile" placeholder="VD: Chrome_Via01 / GPM-12" />
+              </div>
+              <div>
+                <label class="label">Ngành hàng</label>
+                <input class="input" id="fbp-niche" placeholder="Sức khỏe / Gia dụng" />
+              </div>
+              <div>
+                <label class="label">Trình duyệt</label>
+                <select class="select" id="fbp-tool">
+                  <option value="Chrome">Chrome</option>
+                  <option value="GPM">GPM</option>
+                  <option value="AdsPower">AdsPower</option>
+                  <option value="Hidemyacc">Hidemyacc</option>
+                </select>
+              </div>
+              <div>
+                <label class="label">Bài/ngày</label>
+                <input class="input" id="fbp-quota" type="number" min="1" max="30" value="3" />
+              </div>
+              <button class="btn btn-primary btn-sm" onclick="addFbPage()" style="height:36px">+ Thêm Page</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>ID</th><th>Tên Page</th><th>Profile / Trình duyệt</th><th>Ngành hàng</th><th>Hôm nay</th><th>Trạng thái</th><th>Xóa</th></tr></thead>
+                <tbody id="fb-pages-tbody"><tr><td colspan="7" class="empty-state">Chưa khai báo Facebook Page nào.</td></tr></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="spacer"></div>
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">🤖 Điều Phối Đa Subagent Song Song (Telegram Research &amp; Render)</h2>
+                <div class="card-sub">Theo dõi đồng thời Research Subagent (RES-xxx) &amp; Render Subagent (RND-xxx) và ánh xạ Reply Telegram</div>
+              </div>
+              <button class="btn btn-sm" onclick="loadTelegramTasks()">↻ Làm mới</button>
+            </div>
+            <div class="flex-row" id="tg-subagent-pills" style="margin-bottom:10px">
+              <span class="pill cyan">🔎 Research Subagent: 0/4</span>
+              <span class="pill green">🎬 Render Subagent: 0/4</span>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Mã Tác Vụ</th><th>Subagent</th><th>Lệnh / Ngữ Cảnh Reply</th><th>Trạng thái</th><th>Tiến độ / Ghi chú</th><th>Hủy</th></tr></thead>
+                <tbody id="tg-tasks-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="spacer"></div>
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Nhật Ký AI Agent Gọi MCP (Audit Log)</h2>
+                <div class="card-sub">Ghi nhận mọi lệnh tool/call gần nhất qua /mcp</div>
+              </div>
+              <button class="btn btn-sm" onclick="loadMcpAudit()">↻ Làm mới</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Thời gian</th><th>Công cụ MCP</th><th>Kết quả</th><th>Thời lượng</th><th>Ghi chú</th></tr></thead>
+                <tbody id="mcp-audit-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB: FB AUTOMATION STUDIO (REDESIGNED) -->
+        <section class="tab-panel fbs-root" id="tab-reels">
+          <!-- Slim Master Command Header -->
+          <div class="fbs-header">
+            <div class="fbs-header-left">
+              <div class="fbs-title-row">
+                <div class="fbs-logo">⚡</div>
+                <div>
+                  <div class="fbs-title">FB Automation Studio</div>
+                  <div class="fbs-subtitle">Đăng trình duyệt thật · Đọc API tốc độ cao · Tách riêng VIA &amp; Proxy sạch</div>
+                </div>
+              </div>
+              <div class="reels-clients-row" id="reels-clients-bar">
+                <span class="reels-client-pill off">⚪ Chưa kết nối Extension</span>
+              </div>
+            </div>
+            <div class="fbs-header-right">
+              <div class="reels-sched-info" id="reels-sched-info">
+                <span class="dot" id="reels-sched-dot"></span>
+                <span id="reels-sched-text">Đang tắt · Chờ: 0</span>
+              </div>
+              <div class="fbs-tool-group">
+                <button class="fbs-icon-btn" onclick="runSelectorHealthCheck()" title="Kiểm tra selector Reels &amp; Feed">🩺</button>
+                <button class="fbs-icon-btn" onclick="runTelegramSuiteReport(false)" title="Xem &amp; gửi báo cáo Telegram">📊</button>
+                <button class="fbs-icon-btn" onclick="openReelsExtGuide()" title="Hướng dẫn cài / Reload Extension">🧩</button>
+                <button class="fbs-icon-btn" onclick="openReelsSettingsModal()" title="Cài đặt nhịp đăng, Domain &amp; API Token">⚙</button>
+              </div>
+              <button class="btn btn-primary btn-sm" id="btn-reels-toggle" onclick="toggleReelsScheduler()" style="padding:7px 14px;border-radius:8px">▶ Bắt đầu</button>
+            </div>
+          </div>
+
+          <!-- Sleek Single-Row Underline Navigation -->
+          <nav class="fbs-nav" id="reels-subtabs" aria-label="FB Studio navigation">
+            <button class="fbs-nav-item active" data-group="pages" onclick="switchReelsSubTab('pages')">
+              <span>📘</span><span>Page &amp; Group</span>
+              <span class="fbs-nav-badge" id="rs-nav-pages">0</span>
+            </button>
+            <button class="fbs-nav-item" data-group="publish" onclick="switchReelsSubTab('schedule')">
+              <span>🎬</span><span>Tạo &amp; Đăng</span>
+              <span class="fbs-nav-badge" id="rs-nav-schedule">0</span>
+            </button>
+            <button class="fbs-nav-item" data-group="queue" onclick="switchReelsSubTab('queue')">
+              <span>📋</span><span>Hàng đợi</span>
+              <span class="fbs-nav-badge" id="rs-nav-queue">0</span>
+            </button>
+            <button class="fbs-nav-item" data-group="links" onclick="switchReelsSubTab('links')">
+              <span>🔗</span><span>Link Affiliate</span>
+              <span class="fbs-nav-badge" id="rs-nav-links">0</span>
+            </button>
+            <button class="fbs-nav-item" data-group="analytics" onclick="switchReelsSubTab('analytics')">
+              <span>📈</span><span>Analytics &amp; Spy</span>
+            </button>
+            <button class="fbs-nav-item" data-group="inbox" onclick="switchReelsSubTab('inbox')">
+              <span>💬</span><span>Inbox</span>
+              <span class="fbs-nav-badge" id="rs-nav-inbox">0</span>
+            </button>
+            <button class="fbs-nav-item" data-group="vias" onclick="switchReelsSubTab('vias')">
+              <span>🖥️</span><span>VIA &amp; Proxy</span>
+              <span class="fbs-nav-badge" id="rs-nav-vias">0</span>
+            </button>
+          </nav>
+
+          <!-- ==================== GROUP 1: PAGE & GROUP ==================== -->
+          <div class="fbs-group active" id="fbs-grp-pages">
+            <div class="fbs-seg-row">
+              <div class="fbs-seg">
+                <button class="fbs-seg-btn active" data-sub="pages" onclick="switchReelsSubTab('pages')">Fanpage Facebook</button>
+                <button class="fbs-seg-btn" data-sub="groups" onclick="switchReelsSubTab('groups')">Group liên kết</button>
+              </div>
+              <span class="fbs-meta-hint" id="rs-sub-pages">0 đang chọn · 0 tổng</span>
+            </div>
+
+            <!-- Inner: Fanpage -->
+            <div class="reels-pane active" id="reels-pane-pages">
+              <div class="fbs-panel">
+                <div class="fbs-toolbar">
+                  <div class="fbs-toolbar-left">
+                    <div class="fbs-seg fbs-seg-sm">
+                      <button class="fbs-seg-btn active" id="btn-rp-view-sel" onclick="setReelsPagesView('selected')">🟢 Đang bật (<span id="rp-cnt-sel">0</span>)</button>
+                      <button class="fbs-seg-btn" id="btn-rp-view-paused" onclick="setReelsPagesView('paused')">⏸ Tạm tắt (<span id="rp-cnt-paused">0</span>)</button>
+                      <button class="fbs-seg-btn" id="btn-rp-view-blocked" onclick="setReelsPagesView('blocked')">🚫 Đã chặn (<span id="rp-cnt-blocked">0</span>)</button>
+                      <button class="fbs-seg-btn" id="btn-rp-view-all" onclick="setReelsPagesView('all')">Tất cả (<span id="rp-cnt-all">0</span>)</button>
+                    </div>
+                    <input class="input fbs-search" id="rp-search" placeholder="🔍 Tìm tên Page, ID, BM..." oninput="renderReelsPagesTable()" />
+                  </div>
+                  <div class="fbs-toolbar-right">
+                    <button class="btn btn-sm" onclick="loadReelsPages()" title="Tải lại">↻</button>
+                    <button class="btn btn-sm" style="color:#f87171" onclick="clearUnselectedReelsPages()" title="Xóa các Page tạm tắt (GIỮ LẠI các Page đã chặn vĩnh viễn)">🗑 Dọn tạm tắt</button>
+                    <button class="btn btn-sm" id="btn-rp-last-preview" style="display:none;border-color:rgba(16,185,129,0.5);color:#6ee7b7" onclick="openLastScanPreview()" title="Mở lại kết quả quét gần nhất để duyệt">📋 Duyệt quét (<span id="rp-preview-cnt">0</span>)</button>
+                    <select class="input" id="rp-scan-profile" style="width:136px;padding:4px 7px;font-size:12px" title="Chọn Chrome Extension hoặc Chrome sạch (CDP) để quét ngay trong tool">
+                      <option value="">Tự động (Chrome)</option>
+                    </select>
+                    <button class="btn btn-cyan btn-sm" id="btn-rp-scan" onclick="scanReelsPagesFromChrome()">🔍 Quét Page</button>
+                    <button class="btn btn-primary btn-sm" onclick="openModal('modal-reels-pages-import')">+ Thêm</button>
+                  </div>
+                </div>
+                <div class="fbs-scan-banner" id="rp-scan-banner" style="display:none">
+                  <div class="flex-row" style="justify-content:space-between;align-items:center;gap:10px">
+                    <div class="flex-row" style="align-items:center;gap:8px;min-width:0">
+                      <span class="fbs-spinner" id="rp-scan-spin"></span>
+                      <span id="rp-scan-msg" style="font-size:12.5px;font-weight:500;color:#e0f2fe">Đang quét Fanpage...</span>
+                    </div>
+                    <div class="flex-row" style="align-items:center;gap:8px;flex-shrink:0">
+                      <span class="mono muted" id="rp-scan-elapsed" style="font-size:11.5px">0s</span>
+                      <button class="btn btn-sm" id="rp-scan-close" style="display:none;padding:2px 6px" onclick="document.getElementById('rp-scan-banner').style.display='none'">✕</button>
+                    </div>
+                  </div>
+                  <div class="fbs-prog" style="margin:6px 0 0"><div class="fbs-prog-bar" id="rp-scan-bar" style="width:12%"></div></div>
+                </div>
+                <div class="table-wrap fbs-table-wrap">
+                  <table class="table fbs-table">
+                    <thead>
+                      <tr>
+                        <th style="width:26px">#</th>
+                        <th style="width:44px;text-align:center" title="Bật = cho phép lên lịch &amp; tự đăng. Tắt = tạm nghỉ. Muốn khóa vĩnh viễn bấm 🚫 bên phải.">Bật</th>
+                        <th style="min-width:180px">Fanpage</th>
+                        <th style="width:88px">VIA / Profile</th>
+                        <th style="width:152px" title="Cách mở trình duyệt để đăng:&#10;• MBS (Khuyên dùng): mở Meta Business Suite — dùng tốt cho CẢ Page cá nhân lẫn Page BM, ít lỗi &amp; không nhảy nhầm nick.&#10;• Trang FB trực tiếp: mở thẳng facebook.com/&lt;page&gt; (chỉ dùng dự phòng khi Page không mở được trong MBS).">Cách đăng <span class="fbs-help-dot">?</span></th>
+                        <th style="width:50px">Bài/ngày</th>
+                        <th style="min-width:248px">Khung giờ (HH:MM)</th>
+                        <th style="width:46px;text-align:center">Nhãn AI</th>
+                        <th style="width:130px">Slot kế tiếp</th>
+                        <th style="width:96px;text-align:right">Thao tác</th>
+                      </tr>
+                    </thead>
+                    <tbody id="reels-pages-tbody">
+                      <tr><td colspan="10" class="fbs-empty">Đang tải danh sách Fanpage...</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <!-- Inner: Group liên kết -->
+            <div class="reels-pane" id="reels-pane-groups">
+              <div class="fbs-panel">
+                <div class="fbs-panel-head">
+                  <div>
+                    <h3 class="fbs-h3">👥 Facebook Group liên kết (1 Page ↔ 1 Group)</h3>
+                    <p class="fbs-desc">Chỉ hỗ trợ đăng/chia sẻ vào Group bạn là <b>Admin / Mod</b>. Nên mở khi Page đã có follower thật và bật sẵn <b>Admin Assist</b> gốc của Facebook.</p>
+                  </div>
+                </div>
+                <div class="fbs-inline-form">
+                  <input class="input" id="grp-name" placeholder="Tên Group..." style="flex:1.2;min-width:160px" />
+                  <input class="input" id="grp-url" placeholder="https://facebook.com/groups/..." style="flex:1.5;min-width:200px" />
+                  <select class="select" id="grp-page" style="max-width:190px"><option value="">— Page liên kết —</option></select>
+                  <select class="select" id="grp-role" style="max-width:110px"><option value="admin">Admin</option><option value="mod">Mod</option><option value="member">Member</option></select>
+                  <button class="btn btn-primary btn-sm" onclick="saveGroupUi()">+ Thêm Group</button>
+                </div>
+                <div id="grp-list" class="fbs-card-grid"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ==================== GROUP 2: TẠO & ĐĂNG (STUDIO + REELS + FEED) ==================== -->
+          <div class="fbs-group" id="fbs-grp-publish">
+            <div class="fbs-seg-row">
+              <div class="fbs-seg">
+                <button class="fbs-seg-btn" data-sub="studio" onclick="switchReelsSubTab('studio')">🎬 Tạo / Clone Video</button>
+                <button class="fbs-seg-btn active" data-sub="schedule" onclick="switchReelsSubTab('schedule')">🎞️ Lên lịch Reels SLL</button>
+                <button class="fbs-seg-btn" data-sub="feed" onclick="switchReelsSubTab('feed')">📝 Bài viết / Ảnh / Album</button>
+              </div>
+              <span class="fbs-meta-hint" id="rs-sub-schedule">0 chưa lên lịch</span>
+            </div>
+
+            <!-- Inner: FB Reels Factory (Tạo theo Template / Clone từ link Video) -->
+            <div class="reels-pane" id="reels-pane-studio">
+              <div class="fbs-split">
+                <!-- Left: Nguồn nội dung -->
+                <div class="fbs-panel">
+                  <div class="fbs-panel-head">
+                    <div>
+                      <h3 class="fbs-h3">1️⃣ Chọn nguồn tạo video FB Reels</h3>
+                      <p class="fbs-desc">Tạo mới 100% từ sản phẩm <b>Shopee / TikTok Shop</b> + Template, hoặc phân tích nhịp từ link <b>Reels / TikTok / YouTube Shorts</b> để remake mới (chống trùng Anti-LOC).</p>
+                    </div>
+                  </div>
+                  <div class="fbs-seg fbs-seg-sm" style="margin-bottom:12px">
+                    <button class="fbs-seg-btn active" id="btn-rs-mode-product" onclick="setReelsStudioMode('product')">🛍️ Từ Sản phẩm (Shopee / TikTok)</button>
+                    <button class="fbs-seg-btn" id="btn-rs-mode-clone" onclick="setReelsStudioMode('clone')">🎥 Clone từ link Video</button>
+                  </div>
+
+                  <!-- Product crawl pane -->
+                  <div id="rs-mode-product">
+                    <div class="fbs-inline-form" style="margin-bottom:8px">
+                      <input class="input" id="rs-prod-input" placeholder="Dán link Shopee (s.shopee.vn, shp.ee, shopee.vn) hoặc link/ID TikTok Shop..." style="flex:2;min-width:200px" />
+                      <select class="select" id="rs-prod-method" style="max-width:190px">
+                        <option value="auto">Tự động: SpaiAuto → ChoCode</option>
+                        <option value="spaiauto">SpaiAuto (miễn phí)</option>
+                        <option value="chocode">ChoCode API (ổn định)</option>
+                      </select>
+                      <button class="btn btn-cyan btn-sm" id="btn-rs-crawl" onclick="rsCrawlProduct()">⚡ Bóc tách SP</button>
+                    </div>
+                    <div class="flex-row" style="gap:8px;align-items:center;margin-bottom:8px">
+                      <span class="muted" style="font-size:11.5px;white-space:nowrap">Hoặc chọn SP đã lưu:</span>
+                      <select class="select" id="rs-prod-existing" style="flex:1;font-size:12px" onchange="rsPickExistingProduct(this.value)">
+                        <option value="">— Chọn sản phẩm đã bóc tách —</option>
+                      </select>
+                    </div>
+                    <div id="rs-prod-preview" class="fbs-drawer" style="display:none"></div>
+                  </div>
+
+                  <!-- Clone video pane -->
+                  <div id="rs-mode-clone" style="display:none">
+                    <div class="fbs-inline-form" style="margin-bottom:8px">
+                      <input class="input" id="rs-clone-url" placeholder="Dán link công khai Facebook Reels / TikTok / YouTube Shorts..." style="flex:1;min-width:200px" />
+                      <button class="btn btn-cyan btn-sm" id="btn-rs-clone" onclick="rsAnalyzeCloneVideo()">🔬 Phân tích Video</button>
+                    </div>
+                    <div class="muted" style="font-size:11.5px;margin-bottom:8px">Chỉ dùng link công khai. Tool tự tách keyframe, thời lượng, phụ đề (nếu có) và gợi ý kịch bản remake mới hoàn toàn bằng nhân vật &amp; sản phẩm của bạn.</div>
+                    <div id="rs-clone-preview" class="fbs-drawer" style="display:none"></div>
+                  </div>
+
+                  <div class="fbs-form-grid" style="margin-top:12px">
+                    <div class="form-group">
+                      <label class="label">Template kịch bản</label>
+                      <select class="select" id="rs-template"></select>
+                    </div>
+                    <div class="form-group">
+                      <label class="label">Nhân vật (KOC)</label>
+                      <select class="select" id="rs-character"><option value="">— Không mặt / Cận tay (POV) —</option></select>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Right: Link Affiliate & Render -->
+                <div class="fbs-panel">
+                  <div class="fbs-panel-head">
+                    <div>
+                      <h3 class="fbs-h3">2️⃣ Đổi link Affiliate &amp; Bấm tạo video</h3>
+                      <p class="fbs-desc">Dán link Shopee bất kỳ (kể cả link người khác) để đổi thành link Affiliate của bạn trước khi sinh video.</p>
+                    </div>
+                  </div>
+                  <div class="fbs-scan-warn" id="rs-acc-warn" style="display:none;margin-bottom:10px"></div>
+                  <div class="form-group">
+                    <label class="label">Link Shopee Affiliate nhanh (tùy chọn)</label>
+                    <div class="flex-row" style="gap:6px">
+                      <input class="input" id="rs-shopee-url" placeholder="Dán link Shopee gốc hoặc s.shopee.vn của đối thủ..." style="flex:1" />
+                      <button class="btn btn-sm" id="btn-rs-aff" onclick="rsConvertQuickShopee()">🔄 Đổi link Aff</button>
+                    </div>
+                    <div id="rs-shopee-out" style="display:none;margin-top:6px;padding:8px 10px;border-radius:8px;background:rgba(16,185,129,0.08);border:1px solid rgba(16,185,129,0.3);font-size:11.5px"></div>
+                  </div>
+
+                  <div class="form-group">
+                    <label class="label">Ý tưởng / Kịch bản tóm tắt (tự điền từ SP hoặc Video clone)</label>
+                    <textarea class="input" id="rs-topic" rows="5" placeholder="Mô tả ngắn sản phẩm, góc quay, giọng đọc hoặc chỉnh lại kịch bản remake..."></textarea>
+                  </div>
+
+                  <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px">
+                    <div class="form-group"><label class="label">Số biến thể</label><input type="number" class="input" id="rs-variants" min="1" max="5" value="1" /></div>
+                    <div class="form-group"><label class="label">Số cảnh</label><input type="number" class="input" id="rs-scenes" min="1" max="4" value="2" /></div>
+                    <div class="form-group"><label class="label">Giây/cảnh</label>
+                      <select class="select" id="rs-dur"><option value="10" selected>10s</option><option value="5">5s</option></select>
+                    </div>
+                    <div class="form-group"><label class="label">Nối cảnh</label>
+                      <select class="select" id="rs-cont"><option value="end_frame_chain">Nối khung cuối</option><option value="independent">Độc lập</option></select>
+                    </div>
+                  </div>
+
+                  <div class="flex-row" style="justify-content:space-between;align-items:center;gap:8px;margin-top:8px">
+                    <span class="muted" style="font-size:11.5px">Video xong sẽ tự xuất hiện ở <b>Lên lịch Reels SLL</b>.</span>
+                    <button class="btn btn-primary" id="btn-rs-submit" onclick="rsSubmitReelsJob()" style="padding:9px 18px">🚀 Tạo Video FB Reels</button>
+                  </div>
+                  <div id="rs-job-result" style="display:none;margin-top:10px;padding:10px 12px;border-radius:8px;background:rgba(56,189,248,0.08);border:1px solid rgba(56,189,248,0.3);font-size:12px"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Inner: Reels SLL -->
+            <div class="reels-pane active" id="reels-pane-schedule">
+              <div class="fbs-kpi-row">
+                <button class="fbs-kpi reels-kpi active" data-rf="all" onclick="setReelsVideoFilter('all')">
+                  <span class="fbs-kpi-lbl">Tất cả video</span>
+                  <span class="fbs-kpi-val" id="rv-kpi-all">0</span>
+                  <span class="fbs-kpi-sub">data/final_videos</span>
+                </button>
+                <button class="fbs-kpi reels-kpi kpi-cyan" data-rf="unscheduled" onclick="setReelsVideoFilter('unscheduled')">
+                  <span class="fbs-kpi-lbl">Chưa lên lịch</span>
+                  <span class="fbs-kpi-val" id="rv-kpi-unsched">0</span>
+                  <span class="fbs-kpi-sub">Sẵn sàng xếp lịch</span>
+                </button>
+                <button class="fbs-kpi reels-kpi kpi-amber" data-rf="scheduled" onclick="setReelsVideoFilter('scheduled')">
+                  <span class="fbs-kpi-lbl">Đã lên lịch</span>
+                  <span class="fbs-kpi-val" id="rv-kpi-sched">0</span>
+                  <span class="fbs-kpi-sub">Đang trong hàng đợi</span>
+                </button>
+                <button class="fbs-kpi reels-kpi kpi-emerald" data-rf="done_or_failed" onclick="setReelsVideoFilter('done_or_failed')">
+                  <span class="fbs-kpi-lbl">Đã đăng / Lỗi</span>
+                  <span class="fbs-kpi-val" id="rv-kpi-done">0</span>
+                  <span class="fbs-kpi-sub" id="rv-kpi-done-meta">Đã xuất bản lên Reels</span>
+                </button>
+              </div>
+
+              <div class="fbs-panel">
+                <div class="fbs-toolbar">
+                  <div class="fbs-toolbar-left">
+                    <button class="btn btn-sm" onclick="toggleSelectAllReelsVideos()">☑ Chọn tất cả</button>
+                    <button class="btn btn-sm" onclick="clearReelsVideoSelection()">☐ Bỏ chọn</button>
+                    <input class="input fbs-search" id="rv-search" placeholder="🔍 Tìm tên file / sản phẩm..." oninput="debouncedLoadReelsVideos()" />
+                    <button class="btn btn-sm" onclick="loadReelsVideos()" title="Quét lại kho">↻</button>
+                  </div>
+                  <div class="fbs-toolbar-right">
+                    <span class="fbs-sel-pill" id="rv-sel-count">Đã chọn: 0 video</span>
+                    <button class="btn btn-primary btn-sm" onclick="openReelsBatchModal()" style="padding:7px 14px">🚀 Đăng tới nhiều Page →</button>
+                  </div>
+                </div>
+                <div class="reels-video-grid" id="reels-video-grid">
+                  <div class="fbs-empty" style="grid-column:1/-1">Đang quét kho video Final...</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Inner: Feed / Ảnh / Album -->
+            <div class="reels-pane" id="reels-pane-feed">
+              <div class="fbs-panel">
+                <div class="fbs-panel-head">
+                  <div>
+                    <h3 class="fbs-h3">📝 Soạn bài viết Feed / Ảnh / Album</h3>
+                    <p class="fbs-desc">Mở trực tiếp MBS <code>latest/composer</code> · Tự ép switch <b>Đặt ngày và giờ = TẮT</b> · Hỗ trợ spintax <code>{A|B}</code> và <code>{{link}}</code>.</p>
+                  </div>
+                </div>
+                <div class="fbs-split">
+                  <div class="fbs-stack">
+                    <div class="form-group" style="margin:0">
+                      <label class="label">Loại nội dung</label>
+                      <select class="select" id="fp-type">
+                        <option value="feed_text">Bài viết chữ (Text)</option>
+                        <option value="feed_photo">Bài viết 1 ảnh</option>
+                        <option value="feed_album">Bài viết nhiều ảnh (Album)</option>
+                        <option value="feed_video">Video thường (Feed Video)</option>
+                      </select>
+                    </div>
+                    <div class="form-group" style="margin:0">
+                      <label class="label">Fanpage đích</label>
+                      <div id="fp-pages-list" class="reels-page-cards"></div>
+                    </div>
+                    <div class="form-group" style="margin:0">
+                      <label class="label">Ảnh / Video đính kèm</label>
+                      <label class="fbs-dropzone" for="fp-files">
+                        <span style="font-size:20px">📁</span>
+                        <span>Bấm để chọn ảnh hoặc video (hỗ trợ nhiều file cho Album)</span>
+                        <input type="file" id="fp-files" multiple accept="image/*,video/*" style="display:none" onchange="uploadFeedMediaFiles(this)" />
+                      </label>
+                      <div id="fp-media-chips" class="flex-row" style="gap:6px;flex-wrap:wrap;margin-top:6px"></div>
+                    </div>
+                  </div>
+                  <div class="fbs-stack">
+                    <div class="form-group" style="margin:0">
+                      <label class="label">Nội dung bài viết</label>
+                      <textarea class="input" id="fp-caption" rows="6" placeholder="Viết nội dung bài đăng... hỗ trợ {biến thể 1|biến thể 2}"></textarea>
+                    </div>
+                    <div class="form-row" style="margin:0">
+                      <div>
+                        <label class="label">Link Tracking (thay <code>{{link}}</code>)</label>
+                        <select class="select" id="fp-link-id"><option value="">— Không gắn —</option></select>
+                      </div>
+                      <div style="display:flex;align-items:flex-end;padding-bottom:9px">
+                        <label class="fbs-check"><input type="checkbox" id="fp-ai-label" /> Bật nhãn AI</label>
+                      </div>
+                    </div>
+                    <div class="form-group" style="margin:0">
+                      <label class="label">Comment đầu tiên (gắn link Affiliate)</label>
+                      <input class="input" id="fp-comment" placeholder="VD: Link chi tiết ở đây nhé: {{link}}" />
+                    </div>
+                    <div class="fbs-actions-end">
+                      <button class="btn btn-cyan" onclick="submitFeedPost(true)">🧪 Xếp lịch &amp; Dry-Run</button>
+                      <button class="btn btn-primary" onclick="submitFeedPost(false)">📅 Xếp lịch</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ==================== GROUP 3: HÀNG ĐỢI ==================== -->
+          <div class="fbs-group" id="fbs-grp-queue">
+            <div class="reels-pane active" id="reels-pane-queue">
+              <div class="fbs-panel">
+                <div class="fbs-toolbar">
+                  <div class="fbs-toolbar-left">
+                    <h3 class="fbs-h3" style="margin:0">Hàng đợi up bài (<span id="rq-total-title">0</span>)</h3>
+                    <span class="fbs-meta-hint" id="rs-sub-queue">0 chờ · 0 đã đăng</span>
+                  </div>
+                  <div class="fbs-toolbar-right">
+                    <select class="select" id="rq-filter-status" onchange="loadReelsQueue()" style="width:145px">
+                      <option value="all">Mọi trạng thái</option>
+                      <option value="pending">Chờ đăng</option>
+                      <option value="active">Đang đăng</option>
+                      <option value="published">Đã đăng</option>
+                      <option value="failed">Lỗi</option>
+                    </select>
+                    <input class="input fbs-search" id="rq-search" placeholder="🔍 Tìm Page / file / caption..." oninput="debouncedLoadReelsQueue()" />
+                    <button class="btn btn-sm" onclick="loadReelsQueue()" title="Làm mới">↻</button>
+                  </div>
+                </div>
+                <div class="table-wrap fbs-table-wrap">
+                  <table class="table fbs-table">
+                    <thead>
+                      <tr>
+                        <th style="width:36px">#</th>
+                        <th>Fanpage</th>
+                        <th style="width:92px">Profile</th>
+                        <th style="width:122px">Giờ đăng</th>
+                        <th>Media</th>
+                        <th style="width:145px">Trạng thái</th>
+                        <th>Nội dung</th>
+                        <th style="width:110px">Link bài</th>
+                        <th>Comment</th>
+                        <th style="width:160px;text-align:right">Thao tác</th>
+                      </tr>
+                    </thead>
+                    <tbody id="reels-queue-tbody">
+                      <tr><td colspan="10" class="fbs-empty">Chưa có bài nào trong hàng đợi.</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ==================== GROUP 4: LINK AFFILIATE ==================== -->
+          <div class="fbs-group" id="fbs-grp-links">
+            <div class="reels-pane active" id="reels-pane-links">
+              <div class="fbs-kpi-row">
+                <div class="fbs-kpi"><span class="fbs-kpi-lbl">Tổng Link</span><span class="fbs-kpi-val" id="lk-k-total">0</span><span class="fbs-kpi-sub" id="rs-sub-links">0 link · 0 click</span></div>
+                <div class="fbs-kpi kpi-cyan"><span class="fbs-kpi-lbl">Tổng Click thật</span><span class="fbs-kpi-val" id="lk-k-clicks">0</span><span class="fbs-kpi-sub">Đã lọc bot FB preview</span></div>
+                <div class="fbs-kpi kpi-emerald"><span class="fbs-kpi-lbl">Đơn · CVR</span><span class="fbs-kpi-val" id="lk-k-orders">0</span><span class="fbs-kpi-sub">Tỷ lệ chuyển đổi</span></div>
+                <div class="fbs-kpi kpi-amber"><span class="fbs-kpi-lbl">Doanh thu · Lỗi</span><span class="fbs-kpi-val" id="lk-k-rev">0</span><span class="fbs-kpi-sub">VNĐ · dead/hết hàng</span></div>
+              </div>
+              <div class="fbs-panel" style="margin-bottom:14px">
+                  <div class="fbs-panel-head" style="flex-wrap:nowrap">
+                  <div>
+                    <h3 class="fbs-h3">🔄 Đổi link Shopee người khác → Link Affiliate của tôi</h3>
+                    <p class="fbs-desc">Giải link rút gọn (<code>s.shopee.vn</code>, <code>shp.ee</code>), gỡ mã tracking đối thủ và gắn mã Affiliate của bạn (<code>an_redir</code> miễn phí hoặc <b>Shopee Open API</b>).</p>
+                  </div>
+                  <div class="fbs-toolbar-right" style="flex-shrink:0">
+                    <button class="btn btn-sm" onclick="const d=document.getElementById('sp-cfg-drawer');d.style.display=d.style.display==='none'?'block':'none';loadShopeeSettingsIntoDrawer()">⚙ Cài đặt mã Shopee</button>
+                  </div>
+                </div>
+                <div id="sp-cfg-drawer" class="fbs-drawer" style="display:none;margin-bottom:10px">
+                  <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px">
+                    <div class="form-group"><label class="label">Shopee Affiliate ID (miễn phí)</label><input class="input mono" id="sp-cfg-affid" placeholder="VD: 17345670123" /></div>
+                    <div class="form-group"><label class="label">Open API App ID (tùy chọn)</label><input class="input mono" id="sp-cfg-appid" placeholder="Ra link ngắn s.shopee.vn" /></div>
+                    <div class="form-group"><label class="label">Open API Secret (tùy chọn)</label><input type="password" class="input mono" id="sp-cfg-secret" placeholder="Để trống = giữ nguyên" /></div>
+                    <div class="form-group"><label class="label">ChoCode Shopee Key (tùy chọn)</label><input type="password" class="input mono" id="sp-cfg-chocode" placeholder="Để trống = dùng chung key TikTok" /></div>
+                  </div>
+                  <div class="flex-row" style="justify-content:space-between;align-items:center;margin-top:4px">
+                    <span class="muted" style="font-size:11px">Lấy <b>Affiliate ID</b> ở Shopee Affiliate Portal → <i>Liên kết tùy chỉnh</i> (Custom Link). Lấy <b>App ID / Secret</b> ở mục <i>Open API</i>.</span>
+                    <button class="btn btn-primary btn-sm" onclick="saveShopeeSettingsFromDrawer()">💾 Lưu mã Shopee</button>
+                  </div>
+                </div>
+                <textarea class="input mono" id="sp-in-urls" rows="3" placeholder="Dán 1 hoặc nhiều link Shopee (mỗi dòng 1 link):&#10;https://s.shopee.vn/abcXYZ&#10;https://shopee.vn/ten-san-pham-i.123456.789012345"></textarea>
+                <div class="fbs-inline-form" style="margin-top:8px">
+                  <select class="select" id="sp-mode" style="max-width:220px">
+                    <option value="auto">Tự động (Open API → an_redir)</option>
+                    <option value="an_redir">an_redir (chỉ cần Affiliate ID)</option>
+                    <option value="openapi">Shopee Open API (link ngắn)</option>
+                  </select>
+                  <select class="select" id="sp-page" style="max-width:185px"><option value="">— Page (tự gắn sub_id) —</option></select>
+                  <input class="input mono" id="sp-sub" placeholder="sub_id tùy chỉnh" style="max-width:140px" />
+                  <label class="flex-row muted" style="gap:5px;font-size:12px;cursor:pointer;white-space:nowrap">
+                    <input type="checkbox" id="sp-wrap" checked />
+                    Bọc thêm <code>/r/slug</code> Studio
+                  </label>
+                  <button class="btn btn-primary btn-sm" id="btn-sp-convert" onclick="convertShopeeLinksBulk()">🔄 Đổi link ngay</button>
+                </div>
+                <div id="sp-results" style="display:none;margin-top:10px"></div>
+              </div>
+              <div class="fbs-panel">
+                <div class="fbs-panel-head">
+                  <div>
+                    <h3 class="fbs-h3">🔗 Link Tracking Affiliate &amp; Web</h3>
+                    <p class="fbs-desc">Tự gắn <code>sub_id</code> / UTM riêng từng Page (Shopee, TikTok Shop, Lazada, AccessTrade, Web).</p>
+                  </div>
+                  <div class="fbs-toolbar-right">
+                    <button class="btn btn-sm" onclick="copyCloudflareWorkerTemplate()">☁ Copy Worker</button>
+                    <button class="btn btn-sm" onclick="const b=document.getElementById('lk-csv-box');b.style.display=b.style.display==='none'?'block':'none'">📥 Import CSV</button>
+                    <button class="btn btn-cyan btn-sm" onclick="checkAllLinksHealth()">🩺 Check link chết</button>
+                  </div>
+                </div>
+                <div class="fbs-inline-form">
+                  <input class="input" id="lk-url" placeholder="Link đích (Shopee / TikTok Shop / Web)..." style="flex:2;min-width:220px" />
+                  <input class="input" id="lk-title" placeholder="Tên gợi nhớ..." style="flex:1.1;min-width:140px" />
+                  <select class="select" id="lk-page" style="max-width:175px"><option value="">— Page —</option></select>
+                  <input class="input mono" id="lk-slug" placeholder="slug" style="max-width:110px" />
+                  <input class="input mono" id="lk-sub" placeholder="sub_id" style="max-width:120px" />
+                  <button class="btn btn-primary btn-sm" onclick="createTrackingLink()">+ Tạo Link</button>
+                </div>
+                <div id="lk-csv-box" class="fbs-drawer" style="display:none">
+                  <label class="label">Dán CSV báo cáo đơn hàng (cột <code>sub_id, orders, revenue</code>)</label>
+                  <textarea class="input mono" id="lk-csv-text" rows="3" placeholder="sub_id,orders,revenue&#10;linh_abc123,3,450000"></textarea>
+                  <button class="btn btn-primary btn-sm" style="margin-top:6px" onclick="importLinksCsv()">Cập nhật đơn &amp; doanh thu</button>
+                </div>
+                <div class="table-wrap fbs-table-wrap">
+                  <table class="table fbs-table">
+                    <thead><tr><th>Tên / Link rút gọn</th><th>Sàn · sub_id</th><th>Click</th><th>Đơn</th><th>Doanh thu</th><th>Sức khỏe</th><th style="width:44px"></th></tr></thead>
+                    <tbody id="lk-tbody"><tr><td colspan="7" class="fbs-empty">Chưa có link nào.</td></tr></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ==================== GROUP 5: ANALYTICS & SPY ==================== -->
+          <div class="fbs-group" id="fbs-grp-analytics">
+            <div class="fbs-seg-row">
+              <div class="fbs-seg">
+                <button class="fbs-seg-btn active" data-sub="analytics" onclick="switchReelsSubTab('analytics')">📊 Hiệu suất</button>
+                <button class="fbs-seg-btn" data-sub="spy" onclick="switchReelsSubTab('spy')">🔎 Spy Facebook &amp; Ads</button>
+                <button class="fbs-seg-btn" data-sub="antiloc" onclick="switchReelsSubTab('antiloc')">🛡️ Anti-LOC &amp; Kho Hook</button>
+              </div>
+              <span class="fbs-meta-hint">Extension đọc 18 cột <code>published_posts</code> · Graph API chỉ-đọc</span>
+            </div>
+
+            <!-- Inner: Overview -->
+            <div class="reels-pane active" id="reels-pane-analytics">
+              <div class="fbs-kpi-row">
+                <div class="fbs-kpi kpi-cyan"><span class="fbs-kpi-lbl">Reach / Views (30d)</span><span class="fbs-kpi-val" id="an-k-views">0</span><span class="fbs-kpi-sub">Tổng độ phủ &amp; lượt xem</span></div>
+                <div class="fbs-kpi"><span class="fbs-kpi-lbl">Tương tác</span><span class="fbs-kpi-val" id="an-k-eng">0</span><span class="fbs-kpi-sub">Like · Comment · Share</span></div>
+                <div class="fbs-kpi kpi-emerald"><span class="fbs-kpi-lbl">Clicks · CTR</span><span class="fbs-kpi-val" id="an-k-ctr">0%</span><span class="fbs-kpi-sub">Lượt bấm / lượt xem</span></div>
+                <div class="fbs-kpi kpi-amber"><span class="fbs-kpi-lbl">Doanh thu · RPM</span><span class="fbs-kpi-val" id="an-k-rpm">0</span><span class="fbs-kpi-sub">VNĐ trên 1.000 view</span></div>
+              </div>
+              <div id="an-alerts"></div>
+              <div class="fbs-panel">
+                <div class="fbs-toolbar">
+                  <div>
+                    <h3 class="fbs-h3" style="margin:0">Hiệu suất từng Fanpage</h3>
+                    <div class="fbs-meta-hint">Tự cảnh báo nếu reach TB 3 ngày tụt &gt; 50% so với 14 ngày trước.</div>
+                  </div>
+                  <div class="fbs-toolbar-right">
+                    <select class="select" id="an-sync-page" style="max-width:210px"></select>
+                    <button class="btn btn-cyan btn-sm" onclick="syncPageMetricsUi('auto')">↻ Đồng bộ chỉ số</button>
+                    <button class="btn btn-sm" onclick="loadAnalyticsAndSpy()" title="Tải lại">↻</button>
+                  </div>
+                </div>
+                <div class="table-wrap fbs-table-wrap">
+                  <table class="table fbs-table">
+                    <thead><tr><th>Fanpage</th><th>Bài</th><th>Reach</th><th>Views</th><th>Clicks</th><th>CTR</th><th>Đơn</th><th>RPM</th></tr></thead>
+                    <tbody id="an-pages-tbody"><tr><td colspan="8" class="fbs-empty">Chưa có dữ liệu — chọn Page rồi bấm Đồng bộ chỉ số.</td></tr></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <!-- Inner: Spy FB & Ad Library -->
+            <div class="reels-pane" id="reels-pane-spy">
+              <div class="fbs-panel" style="margin-bottom:14px">
+                <div class="fbs-panel-head">
+                  <div>
+                    <h3 class="fbs-h3">🔎 Spy Fanpage Facebook công khai</h3>
+                    <p class="fbs-desc">Đọc tối đa 30 Reels/bài công khai (không quét Group kín hay UID cá nhân), tự tính tỷ lệ <b>Outlier</b> vượt trung bình Page.</p>
+                  </div>
+                </div>
+                <div class="fbs-inline-form">
+                  <input class="input" id="fbspy-url" placeholder="Link hoặc username Fanpage FB công khai..." style="flex:2;min-width:220px" />
+                  <select class="select" id="fbspy-mode" style="max-width:110px"><option value="reels">Reels</option><option value="posts">Bài viết</option></select>
+                  <input class="input" id="fbspy-limit" type="number" min="5" max="30" value="20" style="width:68px" title="Số bài tối đa (5-30)" />
+                  <select class="select" id="fbspy-prof" style="max-width:185px"><option value="">Profile mặc định</option></select>
+                  <button class="btn btn-primary btn-sm" onclick="scanFbSpyPageUi()">🔍 Quét công khai</button>
+                  <select class="select" id="fbspy-minout" style="max-width:125px" onchange="loadFbSpyPostsUi()">
+                    <option value="0">Mọi bài</option>
+                    <option value="1.5">Outlier ≥ 1.5x</option>
+                    <option value="2">Outlier ≥ 2x</option>
+                    <option value="3">Outlier ≥ 3x</option>
+                  </select>
+                </div>
+                <div id="fbspy-list" class="fbs-list"></div>
+              </div>
+              <div class="fbs-panel">
+                <div class="fbs-panel-head">
+                  <div>
+                    <h3 class="fbs-h3">🕵️ Meta Ad Library (Quảng cáo chạy lâu = Win)</h3>
+                    <p class="fbs-desc">API chính thức miễn phí của Meta — lọc quảng cáo đang chạy liên tục nhiều ngày.</p>
+                  </div>
+                </div>
+                <div class="fbs-inline-form">
+                  <input class="input" id="spy-q" placeholder="Từ khóa (VD: gia dụng, mâm ngũ quả, chăm sóc thú cưng)..." style="flex:1" />
+                  <input class="input" id="spy-days" type="number" value="14" style="width:85px" title="Số ngày chạy tối thiểu" />
+                  <button class="btn btn-cyan btn-sm" onclick="searchMetaAdLibUi()">Tìm Ads</button>
+                </div>
+                <div id="spy-results" class="fbs-meta-hint" style="margin-top:8px">Nhập từ khóa để tìm (cần Meta Ad Library Token miễn phí trong ⚙ Cài đặt).</div>
+              </div>
+            </div>
+
+            <!-- Inner: Anti-LOC & Kho Hook -->
+            <div class="reels-pane" id="reels-pane-antiloc">
+              <div class="fbs-panel" style="margin-bottom:14px">
+                <div class="fbs-panel-head">
+                  <div>
+                    <h3 class="fbs-h3">🛡️ Anti-LOC — Kiểm tra độ khác biệt kịch bản</h3>
+                    <p class="fbs-desc">Chống bị Facebook đánh <i>Nội dung không nguyên bản</i>: chặn nếu trùng n-gram ≥ 35% hoặc trùng nguyên văn ≥ 12 từ liên tiếp.</p>
+                  </div>
+                  <span id="loc-verdict" class="fbs-verdict"></span>
+                </div>
+                <div class="fbs-split">
+                  <textarea class="input" id="loc-ref" rows="5" placeholder="Dán transcript / caption nguồn tham chiếu (hoặc bấm '→ Anti-LOC' từ tab Spy)..."></textarea>
+                  <textarea class="input" id="loc-draft" rows="5" placeholder="Viết lại kịch bản / hook gốc của bạn tại đây..."></textarea>
+                </div>
+                <div class="fbs-actions-end" style="margin-top:10px">
+                  <button class="btn btn-cyan btn-sm" onclick="checkOriginalityUi()">🧪 Kiểm tra trùng</button>
+                  <button class="btn btn-primary btn-sm" onclick="saveHookFromDraftUi()">💾 Lưu vào Kho Hook</button>
+                </div>
+              </div>
+              <div class="fbs-panel">
+                <h3 class="fbs-h3" style="margin-bottom:10px">🏆 Kho Winning Hooks</h3>
+                <div id="hooks-list" class="fbs-card-grid"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ==================== GROUP 6: INBOX ==================== -->
+          <div class="fbs-group" id="fbs-grp-inbox">
+            <div class="reels-pane active" id="reels-pane-inbox">
+              <div class="fbs-panel">
+                <div class="fbs-toolbar">
+                  <div>
+                    <h3 class="fbs-h3" style="margin:0">💬 Unified Inbox (Bán tự động — Duyệt 1 bấm)</h3>
+                    <div class="fbs-meta-hint"><span id="rs-sub-inbox">0 chờ duyệt</span> · Ưu tiên Khiếu nại (người xử lý), Xin link, Hỏi giá · Gửi qua Extension.</div>
+                  </div>
+                  <div class="fbs-toolbar-right">
+                    <select class="select" id="ib-page" style="max-width:190px"></select>
+                    <select class="select" id="ib-intent" style="max-width:130px" onchange="loadInboxUi()">
+                      <option value="all">Mọi ý định</option>
+                      <option value="xin_link">Xin link</option>
+                      <option value="hoi_gia">Hỏi giá</option>
+                      <option value="khieu_nai">Khiếu nại</option>
+                      <option value="khen">Khen</option>
+                    </select>
+                    <button class="btn btn-cyan btn-sm" onclick="syncInboxUi()">↻ Sync MBS Inbox</button>
+                  </div>
+                </div>
+                <div id="ib-list" class="fbs-list"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ==================== GROUP 7: VIA & PROXY SẠCH ==================== -->
+          <div class="fbs-group" id="fbs-grp-vias">
+            <div class="reels-pane active" id="reels-pane-vias">
+              <div class="fbs-split" style="align-items:start">
+                <div class="fbs-panel">
+                  <div class="fbs-panel-head">
+                    <div>
+                      <h3 class="fbs-h3">🖥️ Hồ sơ VIA trình duyệt sạch</h3>
+                      <p class="fbs-desc"><span id="rs-sub-vias">0 VIA · 0 proxy</span> · Không cần Extension khi dùng <b>Chrome sạch (CDP)</b>, <b>GPM Login</b> hoặc <b>AdsPower</b>.</p>
+                    </div>
+                  </div>
+                  <div class="fbs-form-grid">
+                    <input class="input" id="via-name" placeholder="Tên VIA (VD: VIA_02)..." />
+                    <select class="select" id="via-driver">
+                      <option value="chrome_cdp">Chrome sạch (CDP)</option>
+                      <option value="gpm_api">GPM Login API</option>
+                      <option value="adspower_api">AdsPower API</option>
+                      <option value="extension">Chrome Extension</option>
+                    </select>
+                    <select class="select" id="via-role">
+                      <option value="operator">Vận hành (đăng bài)</option>
+                      <option value="spy">Phụ chuyên Spy</option>
+                      <option value="bm_holder">Giữ BM</option>
+                    </select>
+                    <select class="select" id="via-proxy"><option value="">IP máy trực tiếp</option></select>
+                    <input class="input mono" id="via-extid" placeholder="GPM/AdsPower ID (nếu có)" />
+                    <input class="input mono" id="via-apibase" placeholder="API Base (:19995 / :50325)" />
+                  </div>
+                  <div class="fbs-toolbar" style="margin-top:8px;margin-bottom:10px">
+                    <label class="fbs-check"><input type="checkbox" id="via-autoclose" /> Tự đóng sau khi chạy xong task</label>
+                    <button class="btn btn-primary btn-sm" onclick="saveViaUi()">+ Tạo / Lưu VIA</button>
+                  </div>
+                  <div id="via-list" class="fbs-list"></div>
+                </div>
+
+                <div class="fbs-panel">
+                  <div class="fbs-panel-head">
+                    <div>
+                      <h3 class="fbs-h3">🌐 Kho Proxy dân cư sạch (FB)</h3>
+                      <p class="fbs-desc">Tách riêng 100% khỏi proxy datacenter Muse US/CA. Tự cảnh báo nếu <b>IP nước ngoài</b> hoặc <b>trùng kho Muse</b>.</p>
+                    </div>
+                  </div>
+                  <textarea class="input mono" id="fbpx-bulk" rows="3" placeholder="user:pass@ip:port&#10;ip:port:user:pass&#10;http://user:pass@ip:port"></textarea>
+                  <div class="fbs-inline-form" style="margin-top:8px">
+                    <select class="select" id="fbpx-type" style="max-width:120px">
+                      <option value="residential">Dân cư</option>
+                      <option value="mobile_4g">Mobile 4G</option>
+                      <option value="isp">ISP tĩnh</option>
+                    </select>
+                    <input class="input" id="fbpx-label" placeholder="Nhãn (VD: VNPT HN)" style="flex:1;min-width:110px" />
+                    <button class="btn btn-primary btn-sm" onclick="importFbProxiesUi()">+ Nhập</button>
+                    <button class="btn btn-cyan btn-sm" onclick="checkFbProxiesUi()">🩺 Check</button>
+                    <button class="btn btn-sm" onclick="autoAssignFbProxiesUi()">⚡ Gắn 1-1</button>
+                  </div>
+                  <div class="table-wrap fbs-table-wrap" style="max-height:380px">
+                    <table class="table fbs-table">
+                      <thead><tr><th>Proxy</th><th>Trạng thái · QG</th><th>VIA</th><th style="width:40px"></th></tr></thead>
+                      <tbody id="fbpx-tbody"><tr><td colspan="4" class="fbs-empty">Chưa có proxy dân cư FB nào.</td></tr></tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- Bottom Collapsible Live Log Dock -->
+      <div class="log-dock" id="log-dock">
+        <div class="log-dock-bar" onclick="toggleLogDock()">
+          <span>🖥️ Nhật Ký Hệ Thống Trực Tiếp (<span id="log-count">0</span> dòng)</span>
+          <span id="log-toggle-lbl">▲ Mở rộng</span>
+        </div>
+        <div class="log-dock-body" id="log-dock-body"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: CREATE JOB / SLL BATCH -->
+  <div class="modal-backdrop" id="modal-create-job">
+    <div class="modal">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">🎬 Tạo Video Muse AI / Chạy Lô SLL</h2>
+          <div class="card-sub">Chọn Template + KOC + Product ID — tự sinh kịch bản 10s, nối FFmpeg 1080p + Sub + Ảnh góc</div>
+        </div>
+        <button class="btn btn-sm" onclick="closeModal('modal-create-job')">✕</button>
+      </div>
+
+      <div class="subtabs" id="job-mode-tabs">
+        <button class="subtab active" data-mode="single" onclick="setJobMode('single')">1 Video Chi Tiết</button>
+        <button class="subtab" data-mode="batch" onclick="setJobMode('batch')">Chạy Lô SLL (Nhiều Product ID)</button>
+      </div>
+
+      <div class="form-row">
+        <div>
+          <label class="label">Video Template (từ Skill-Video-Veo)</label>
+          <select class="select" id="cj-template" onchange="onJobTemplateChange()"></select>
+        </div>
+        <div>
+          <label class="label">Nhân Vật KOC (nv1–nv9 hoặc tự tạo)</label>
+          <select class="select" id="cj-char"></select>
+        </div>
+      </div>
+
+      <div id="cj-single-box">
+        <div class="form-row">
+          <div>
+            <label class="label">Sản phẩm đã crawl (hoặc nhập Product ID trực tiếp)</label>
+            <input class="input" id="cj-product" list="dl-products" placeholder="VD: 1731538566295553898 (tự crawl nếu chưa có)" />
+            <datalist id="dl-products"></datalist>
+          </div>
+          <div>
+            <label class="label">Tên Job</label>
+            <input class="input" id="cj-name" placeholder="Để trống sẽ tự đặt theo Template & SP" />
+          </div>
+        </div>
+      </div>
+
+      <div id="cj-batch-box" style="display:none">
+        <div class="form-group">
+          <label class="label">Danh sách Product ID (mỗi dòng 1 Product ID — hệ thống tự crawl & chạy song song nhiều Acc Muse)</label>
+          <textarea class="textarea" id="cj-batch-pids" rows="4" placeholder="1731538566295553898&#10;1731538566295553899&#10;1731538566295553900"></textarea>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div>
+          <label class="label">Kiểu Phụ Đề ASS Karaoke</label>
+          <select class="select" id="cj-sub"></select>
+        </div>
+        <div>
+          <label class="label">Bố Cục Ảnh Sản Phẩm Góc Màn Hình</label>
+          <select class="select" id="cj-overlay">
+            <option value="top_left">Góc trên trái (390px — #001 Nhà Xưởng / Review)</option>
+            <option value="top_left_compact">Góc trên trái gọn (310px — #007 Sức khỏe)</option>
+            <option value="top_right_compact">Góc trên phải gọn (310px)</option>
+            <option value="cta_white_card">Thẻ trắng CTA cuối video (260px)</option>
+            <option value="health_center_showcase">Showcase giữa màn hình (800px)</option>
+            <option value="none">Không chèn ảnh góc</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div>
+          <label class="label">Số phân cảnh × Độ dài (giây)</label>
+          <div class="flex-row">
+            <input class="input" type="number" id="cj-nscenes" value="3" min="1" max="8" style="width:90px" />
+            <span style="color:var(--muted)">cảnh ×</span>
+            <input class="input" type="number" id="cj-dur" value="10" min="4" max="15" style="width:90px" />
+            <span style="color:var(--muted)">giây</span>
+          </div>
+        </div>
+        <div>
+          <label class="label">Cơ chế nhất quán phân cảnh</label>
+          <select class="select" id="cj-continuity">
+            <option value="anchor_locked">Anchor-Locked (Song song cực nhanh trên nhiều Acc)</option>
+            <option value="end_frame_chain">End-Frame Chain (Nối khung cuối tuần tự mượt)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="flex-row" style="margin-bottom:12px">
+        <label style="display:flex;align-items:center;gap:6px;font-size:12.5px">
+          <input type="checkbox" id="cj-comment-en" /> Bật thẻ bình luận TikTok (Postfully)
+        </label>
+        <label style="display:flex;align-items:center;gap:6px;font-size:12.5px">
+          <input type="checkbox" id="cj-disc-en" /> Chèn khuyến cáo TPCN (Layer 1)
+        </label>
+      </div>
+
+      <div id="cj-script-section">
+        <div class="flex-row" style="justify-content:space-between;margin-bottom:6px">
+          <label class="label" style="margin:0">Kịch Bản Các Phân Cảnh 10s (JSON — có thể để trống để tự sinh hoặc nhấn Tạo Mẫu)</label>
+          <button class="btn btn-cyan btn-sm" onclick="previewAutoScript()">✨ Tạo Kịch Bản Mẫu 10s</button>
+        </div>
+        <textarea class="textarea" id="cj-scenes-json" rows="7" placeholder="Nhấn 'Tạo Kịch Bản Mẫu 10s' để xem trước và chỉnh sửa prompt + phụ đề từng cảnh, hoặc để trống để hệ thống tự sinh theo Template..."></textarea>
+      </div>
+
+      <div class="spacer"></div>
+      <div class="flex-row" style="justify-content:flex-end">
+        <button class="btn" onclick="closeModal('modal-create-job')">Hủy</button>
+        <button class="btn btn-primary" onclick="submitCreateJob()">🚀 Đưa Vào Hàng Chờ Chạy Ngay</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: ADD ACCOUNT (COOKIE OR AUTO-LOGIN) -->
+  <div class="modal-backdrop" id="modal-add-account">
+    <div class="modal">
+      <div class="card-header">
+        <h2 class="card-title">🔑 Thêm Tài Khoản Muse AI</h2>
+        <button class="btn btn-sm" onclick="closeModal('modal-add-account')">✕</button>
+      </div>
+      <div class="subtabs">
+        <button class="subtab active" id="acc-tab-cookie" onclick="setAccModalTab('cookie')">Nạp Cookie (JSON / Header)</button>
+        <button class="subtab" id="acc-tab-auto" onclick="setAccModalTab('auto')">Auto-Login SLL (email|2fa|proxy)</button>
+      </div>
+      <div id="acc-panel-cookie">
+        <div class="form-row">
+          <div><label class="label">Tên gợi nhớ (Label)</label><input class="input" id="ma-label" placeholder="Muse Acc #01" /></div>
+          <div><label class="label">Proxy riêng (tùy chọn)</label><input class="input" id="ma-proxy" placeholder="host:port:user:pass" /></div>
+        </div>
+        <div class="form-group">
+          <label class="label">Cookie (Dán Cookie Header, JSON, hoặc nhiều dòng <span class="mono">mail|pass|2fa|...|[{cookie}]</span>)</label>
+          <textarea class="textarea" id="ma-cookie" rows="5" placeholder="hatch_sess=...; hatch_vml=... HOẶC dán trực tiếp nhiều dòng mail|pass|2fa|...|[{...}]"></textarea>
+        </div>
+        <button class="btn btn-primary" onclick="submitAddCookieAccount()">💾 Lưu Tài Khoản</button>
+      </div>
+      <div id="acc-panel-auto" style="display:none">
+        <div class="form-group">
+          <label class="label">Danh sách tài khoản (mỗi dòng: <span class="mono">email|totp_secret|proxy</span>)</label>
+          <textarea class="textarea" id="ma-bulk-lines" rows="5" placeholder="user1@animee.tokyo|JBSWY3DPEHPK3PXP|1.2.3.4:8080:u:p"></textarea>
+        </div>
+        <div class="flex-row" style="margin-bottom:12px">
+          <label style="display:flex;align-items:center;gap:6px;font-size:12.5px"><input type="checkbox" id="ma-usca" /> Bắt buộc Proxy US/CA</label>
+          <span style="font-size:12px;color:var(--muted)">* Nếu gặp xác minh người dùng, Chrome sẽ giữ mở để bạn xác nhận thủ công rồi bấm Sync Cookie.</span>
+        </div>
+        <button class="btn btn-primary" onclick="submitBulkAutoLogin()">🚀 Chạy Auto-Login SLL</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: ADD CHARACTER -->
+  <div class="modal-backdrop" id="modal-add-char">
+    <div class="modal">
+      <div class="card-header">
+        <h2 class="card-title">🧑 Tạo / Cập Nhật Nhân Vật KOC</h2>
+        <button class="btn btn-sm" onclick="closeModal('modal-add-char')">✕</button>
+      </div>
+      <div class="form-row">
+        <div><label class="label">Mã ID (VD: nv10)</label><input class="input" id="mc-id" placeholder="Để trống tự sinh" /></div>
+        <div><label class="label">Tên nhân vật</label><input class="input" id="mc-name" placeholder="Minh Anh Review" /></div>
+      </div>
+      <div class="form-row">
+        <div><label class="label">Giới tính / Vùng miền</label><input class="input" id="mc-region" placeholder="Nữ · Miền Bắc" /></div>
+        <div><label class="label">Phong cách giọng đọc</label><input class="input" id="mc-tone" placeholder="Tự nhiên, nhiệt tình" /></div>
+      </div>
+      <div class="form-group">
+        <label class="label">Mô tả ngoại hình tiếng Anh (cho Muse AI giữ đồng nhất mặt)</label>
+        <textarea class="textarea" id="mc-app" rows="3" placeholder="Young Vietnamese woman in her mid-20s, warm smile, neat casual shirt..."></textarea>
+      </div>
+      <div class="form-group">
+        <label class="label">Hướng dẫn giọng đọc (Voice Prompt EN)</label>
+        <input class="input" id="mc-voice" placeholder="Warm bright Northern Vietnamese female voice, clear close mic" />
+      </div>
+      <div class="form-group">
+        <label class="label">Ảnh tham chiếu khuôn mặt (.jpg / .png)</label>
+        <input class="input" type="file" id="mc-file" accept="image/*" />
+      </div>
+      <button class="btn btn-primary" onclick="submitAddChar()">💾 Lưu Nhân Vật</button>
+    </div>
+  </div>
+
+  <!-- MODAL: MANUAL PRODUCT -->
+  <div class="modal-backdrop" id="modal-manual-prod">
+    <div class="modal">
+      <div class="card-header">
+        <h2 class="card-title">🛍️ Thêm Sản Phẩm Thủ Công</h2>
+        <button class="btn btn-sm" onclick="closeModal('modal-manual-prod')">✕</button>
+      </div>
+      <div class="form-row">
+        <div><label class="label">Product ID</label><input class="input" id="mp-id" placeholder="1731538566295553898" /></div>
+        <div><label class="label">Giá bán</label><input class="input" id="mp-price" placeholder="149.000đ" /></div>
+      </div>
+      <div class="form-group"><label class="label">Tên sản phẩm</label><input class="input" id="mp-title" placeholder="Tên sản phẩm..." /></div>
+      <div class="form-group"><label class="label">Mô tả / USP nổi bật</label><textarea class="textarea" id="mp-desc" rows="3"></textarea></div>
+      <div class="form-group"><label class="label">Chọn ảnh sản phẩm (có thể chọn nhiều ảnh)</label><input class="input" type="file" id="mp-files" multiple accept="image/*" /></div>
+      <button class="btn btn-primary" onclick="submitManualProd()">💾 Lưu Sản Phẩm</button>
+    </div>
+  </div>
+
+  <!-- MODAL: TEMPLATE DOC VIEWER / EDITOR -->
+  <div class="modal-backdrop" id="modal-tpl-doc">
+    <div class="modal">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title" id="td-title">Chi tiết Template</h2>
+          <div class="card-sub" id="td-sub"></div>
+        </div>
+        <button class="btn btn-sm" onclick="closeModal('modal-tpl-doc')">✕</button>
+      </div>
+      <div class="subtabs" id="td-file-tabs"></div>
+      <textarea class="textarea" id="td-content" rows="18"></textarea>
+      <div class="spacer"></div>
+      <div class="flex-row" style="justify-content:flex-end">
+        <button class="btn" onclick="closeModal('modal-tpl-doc')">Đóng</button>
+        <button class="btn btn-primary" onclick="saveTemplateDoc()">💾 Lưu Thay Đổi</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: CINEMA VIDEO PLAYER LIGHTBOX -->
+  <div class="modal-backdrop" id="modal-video-player" onclick="if(event.target===this) closeVideoPlayer()">
+    <div class="modal modal-cinema">
+      <div class="cinema-layout">
+        <div class="cinema-stage">
+          <button class="cinema-nav prev" onclick="stepCinemaVideo(-1)" title="Video trước (←)">‹</button>
+          <video id="cinema-video-el" controls playsinline></video>
+          <button class="cinema-nav next" onclick="stepCinemaVideo(1)" title="Video sau (→)">›</button>
+        </div>
+        <div class="cinema-inspector" id="cinema-inspector"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: RICH TEMPLATE DETAIL & VIDEO DEMO SHOWCASE -->
+  <div class="modal-backdrop" id="modal-tpl-showcase" onclick="if(event.target===this) closeTemplateShowcase()">
+    <div class="modal modal-tpl-showcase">
+      <div class="tpl-showcase-layout" id="tpl-showcase-body"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: CONFIGURE TIKTOK API KEYS (KALODATA + CHOCODE) -->
+  <div class="modal-backdrop" id="modal-ttapi-keys">
+    <div class="modal">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">🔑 Cấu Hình Khóa TikTok API (KaloData + ChoCode)</h2>
+          <div class="card-sub">Tự động lưu vào data/settings.json và đồng bộ ~/.kalopilot/token &amp; ~/.chocode/api_key</div>
+        </div>
+        <button class="btn btn-sm" onclick="closeModal('modal-ttapi-keys')">✕</button>
+      </div>
+      <div class="form-group">
+        <label class="label">KaloData Bearer Token (64 ký tự hex — để trống nếu giữ nguyên khóa cũ)</label>
+        <input class="input mono" id="mk-kalo-token" placeholder="VD: <64-ky-tu-hex-token>" />
+        <div class="card-sub" style="margin-top:4px">Cách lấy: Đăng nhập <b>kalodata.com</b> → mở <b>Kalopilot</b> → bấm <b>Cài đặt Agent Skill</b> (góc dưới trái) → copy chuỗi 64 ký tự hex.</div>
+      </div>
+      <div class="form-group">
+        <label style="display:flex;align-items:center;gap:6px;font-size:12.5px">
+          <input type="checkbox" id="mk-kalo-trial" checked /> Mặc định bật Trial Mode cho KaloData (1 category_id, limit &lt;= 10 — tương thích tài khoản dùng thử)
+        </label>
+      </div>
+      <div class="form-group">
+        <label class="label">ChoCode X-API-Key (dạng tk_live_... — để trống nếu giữ nguyên khóa cũ)</label>
+        <input class="input mono" id="mk-cho-key" placeholder="VD: tk_live_..." />
+        <div class="card-sub" style="margin-top:4px">Lấy khóa tại <b>chocode.com.vn</b> (cổng 145 endpoints TikTok App API).</div>
+      </div>
+      <div class="form-group">
+        <label class="label">Link Webhook Kho Web Đồng Bộ (TikTok Research Team — <span class="mono">/c/&lt;api_key&gt;</span>)</label>
+        <input class="input mono" id="mk-web-url" placeholder="VD: https://tt.leviettung01.workers.dev/c/<api_key>" />
+        <div class="card-sub" style="margin-top:4px">Tự động đồng bộ sản phẩm lên Kho Web song song với Kho Tool (dùng chung cho Web UI &amp; Bot Telegram).</div>
+      </div>
+      <div class="flex-row" style="justify-content:flex-end;margin-top:14px">
+        <button class="btn" onclick="closeModal('modal-ttapi-keys')">Đóng</button>
+        <button class="btn btn-primary" onclick="saveTikTokKeys()">💾 Lưu &amp; Kiểm Tra Kết Nối</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE-OVER DRAWER: JOB DETAIL & FAST REMUX 2S -->
+  <div class="drawer-backdrop" id="drawer-job" onclick="if(event.target===this) closeJobDrawer()">
+    <div class="drawer" id="drawer-job-body"></div>
+  </div>
+
+  <!-- MODAL: ĐĂNG TỚI NHIỀU PAGE (BATCH SCHEDULE) -->
+  <div class="modal-backdrop" id="modal-reels-batch" onclick="if(event.target===this) closeModal('modal-reels-batch')">
+    <div class="modal" style="max-width:860px;width:95vw;max-height:90vh;overflow-y:auto">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">🚀 Đăng tới nhiều Page (Tự nối đuôi slot trống)</h2>
+          <div class="card-sub">Lưu lịch cục bộ trên Studio — đến đúng giờ Chrome Extension mới mở Page bấm <b>Đăng</b> trực tiếp, không đè lịch cũ.</div>
+        </div>
+        <button class="btn btn-sm" onclick="closeModal('modal-reels-batch')">✕</button>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px">
+        <div class="form-group">
+          <label class="label">Chế độ chia video</label>
+          <select class="input" id="rb-mode" onchange="refreshReelsBatchPreview()">
+            <option value="distribute">Chia đều video cho các Page đã chọn (khuyên dùng)</option>
+            <option value="all_pages">Đăng toàn bộ video cho MỖI Page đã chọn</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="label">Chống đăng trùng video</label>
+          <select class="input" id="rb-dedupe" onchange="refreshReelsBatchPreview()">
+            <option value="page">Không trùng trên cùng 1 Page</option>
+            <option value="profile">1 video chỉ đăng duy nhất 1 Page trên toàn VIA</option>
+            <option value="none">Không chặn trùng</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="label">Chọn Fanpage đích (chỉ hiện Page đã chọn ở tab 1)</label>
+        <div class="reels-page-cards" id="rb-page-cards"></div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0">
+        <div class="form-group">
+          <label class="label">Caption chung (tùy chọn · hỗ trợ spintax {A|B|C})</label>
+          <input class="input" id="rb-global-cap" placeholder="Áp dụng cho các dòng đang trống..." oninput="applyGlobalBatchField('caption', this.value)" />
+        </div>
+        <div class="form-group">
+          <label class="label">Comment Affiliate chung (tùy chọn · hỗ trợ spintax)</label>
+          <input class="input" id="rb-global-cmt" placeholder="VD: {Link tham khảo|Xem chi tiết} tại đây: https://s.shopee.vn/..." oninput="applyGlobalBatchField('comment_text', this.value)" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="label">Xem trước &amp; chỉnh từng bài (<span id="rb-preview-cnt">0</span> bài sẽ xếp lịch · <span id="rb-skip-cnt" style="color:#f59e0b">0</span> bỏ qua)</label>
+        <div id="rb-preview-list" style="max-height:280px;overflow-y:auto;border:1px solid var(--border);border-radius:8px;padding:8px;display:flex;flex-direction:column;gap:8px"></div>
+      </div>
+      <div class="flex-row" style="justify-content:flex-end;gap:8px;margin-top:14px">
+        <button class="btn" onclick="closeModal('modal-reels-batch')">Hủy</button>
+        <button class="btn btn-primary" onclick="commitReelsBatch()">✅ Xác nhận lên lịch</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: IMPORT HÀNG LOẠT PAGE FACEBOOK -->
+  <div class="modal-backdrop" id="modal-reels-pages-import" onclick="if(event.target===this) closeModal('modal-reels-pages-import')">
+    <div class="modal" style="max-width:640px">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">📘 Thêm / Import hàng loạt Fanpage</h2>
+          <div class="card-sub">Mỗi dòng 1 Page theo mẫu: <span class="mono">Tên Page | fb_page_id (hoặc URL MBS) | bm_id | profile | ngách | bài/ngày</span></div>
+        </div>
+        <button class="btn btn-sm" onclick="closeModal('modal-reels-pages-import')">✕</button>
+      </div>
+      <div class="form-group">
+        <label class="label">Chrome Profile / VIA mặc định</label>
+        <input class="input" id="rpi-profile" value="VIA_01" />
+      </div>
+      <div class="form-group">
+        <label class="label">Danh sách Fanpage</label>
+        <textarea class="input mono" id="rpi-text" rows="7" placeholder="Linh Khéo Tay | 109876543210123 | 887766554433221 | VIA_01 | Thủ công | 5&#10;Đèn Trang Trí Tết | https://business.facebook.com/latest/home?asset_id=112233445566&amp;business_id=887766554433221 | | VIA_01 | Gia dụng | 5"></textarea>
+      </div>
+      <div class="flex-row" style="justify-content:flex-end;gap:8px">
+        <button class="btn" onclick="closeModal('modal-reels-pages-import')">Đóng</button>
+        <button class="btn btn-primary" onclick="submitReelsPagesImport()">💾 Lưu danh sách</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: XEM TRƯỚC & XÁC NHẬN KẾT QUẢ QUÉT PAGE (SCANNER v2.0) -->
+  <div class="modal-backdrop" id="modal-reels-scan-preview" onclick="if(event.target===this) closeModal('modal-reels-scan-preview')">
+    <div class="modal" style="max-width:960px;width:94vw">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">🔍 Xem trước kết quả quét Fanpage (Scanner v2.0)</h2>
+          <div class="card-sub" id="rsp-subtitle">Chỉ những Page bạn tick chọn mới được lưu vào sổ — mặc định chỉ tick sẵn Page khớp đủ 2 nguồn chính danh.</div>
+        </div>
+        <button class="btn btn-sm" onclick="closeModal('modal-reels-scan-preview')">✕</button>
+      </div>
+      <div class="fbs-scan-pills" id="rsp-summary-pills"></div>
+      <div class="fbs-scan-groups" id="rsp-groups-bar"></div>
+      <div class="fbs-scan-warn" id="rsp-warnings" style="display:none"></div>
+      <div class="flex-row" style="justify-content:space-between;align-items:center;gap:8px;margin:10px 0 8px;flex-wrap:wrap">
+        <div class="flex-row" style="gap:6px;flex-wrap:wrap">
+          <button class="btn btn-sm" onclick="toggleScanPreviewAll('both')">✅ Tick khớp 2 nguồn</button>
+          <button class="btn btn-sm" onclick="toggleScanPreviewAll('all')">☑ Tick tất cả có ID</button>
+          <button class="btn btn-sm" onclick="toggleScanPreviewAll('none')">☐ Bỏ tick</button>
+        </div>
+        <label class="flex-row muted" style="gap:6px;font-size:12px;cursor:pointer">
+          <input type="checkbox" id="rsp-select-new" />
+          Bật sẵn <b>Đang chạy</b> cho Page mới nhập
+        </label>
+      </div>
+      <div class="table-wrap fbs-table-wrap" style="max-height:420px">
+        <table class="table fbs-table">
+          <thead>
+            <tr>
+              <th style="width:34px;text-align:center">✓</th>
+              <th style="min-width:220px">Fanpage</th>
+              <th style="min-width:190px">ID định danh</th>
+              <th style="min-width:140px">Nhóm / BM</th>
+              <th style="width:130px">Độ khớp nguồn</th>
+              <th style="width:92px;text-align:right">Trạng thái</th>
+            </tr>
+          </thead>
+          <tbody id="rsp-tbody">
+            <tr><td colspan="6" class="fbs-empty">Chưa có dữ liệu quét.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="flex-row" style="justify-content:space-between;align-items:center;gap:8px;margin-top:12px">
+        <div class="muted" style="font-size:11.5px">Mẹo: Page khớp 1 nguồn (VD Task Access) không tự tick để bạn tự kiểm tra. Sau khi nhập, bấm <b>🩺</b> ở từng Page để xác thực quyền đăng thật trên MBS.</div>
+        <div class="flex-row" style="gap:8px;flex-shrink:0">
+          <button class="btn" onclick="closeModal('modal-reels-scan-preview')">Hủy</button>
+          <button class="btn btn-primary" id="btn-rsp-commit" onclick="commitScanPreview()">💾 Xác nhận nhập (<span id="rsp-checked-cnt">0</span>)</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: HƯỚNG DẪN CÀI CHROME EXTENSION -->
+  <div class="modal-backdrop" id="modal-reels-ext-guide" onclick="if(event.target===this) closeModal('modal-reels-ext-guide')">
+    <div class="modal" style="max-width:580px">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">🧩 Cài đặt Chrome Extension "Muse Auto Upload"</h2>
+          <div class="card-sub">100% thao tác trình duyệt thật — 0 Graph API — 0 tốn token AI khi đăng — không phụ thuộc Cloudflare Tunnel!</div>
+        </div>
+        <button class="btn btn-sm" onclick="closeModal('modal-reels-ext-guide')">✕</button>
+      </div>
+      <ol style="line-height:1.8;color:#cbd5e1;padding-left:20px;margin:8px 0 14px">
+        <li>Mở đúng trình duyệt <b>Chrome</b> (hoặc profile Antidetect) đang đăng nhập sẵn nick Facebook / VIA / BM cầm các Fanpage.</li>
+        <li>Truy cập <span class="mono" style="color:#38bdf8">chrome://extensions</span> và bật <b>Chế độ dành cho nhà phát triển (Developer mode)</b> ở góc trên phải.</li>
+        <li>Bấm <b>Tải tiện ích đã giải nén (Load unpacked)</b> và chọn thư mục:
+          <div class="mono" id="reels-ext-path-box" style="background:#070c16;border:1px solid var(--border);padding:8px 10px;border-radius:7px;margin-top:6px;word-break:break-all;color:#10b981">&lt;thư-mục-MuseAgentReels&gt;\fb_reels_extension</div>
+        </li>
+        <li>Bấm vào biểu tượng <b>Muse Auto Upload</b> trên thanh Chrome → đặt tên Profile (VD: <span class="mono">VIA_01</span>) → bấm <b>Lưu &amp; Kết nối</b>.</li>
+      </ol>
+      <div class="flex-row" style="justify-content:space-between;gap:8px">
+        <button class="btn btn-cyan" onclick="openReelsExtFolder()">📂 Mở thư mục Extension</button>
+        <button class="btn btn-primary" onclick="closeModal('modal-reels-ext-guide')">Đã hiểu</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: CÀI ĐẶT NHỊP ĐĂNG & COOLDOWN -->
+  <div class="modal-backdrop" id="modal-reels-settings" onclick="if(event.target===this) closeModal('modal-reels-settings')">
+    <div class="modal" style="max-width:480px">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">⚙ Cài đặt nhịp đăng &amp; chống spam</h2>
+          <div class="card-sub">Áp dụng cho Local Scheduler trên từng Chrome profile / VIA</div>
+        </div>
+        <button class="btn btn-sm" onclick="closeModal('modal-reels-settings')">✕</button>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        <div class="form-group"><label class="label">Nghỉ giữa 2 bài min (giây)</label><input type="number" class="input" id="rs-cmin" value="90" /></div>
+        <div class="form-group"><label class="label">Nghỉ giữa 2 bài max (giây)</label><input type="number" class="input" id="rs-cmax" value="180" /></div>
+        <div class="form-group"><label class="label">Lệch giờ ngẫu nhiên jitter (giây)</label><input type="number" class="input" id="rs-jitter" value="60" /></div>
+        <div class="form-group"><label class="label">Chống trùng mặc định</label>
+          <select class="input" id="rs-dedupe">
+            <option value="page">Theo từng Page</option>
+            <option value="profile">Theo toàn VIA</option>
+            <option value="none">Không chặn</option>
+          </select>
+        </div>
+        <div class="form-group"><label class="label">Đợi comment min (giây)</label><input type="number" class="input" id="rs-dmin" value="15" /></div>
+        <div class="form-group"><label class="label">Đợi comment max (giây)</label><input type="number" class="input" id="rs-dmax" value="40" /></div>
+        <div class="form-group"><label class="label">Domain Link riêng (VD: https://go.web.com)</label><input class="input mono" id="rs-custom-domain" placeholder="Để trống = dùng tunnel" /></div>
+        <div class="form-group"><label class="label">Giới hạn reply Inbox / Page / ngày</label><input type="number" class="input" id="rs-inbox-cap" value="25" /></div>
+        <div class="form-group" style="grid-column:1/-1"><label class="label">Facebook Graph API Token (CHỈ-ĐỌC, tùy chọn)</label><input type="password" class="input mono" id="rs-graph-token" placeholder="Để trống = dùng Extension đọc (an toàn)" /></div>
+        <div class="form-group" style="grid-column:1/-1"><label class="label">Meta Ad Library Token (miễn phí, tùy chọn)</label><input type="password" class="input mono" id="rs-adlib-token" placeholder="Dùng để tìm quảng cáo đối thủ chạy lâu" /></div>
+        <div class="form-group"><label class="label">Shopee Affiliate ID (an_redir)</label><input class="input mono" id="rs-shopee-aff-id" placeholder="VD: 17345670123" /></div>
+        <div class="form-group"><label class="label">Shopee Open API App ID</label><input class="input mono" id="rs-shopee-app-id" placeholder="Tùy chọn — ra link ngắn" /></div>
+        <div class="form-group"><label class="label">Shopee Open API Secret</label><input type="password" class="input mono" id="rs-shopee-app-secret" placeholder="Để trống = giữ nguyên" /></div>
+        <div class="form-group"><label class="label">ChoCode Shopee API Key</label><input type="password" class="input mono" id="rs-chocode-shopee-key" placeholder="Trống = dùng key TikTok" /></div>
+      </div>
+      <div class="flex-row" style="justify-content:flex-end;gap:8px;margin-top:12px">
+        <button class="btn" onclick="closeModal('modal-reels-settings')">Đóng</button>
+        <button class="btn btn-primary" onclick="saveReelsSettings()">💾 Lưu cài đặt</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-wrap" id="toast-wrap"></div>
+  <script src="/static/app.js?v=20261217v10"></script>
+  <script src="/static/reels_manager.js?v=20261217v10"></script>
+  <script src="/static/fb_suite.js?v=20261217v10"></script>
+  <script src="/static/reels_studio.js?v=20261217v10"></script>
+  <script src="/static/agent_bridge.js?v=20261217v10"></script>
+</body>
+</html>

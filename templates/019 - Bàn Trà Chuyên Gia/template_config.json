@@ -1,0 +1,19 @@
+{
+  "code": "019",
+  "id": "ban_tra_chuyen_gia",
+  "folder_name": "019 - Bàn Trà Chuyên Gia",
+  "name": "019 - Bàn Trà Chuyên Gia (Sức khỏe & Mỹ phẩm)",
+  "subtitle": "5 bước chuẩn chuyên gia đời thường • Ảnh cận cảnh nửa dưới màn hình • Hết câu cắt cảnh luôn • Sạch Policy",
+  "badge": "019 • BÀN TRÀ 5 BƯỚC",
+  "category": "Sức khỏe & Làm đẹp",
+  "description": "Template 019 (Phân tích từ bố cục Bàn Trà Chuyên Gia): Liệt kê trực diện biểu hiện sinh hoạt đời thường → Khoét sâu bất tiện lặp lại → Đưa tên SP + Công nghệ/Xuất xứ + Cận cảnh kết cấu viên/kem → Hướng dẫn liều dùng Sáng–Tối cụ thể → Dặn sinh hoạt khoa học & chốt 'bấm vào giỏ hàng bên tay trái, giá tốt các bác tham khảo nha'. Hết chữ cắt cảnh ngay lập tức.",
+  "scenes_per_video": 5,
+  "scene_duration_sec": 10,
+  "video_aspect": "9:16",
+  "trim_scene_silence": true,
+  "max_internal_pause_sec": 0.12,
+  "overlay_layout": "health_center_showcase",
+  "overlay_box_size": 760,
+  "enable_health_disclaimer": true,
+  "has_subtitles": true
+}

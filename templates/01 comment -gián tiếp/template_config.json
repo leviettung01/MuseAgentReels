@@ -1,0 +1,16 @@
+{
+  "code": "01",
+  "id": "comment_gian_tiep",
+  "name": "01 comment -gián tiếp",
+  "category": "Đa ngành (Sức khỏe, Làm đẹp & Gia dụng)",
+  "scenes_per_video": 4,
+  "scene_duration_sec": 10,
+  "video_aspect": "9:16",
+  "continuity_mode": "anchor_locked",
+  "has_subtitles": true,
+  "default_subtitle": "SUB-002",
+  "overlay_layout": "top_left_compact",
+  "enable_comment_card": true,
+  "enable_health_disclaimer": false,
+  "description": "Bộ 14 mẫu & 6 công thức Đọc Comment Viral Gián Tiếp (Mắng yêu nghi ngờ, Hoảng hốt quá êm, Tả thực hài đòi hộp to, Thách đố ngang tàng, Review xưng Tao hỏi ngưng dùng, Nỗi đau chạm tự ái) + Diễn xuất 3 nhịp chuẩn Standard #11 & #12."
+}

@@ -1,0 +1,2 @@
+# HARD POV
+Template 024 là POV cận tay cứng: needs_character=false, needs_product=false, character_id rỗng, preserve_prompt=true, continuity_mode=anchor_locked. Scene bắt buộc dùng video_prompt bắt đầu [PRODUCTION_CONTEXT], tabletop fills frame, NO PERSON EXISTS. Không bao giờ có presenter/mặt/thân.

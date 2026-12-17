@@ -1,0 +1,53 @@
+# Virtual environments & Python caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+*.egg-info/
+dist/
+build/
+
+# Runtime data, databases, secrets, cookies, generated media & final videos
+data/*
+!data/repo_research_catalog.json
+!data/tts_vietnamese_rules.md
+!data/viral_comment_hooks_14.md
+!data/daumegym31_pain_trust_template.md
+!data/watch_channels.json
+!data/broll_library/
+!data/broll_library/**
+*.db
+*.db-wal
+*.db-shm
+*.log
+*.tmp
+*.bak
+.env
+.env.*
+*Cookie*.txt
+*cookie*.txt
+*FullCookie*.txt
+*Short_*.txt
+
+# OS / IDE noise
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Local one-off scratch scripts & runtime media in broll_library
+scratch/
+data/broll_library/**/*.mp4
+data/broll_library/**/*.mov
+data/broll_library/**/*.mkv
+data/broll_library/**/*.jpg
+data/broll_library/**/*.jpeg
+data/broll_library/**/*.png
+*.key
+*.pem
+
+# Heavy third-party voice-conversion runtime & model checkpoints (install via tools/install_seed_vc.bat)
+tools/seed-vc/
+

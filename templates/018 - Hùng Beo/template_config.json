@@ -1,0 +1,112 @@
+{
+  "code": "018",
+  "id": "hung_beo",
+  "folder_name": "018 - Hùng Beo",
+  "name": "018 - Hùng Beo",
+  "subtitle": "Hook đối thoại mua 10 cái • Neo chênh giá gốc vs trợ giá tùy nick • Ngoại hình + Thông số + Cấp độ thực tế • Chốt giới hạn hôm nay",
+  "badge": "018 • HÙNG BEO",
+  "category": "Gia dụng",
+  "reference_url": "https://vt.tiktok.com/ZS95akLMnkCwo-jb89C/",
+  "description": "Template Gia Dụng 018 - Hùng Beo (Đối thoại Trợ giá): Mở đầu bằng hook đối thoại thật giữa khách & người bán ('Nếu đúng [giá] tao mua cho mày 10 cái' — 'Bác mua cho em một cái thôi là em rất cảm ơn rồi'), neo chênh giá bình thường với giá mã trợ giá tùy từng nick ở giỏ góc trái bên dưới. Phần 2–3 đi vào không gian đặt để sang trọng, thông số nổi bật, tiện ích điều khiển/hẹn giờ, phân tách trải nghiệm từng cấp độ thực tế và độ bền tiết kiệm điện. Phần 4 chốt trợ giá tùy nick chỉ áp dụng trong hôm nay (bỏ 'miễn ship').",
+  "default_videos_per_character": 1,
+  "preferred_character_keys": [
+    "nv1",
+    "nv2",
+    "nv3",
+    "nv4"
+  ],
+  "character_assignment_rule": "distinct_character_and_outfit_per_product",
+  "one_character_per_product": true,
+  "only_preferred_characters": false,
+  "scenes_per_video": 4,
+  "scene_duration_sec": 10,
+  "video_aspect": "9:16",
+  "image_resolution": "2K (1536x2752)",
+  "video_resolution": "1080p • 30 FPS",
+  "skip_thumbnail": true,
+  "use_first_frame_i2v": true,
+  "use_ai_script": true,
+  "enable_comment_hook": false,
+  "postprocess_speech_continuity": true,
+  "max_internal_pause_sec": 0.14,
+  "speech_tempo": 1.0,
+  "playback_speed": 1.0,
+  "trim_scene_silence": true,
+  "overlay_layout": "top_left_compact",
+  "overlay_box_size": 310,
+  "enable_health_disclaimer": false,
+  "has_subtitles": true,
+  "tags": [
+    "018 - Hùng Beo",
+    "Gia dụng",
+    "Hook đối thoại",
+    "Săn mã trợ giá tùy nick",
+    "Auto theo giá SP",
+    "Chuẩn Policy TikTok Shop"
+  ],
+  "script_structure": {
+    "parts_count": 4,
+    "target_chars_per_part": 200,
+    "char_range_per_part": [
+      180,
+      220
+    ],
+    "auto_price_tier_rule": "Kiểm tra product.price trước khi viết để đặt mốc giá trợ giá thực tế (ví dụ dưới 350 nghìn so với giá bình thường 1 triệu 300 nghìn, hoặc quy đổi tỷ lệ tương ứng với giá thật của sản phẩm trên sàn).",
+    "addressing": "em / các bác",
+    "tone": "Tự nhiên, duyên dáng, gần gũi như đối thoại trực tiếp với khách; tươi tắn rạng rỡ, phấn khởi, giàu năng lượng (không nhăn mày, không cười thành tiếng); nói rõ ràng dứt khoát và nối liền mạch không khoảng trống.",
+    "forbidden_rules": [
+      "TUYỆT ĐỐI BỎ: miễn ship, miễn phí ship, freeship, free ship",
+      "Từ tuyệt đối/phóng đại/so sánh lố: nhất, số 1, tốt nhất, rẻ nhất, hoàn hảo, tuyệt đối, 100%, vĩnh viễn, cam kết, bảo đảm, chắc chắn",
+      "Từ y tế/bệnh lý: bệnh, bệnh lý, điều trị, đặc trị, chữa, trị, khỏi",
+      "Từ ép mua/câu tương tác: mua ngay đi, lừa đảo, bán phá giá, rẻ sập sàn, like, follow, chia sẻ"
+    ],
+    "parts": [
+      {
+        "part": 1,
+        "title": "Hook đối thoại mua 10 cái + Neo giá trợ giá tùy nick",
+        "rule": "Mở đầu bằng câu đối thoại phản hồi khách ('Nếu đúng [giá] tao mua cho mày 10 cái. Bác mua cho em một cái thôi là em rất cảm ơn rồi...'), nhấn chưa tới [giá] so với giá bình thường, tùy từng nick có mã trợ giá ở giỏ góc trái bên dưới."
+      },
+      {
+        "part": 2,
+        "title": "Ngoại hình sang trọng + Thông số cấu tạo nổi bật",
+        "rule": "Nêu bối cảnh đặt để đẹp mắt (phòng khách, phòng ngủ, gian bếp...) và 2–3 thông số cấu tạo nổi bật tạo cảm giác xịn và hiệu quả rõ rệt."
+      },
+      {
+        "part": 3,
+        "title": "Tiện ích điều khiển + Trải nghiệm từng cấp độ & Độ bền",
+        "rule": "Mô tả tiện ích thao tác (điều khiển trực tiếp/từ xa, hẹn giờ...), ví dụ rõ mức nhẹ vs mức mạnh, công suất tiết kiệm điện và độ bền dùng lâu dài."
+      },
+      {
+        "part": 4,
+        "title": "Chốt trợ giá tùy nick & Giới hạn trong hôm nay (Bỏ miễn ship)",
+        "rule": "Nhắc lại hôm nay đang có trợ giá tùy từng nick chưa tới [giá] trên giỏ góc trái, nhấn mạnh giá khuyến mãi chỉ áp dụng trong hôm nay và kết thúc bằng đúng câu 'các bác bấm vào giỏ tham khảo luôn nhé'."
+      }
+    ]
+  },
+  "scene_breakdown": [
+    {
+      "scene": 1,
+      "title": "Phần 1 (0–10s): Hook đối thoại + Neo giá trợ giá tùy nick",
+      "purpose": "Mở đầu bằng câu đối thoại 'mua 10 cái' hút dừng lướt, neo giá trợ giá so với giá gốc và gọi kiểm tra giỏ hàng góc trái.",
+      "camera": "Medium close-up cạnh hoặc cầm sản phẩm thực tế trong không gian sáng sạch, thần thái tươi tắn rạng rỡ, phấn khởi, giàu năng lượng (không nhăn mày, không cười thành tiếng), chỉ dứt khoát góc trái và nối liền sang Cảnh 2."
+    },
+    {
+      "scene": 2,
+      "title": "Phần 2 (10–20s): Ngoại hình sang trọng + Thông số nổi bật",
+      "purpose": "Cho thấy độ đẹp sang khi đặt trong phòng khách/phòng ngủ và nhấn thông số cấu tạo cốt lõi.",
+      "camera": "Khung hình rõ sản phẩm ở cự ly trung cận, chỉ tay trực tiếp vào chi tiết cấu tạo nổi bật (cánh/thân/bề mặt), dứt câu chuyển cảnh ngay."
+    },
+    {
+      "scene": 3,
+      "title": "Phần 3 (20–30s): Tiện ích điều khiển + Cấp độ & Độ bền",
+      "purpose": "Minh họa thao tác điều khiển trực tiếp/từ xa, phân biệt chế độ nhẹ–mạnh, công suất tiết kiệm và độ bền dùng điện trực tiếp.",
+      "camera": "Thao tác bấm/điều chỉnh sản phẩm trực quan trên tay, biểu cảm hào hứng rõ ràng, nối liền không khoảng trống sang Cảnh 4."
+    },
+    {
+      "scene": 4,
+      "title": "Phần 4 (30–40s): Chốt trợ giá tùy nick & Giới hạn hôm nay",
+      "purpose": "Nhắc trợ giá tùy nick chưa tới mức giá ưu đãi chỉ trong hôm nay (sẽ thay đổi khi kết thúc khuyến mãi) và chốt câu 'các bác bấm vào giỏ tham khảo luôn nhé' kèm chỉ giỏ hàng góc trái.",
+      "camera": "Thần thái tươi tắn rạng rỡ, phấn khởi, giàu năng lượng (không nhăn mày, không cau có, không cười thành tiếng), nói rõ dứt khoát và chỉ tay về giỏ hàng góc trái."
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "code": "022",
+  "id": "sk1_chuyen_gia_suc_khoe",
+  "folder_name": "SK 1",
+  "name": "SK 1",
+  "subtitle": "Chuyên Gia Tư Vấn Sức Khỏe 4 Phần Liền Mạch • Nhịp Nhanh 1.22x (~28s) • Cầm Sản Phẩm 1:1 Khớp Khẩu Hình",
+  "badge": "022 • SK 1",
+  "category": "Sức khỏe & Thảo dược",
+  "description": "Template SK 1 đúc kết từ video mẫu thành công 1738568768494208854_nv3_v1.mp4 (27.9s, tốc độ 1.22x) và nâng cấp ĐI THẲNG NỖI ĐAU ngay từ âm tiết đầu tiên (tuyệt đối bỏ câu chào hỏi, bỏ 'bác nào / anh chị nào / nếu còn bác nào / cho nên bác nào'): Cấu trúc 4 phần liền mạch như một hơi thở (Vào thẳng nỗi đau 1 -> Nỗi đau 2 trực diện + giới thiệu SP -> Nguồn gốc chuẩn kiểm định + bảng thành phần cốt lõi & cơ chế từ gốc -> 2 vế chốt gọn: Lời khuyên trực diện + 'Hôm nay đang có giá tốt, bấm vào bên tay trái chốt luôn nhé'). Khung dọc 9:16 bán thân cửa hàng chuyên gia xóa phông f/2.0 tự động khớp sản phẩm, giữ vững duy nhất 1 sản phẩm thật tỉ lệ 1:1 trên tay trái, tay phải diễn xuất đếm thành phần & chỉ góc trái, thần thái tươi tỉnh năng lượng KHÔNG cười, tốc độ 1.22x sắc gọn khớp 100% khẩu hình.",
+  "default_videos_per_character": 1,
+  "preferred_character_keys": [
+    "nv3",
+    "nv4",
+    "nv1",
+    "nv2"
+  ],
+  "scenes_per_video": 4,
+  "scene_duration_sec": 10,
+  "video_aspect": "9:16",
+  "video_resolution": "1080p • 30 FPS",
+  "continuity_mode": "anchor_locked",
+  "playback_speed": 1.22,
+  "trim_scene_silence": true,
+  "max_internal_pause_sec": 0.28,
+  "overlay_layout": "top_left_compact",
+  "overlay_box_size": 310,
+  "enable_comment_hook": false,
+  "enable_health_disclaimer": false,
+  "has_subtitles": true,
+  "tags": [
+    "SK 1",
+    "Chuyên gia 4 phần liền mạch",
+    "Nhịp nhanh 1.22x (~28s)",
+    "100% thành phần & công năng",
+    "100% viết số bằng chữ"
+  ],
+  "setting_modes": [
+    {
+      "key": "oriental_herbal",
+      "name": "Phòng trà tư vấn Đông y dược liệu cao cấp (Trà thảo mộc, sâm nhung, bổ thận, dưỡng sinh)",
+      "setting": "Phòng tư vấn Đông y gỗ óc chó ấm áp, ánh đèn lồng vàng nhẹ bokeh f/2.0, bàn gỗ phía mép dưới đặt chén trà sứ tinh gọn bên cạnh"
+    },
+    {
+      "key": "modern_nutrition",
+      "name": "Studio dinh dưỡng & sức khỏe hiện đại sáng thoáng (Magie, Canxi, Vitamin, Kẽm, TPCN quốc tế)",
+      "setting": "Phòng tư vấn dinh dưỡng hiện đại sáng thoáng, nắng dịu qua rèm voan trắng, kệ gỗ sồi và cây xanh tự nhiên bokeh f/2.0"
+    },
+    {
+      "key": "skincare_herbal",
+      "name": "Bàn tư vấn chăm sóc & phục hồi da dịu nhẹ (Kem dưỡng thảo dược, serum, mỹ phẩm)",
+      "setting": "Không gian tư vấn chăm sóc da tối giản ánh sáng mềm mại, bàn đá sáng màu cùng điểm nhấn lá xanh dịu mắt bokeh f/2.0"
+    }
+  ],
+  "script_structure": {
+    "parts_count": 4,
+    "words_per_part": [
+      32,
+      35
+    ],
+    "target_final_duration_sec": [
+      27,
+      29
+    ],
+    "addressing": "em / bác / các bác",
+    "tone": "Giọng chuyên gia tư vấn 1-1 chân thành, có điểm nhấn cảm xúc đồng cảm ở Phần 1-2 và dứt khoát chuyên môn ở Phần 3-4; phát âm tròn vành rõ chữ (32-35 chữ/cảnh gốc -> xuất hậu kỳ 1.22x nhanh gọn ~28s khớp 100% khẩu hình); thần thái tươi tỉnh giàu năng lượng nhưng TUYỆT ĐỐI KHÔNG cười nhe răng, KHÔNG cười thành tiếng.",
+    "parts": [
+      {
+        "part": 1,
+        "title": "Phần 1 (0–7s xuất): Đi Thẳng Nỗi Đau 1 (Tuyệt đối KHÔNG chào hỏi / KHÔNG 'bác nào, anh chị nào')",
+        "rule": "Vào thẳng 2-3 nỗi đau/tình huống thực tế gây khó chịu ngay từ chữ đầu tiên (KHÔNG 'Xin chào', KHÔNG 'Bác nào...', KHÔNG 'Anh chị nào...'). KHÔNG chốt dừng ở cuối để nối hơi thở tự nhiên sang Phần 2."
+      },
+      {
+        "part": 2,
+        "title": "Phần 2 (7–14s xuất): Nỗi Đau 2 Trực Diện + Giới Thiệu Sản Phẩm",
+        "rule": "Nối thẳng nhóm nỗi đau/vấn đề thực tế thứ hai (tuyệt đối KHÔNG đệm 'Nếu còn bác nào...') rồi chốt mượt bằng '...thì tìm hiểu ngay [Tên sản phẩm] này.'"
+      },
+      {
+        "part": 3,
+        "title": "Phần 3 (14–21s xuất): Nguồn Gốc Chuẩn Kiểm Định + Thành Phần Cốt Lõi & Cơ Chế Từ Gốc",
+        "rule": "Tập trung 100% vào xuất xứ/chuẩn chất lượng (Gê Em Pê / nhà máy quốc tế / nhà xuất bản / thảo mộc tự nhiên sạch không chất bảo quản) + 3-5 hoạt chất/giá trị chủ lực + cơ chế giải quyết nỗi đau từ gốc (tuyệt đối KHÔNG mô tả lặt vặt)."
+      },
+      {
+        "part": 4,
+        "title": "Phần 4 (21–28s xuất): 2 Vế Chốt Gọn Trực Diện — Lời Khuyên Chân Thành + Bấm Góc Trái Chốt Luôn",
+        "rule": "Vế 1 (KHÔNG đệm 'Cho nên bác nào'): 'Muốn [mục tiêu cải thiện/giải quyết vấn đề] thì nên dùng/sắm sớm nhé.' Vế 2 cố định: 'Hôm nay đang có giá tốt, bấm vào bên tay trái chốt luôn nhé.'"
+      }
+    ]
+  }
+}

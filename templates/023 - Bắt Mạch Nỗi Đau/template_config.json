@@ -1,0 +1,103 @@
+{
+  "code": "023",
+  "id": "bat_mach_noi_dau_6_chang",
+  "folder_name": "023 - Bắt Mạch Nỗi Đau",
+  "name": "023 - Bắt Mạch Nỗi Đau & Chốt Mềm",
+  "subtitle": "Kịch Bản 6 Chặng / 5 Cảnh Đời Thường (Học Từ Video 3.77M View @daumegym31) • Giọng Người Thật cfg 0.55 • 0% Từ Cấm",
+  "badge": "023 • Bắt Mạch 6 Chặng",
+  "category": "Tổng hợp (Sức khỏe, Làm đẹp & Gia dụng)",
+  "description": "Template 023 đúc kết từ video bán hàng đạt 3.77 triệu lượt xem của @daumegym31 (ZSGL7LGft) và tích hợp trọn vẹn Bộ Quy Tắc Chuẩn TTS 6 Nhóm (Standard #7) + Khẩu Ngữ Đời Thường 8–15 Chữ/Câu (Standard #8) của chủ kênh Nguyễn Gia Chung. Cấu trúc 6 chặng nén gọn vào 5 cảnh Muse (~38–42 giây, mật độ lời 94–98%): (1) Bắt thẳng triệu chứng song hành + Chẩn gốc rễ dễ hiểu → (2) Phá thói quen xử lý sai + Chuyển hướng Ngoài → Trong → (3) Trao giải pháp + Cơ chế an toàn chính sách + Đếm 3–5 thành phần/chi tiết thật → (4) Lặp chiến lược chân dung khách + Cách dùng nhàn + Neo độ dôi theo số ngày → (5) Gỡ nỗi sợ thầm kín dùng lâu dài + Chốt mềm điềm tĩnh không hối thúc. Dùng được cho mọi ngành hàng (thảo dược, TPCN, mỹ phẩm, gia dụng).",
+  "default_videos_per_character": 1,
+  "preferred_character_keys": [
+    "nv5",
+    "nv3",
+    "nv4",
+    "nv1",
+    "nv6"
+  ],
+  "scenes_per_video": 5,
+  "scene_duration_sec": 10,
+  "video_aspect": "9:16",
+  "video_resolution": "1080p • 30 FPS",
+  "continuity_mode": "anchor_locked",
+  "playback_speed": 1.07,
+  "trim_scene_silence": true,
+  "max_internal_pause_sec": 0.34,
+  "smooth_transitions": false,
+  "voice_clone_unify": true,
+  "voice_clone_f0": true,
+  "voice_clone_steps": 24,
+  "voice_clone_cfg_rate": 0.55,
+  "overlay_layout": "top_left_compact",
+  "overlay_box_size": 310,
+  "enable_comment_hook": false,
+  "enable_health_disclaimer": false,
+  "has_subtitles": true,
+  "default_subtitle": "SUB-002",
+  "tags": [
+    "023",
+    "Bắt Mạch Nỗi Đau",
+    "Chốt Mềm Điềm Tĩnh",
+    "6 Chặng 5 Cảnh",
+    "Khẩu Ngữ 8-15 Chữ",
+    "Giọng Người Thật cfg 0.55",
+    "0% Từ Cấm TikTok Shop"
+  ],
+  "setting_modes": [
+    {
+      "key": "herbal_authority",
+      "name": "Kệ thảo dược Đông y / Phòng tư vấn chuyên gia (Trà thảo mộc, cao lá, dưỡng sinh)",
+      "setting": "Góc máy cố định 1 khung hình: bàn gỗ ấm có khay trà/sản phẩm thật trước mặt, phía sau là kệ gỗ xếp ngay ngắn nhiều hũ thảo mộc tạo tín nhiệm chuyên gia ngay trong 0.5 giây đầu"
+    },
+    {
+      "key": "modern_health_studio",
+      "name": "Studio tư vấn dinh dưỡng & sức khỏe hiện đại (Omega-3, Vitamin, TPCN, Mỹ phẩm)",
+      "setting": "Bàn tư vấn gọn sạch, ánh sáng ấm sang hoặc tự nhiên mềm mại, hộp sản phẩm dựng ngay ngắn trên bàn và 1 tay giữ chắc vỉ/chai sản phẩm thật tỷ lệ 1:1"
+    },
+    {
+      "key": "real_home_lifestyle",
+      "name": "Không gian nhà ở đời thường sáng thoáng (Gia dụng, bếp núc, phòng khách)",
+      "setting": "Bàn ăn hoặc đảo bếp sáng sủa như nhà thật, đặt sẵn bối cảnh sử dụng thực tế của món gia dụng (bình hoa, đồ bếp, sân vườn) để mở màn thao tác thật ngay 3 giây đầu"
+    }
+  ],
+  "script_structure": {
+    "parts_count": 5,
+    "words_per_part": [
+      33,
+      37
+    ],
+    "target_final_duration_sec": [
+      37,
+      41
+    ],
+    "addressing": "Thống nhất 100% từ đầu đến cuối theo tệp khách (em – các bác/cô bác | em – mấy chị | em – các anh chị)",
+    "tone": "Giọng trò chuyện tâm sự 1-1 như người quen/người làm nghề có tâm đang mách nước thật; câu ngắn 8–15 chữ; dùng hạt đệm khẩu ngữ tự nhiên cuối mệnh đề (nhé, này, đi, mà); tuyệt đối 0% từ quảng cáo sáo rỗng; phát âm tròn vành rõ chữ chuẩn TTS 6 nhóm.",
+    "parts": [
+      {
+        "part": 1,
+        "title": "Cảnh 1 (0–8s) — Chặng 1: Bắt thẳng triệu chứng song hành + Chẩn gốc rễ dễ hiểu",
+        "rule": "Khẳng định thẳng 2 triệu chứng/bất tiện cụ thể bằng cấu trúc song hành (KHÔNG hỏi vòng vo, KHÔNG chào hỏi), rồi gọi tên nguyên nhân gốc dễ hiểu để tạo khoảnh khắc 'À hóa ra là thế!'. Mở màn có hành động thật với sản phẩm/chỉ đúng điểm đau."
+      },
+      {
+        "part": 2,
+        "title": "Cảnh 2 (8–16s) — Chặng 2: Phá thói quen xử lý sai + Chuyển hướng Ngoài → Trong",
+        "rule": "Phủ định thẳng 2–3 cách xử lý tạm bợ khách hay làm ở nhà ('đừng có..., đừng có... thế này nhé, chả ăn thua đâu'), rồi dẫn giải pháp tự nhiên như lời khuyên ('mình xử lý từ gốc/bên trong đi, tham khảo ngay [Sản phẩm] này cho em nhé')."
+      },
+      {
+        "part": 3,
+        "title": "Cảnh 3 (16–24s) — Chặng 3: Cơ chế hình tượng an toàn Policy + Đếm 3–5 thành phần/chi tiết thật",
+        "rule": "Dùng từ ngữ cơ chế dễ hình dung & an toàn TikTok Shop ('cực kỳ phù hợp để hỗ trợ...', 0% từ chữa/trị/thuốc), sau đó liệt kê cụ thể 3–5 thành phần hoặc điểm cấu tạo thực tế kết hợp tay rảnh đếm từng đầu ngón tay."
+      },
+      {
+        "part": 4,
+        "title": "Cảnh 4 (24–32s) — Chặng 4 & 5: Lặp chân dung khách + Cách dùng siêu gọn + Neo độ dôi theo ngày",
+        "rule": "Lặp 1 nhịp cụm neo 'Rất hợp với / Cực kỳ phù hợp...' kèm 2 nỗi đau rõ nhất, tiếp nối ngay cách dùng cụ thể tính bằng phút/gói/viên (viết chữ 100% chuẩn TTS) và neo độ dôi theo số ngày sử dụng để khách tự thấy rẻ."
+      },
+      {
+        "part": 5,
+        "title": "Cảnh 5 (32–40s) — Chặng 6: Gỡ nỗi sợ thầm kín dùng lâu dài + Chốt mềm điềm tĩnh",
+        "rule": "Chủ động hóa giải nỗi lo lớn nhất (sợ hại người/tanh/không vừa/nhanh hỏng) bằng điệp ngữ dân dã ('ngày này qua ngày khác vẫn lành tính/bền lắm'), kẹp social proof nhẹ tự nhiên, rồi chốt điềm tĩnh không hối thúc ('cần dùng cho mình hay người thân... giỏ hàng em để ngay góc trái nhé')."
+      }
+    ]
+  }
+}

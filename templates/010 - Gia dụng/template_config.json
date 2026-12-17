@@ -1,0 +1,111 @@
+{
+  "code": "010",
+  "id": "gia_dung",
+  "folder_name": "010 - Gia dụng",
+  "name": "010 - Gia dụng (Tự động theo giá SP)",
+  "subtitle": "Gộp 010–015 • Tự động theo giá bán thực tế (<30k / <50k / <90k / <100k / <150k / <200k...) • 4 phần ~200 ký tự",
+  "badge": "010 • GIA DỤNG THEO GIÁ SP",
+  "category": "Gia dụng",
+  "description": "Template Gia Dụng hợp nhất (gộp từ 010–015): Tự động kiểm tra giá bán thực tế của sản phẩm trên sàn để tính chính xác phân khúc giá ưu đãi & giá tham khảo thị trường (<30k, <50k, <90k, <100k, <150k, <200k...). Cấu trúc 4 phần (~180–210 ký tự/phần): (1) Báo ngày cuối săn sale theo đúng giá sản phẩm & gọi bấm giỏ hàng; (2) Góc nhìn chuyên gia mộc mạc về công năng & hiệu quả thực tế; (3) So sánh giá ngoài với giá ưu đãi gắn thao tác trực tiếp trên tay; (4) Lời khuyên 'Bác nào mà muốn...' chốt bấm giỏ hàng.",
+  "default_videos_per_character": 1,
+  "preferred_character_keys": [
+    "nv1",
+    "nv2",
+    "nv3",
+    "nv4"
+  ],
+  "character_assignment_rule": "distinct_character_and_outfit_per_product",
+  "one_character_per_product": true,
+  "only_preferred_characters": false,
+  "scenes_per_video": 4,
+  "scene_duration_sec": 10,
+  "video_aspect": "9:16",
+  "image_resolution": "2K (1536x2752)",
+  "video_resolution": "1080p • 30 FPS",
+  "skip_thumbnail": true,
+  "use_first_frame_i2v": true,
+  "use_ai_script": true,
+  "enable_comment_hook": false,
+  "postprocess_speech_continuity": true,
+  "max_internal_pause_sec": 0.14,
+  "speech_tempo": 1.0,
+  "playback_speed": 1.0,
+  "trim_scene_silence": true,
+  "overlay_layout": "top_left_compact",
+  "overlay_box_size": 310,
+  "enable_health_disclaimer": false,
+  "has_subtitles": true,
+  "tags": [
+    "010 - Gia dụng",
+    "Tự động theo giá SP",
+    "4 phần ~200 ký tự",
+    "Góc nhìn chuyên gia",
+    "Chuẩn Policy TikTok Shop"
+  ],
+  "script_structure": {
+    "parts_count": 4,
+    "target_chars_per_part": 200,
+    "char_range_per_part": [
+      180,
+      210
+    ],
+    "auto_price_tier_rule": "Bắt buộc kiểm tra product.price trước khi viết: <30k ('chưa tới ba mươi nghìn' vs 'tầm sáu mươi đến bảy mươi nghìn'); <=50k ('dưới năm mươi nghìn' vs 'tám mươi đến chín mươi nghìn'); <=90k ('dưới chín mươi nghìn' vs 'một trăm ba mươi nghìn'); <=100k ('dưới một trăm nghìn' vs 'một trăm năm mươi nghìn'); <=150k ('dưới một trăm năm mươi nghìn' vs 'hai trăm hai mươi nghìn'); <=200k ('dưới hai trăm nghìn' vs 'hai trăm tám mươi nghìn'); >200k tính tỷ lệ tương ứng.",
+    "addressing": "em / các bác",
+    "tone": "Gần gũi, mộc mạc, dễ hiểu dưới góc nhìn người am hiểu/chuyên gia; tươi tắn rạng rỡ, phấn khởi, giàu năng lượng (không nhăn mày, không cười thành tiếng); nói rõ ràng dứt khoát, ngắt nhịp đều mượt và nối cảnh không khoảng trống.",
+    "forbidden_rules": [
+      "Từ y tế/bệnh lý/điều trị: bệnh, bệnh lý, điều trị, đặc trị, chữa, trị, khỏi, phục hồi, kháng viêm, giảm đau",
+      "Từ tuyệt đối/phóng đại/so sánh lố: nhất, số 1, tốt nhất, rẻ nhất, hoàn hảo, tuyệt đối, 100%, vĩnh viễn, cam kết, bảo đảm, chắc chắn, thần thánh, đột phá",
+      "Từ ép mua/lách luật/câu tương tác: miễn phí ship, freeship, mua ngay đi, lừa đảo, bán phá giá, rẻ sập sàn, không mua là tiếc, like, follow, chia sẻ",
+      "Không nhắc nhóm đối tượng hẹp hoặc phân biệt tuổi tác/giới tính",
+      "Không lặp lại y nguyên một câu so sánh giá quá 2 lần trong toàn bộ kịch bản"
+    ],
+    "parts": [
+      {
+        "part": 1,
+        "title": "Mở đầu giá ưu đãi theo SP & Gọi giỏ hàng (180–210 ký tự)",
+        "rule": "Kiểm tra đúng giá sản phẩm thực tế, báo ngày cuối săn sale, mức giá ưu đãi khớp sản phẩm và kêu gọi bấm giỏ hàng trên video."
+      },
+      {
+        "part": 2,
+        "title": "Góc nhìn chuyên gia — Công năng, điểm lợi & hiệu quả (180–210 ký tự)",
+        "rule": "Trình bày dưới góc nhìn người am hiểu/chuyên gia bằng ngôn ngữ mộc mạc, dễ hiểu về công năng, tác dụng, điểm lợi và hiệu quả thực tế của sản phẩm."
+      },
+      {
+        "part": 3,
+        "title": "So sánh giá theo SP & Thao tác thực tế (180–210 ký tự)",
+        "rule": "Đặt giá tham khảo bên ngoài cạnh mức giá ưu đãi thực tế của sản phẩm và gắn liền với thao tác sử dụng nhìn thấy trực tiếp trên video."
+      },
+      {
+        "part": 4,
+        "title": "Lời khuyên 'Bác nào mà muốn...' & Chốt giỏ hàng (180–210 ký tự)",
+        "rule": "Viết theo cấu trúc: 'Bác nào mà muốn [lời khuyên cụ thể của sản phẩm], ...', sau đó nối sang hôm nay giá đang rất tốt, các bác bấm vào giỏ hàng chốt ngay nhé."
+      }
+    ]
+  },
+  "scene_breakdown": [
+    {
+      "scene": 1,
+      "title": "Phần 1 (0–10s): Mở đầu giá ưu đãi & Gọi giỏ hàng",
+      "purpose": "Báo ngày cuối săn sale theo đúng mức giá sản phẩm thực tế và gọi bấm giỏ hàng góc trái.",
+      "camera": "Medium close-up cầm sản phẩm rõ nét, thần thái tươi tắn rạng rỡ, phấn khởi, giàu năng lượng (không nhăn mày, không cười thành tiếng), chỉ dứt khoát góc trái và nối liền sang Cảnh 2."
+    },
+    {
+      "scene": 2,
+      "title": "Phần 2 (10–20s): Góc nhìn chuyên gia — Công năng & Hiệu quả",
+      "purpose": "Giải thích mộc mạc công năng, điểm lợi, điểm tốt và hiệu quả thực tế.",
+      "camera": "Đưa sản phẩm gần ống kính hơn, chỉ tay vào cấu tạo/chất liệu nổi bật, dứt câu chuyển cảnh ngay."
+    },
+    {
+      "scene": 3,
+      "title": "Phần 3 (20–30s): So sánh giá & Thao tác thực tế",
+      "purpose": "So sánh giá tham khảo bên ngoài với mức giá ưu đãi thực tế kèm thao tác trực tiếp trên tay/bàn.",
+      "camera": "Thao tác thực tế với sản phẩm trực quan trên tay/bàn, nối liền không khoảng trống."
+    },
+    {
+      "scene": 4,
+      "title": "Phần 4 (30–40s): Lời khuyên 'Bác nào mà muốn...' & Chốt giỏ hàng",
+      "purpose": "Lời khuyên cụ thể theo mẫu 'bác nào mà muốn...' nối sang giá tốt hôm nay & bấm giỏ chốt ngay.",
+      "camera": "Thần thái tươi tắn rạng rỡ, phấn khởi, giàu năng lượng & cuốn hút (không nhăn mày, không cau có, không cười thành tiếng), nói rõ ràng dứt khoát và chỉ tay về giỏ hàng góc trái rồi chuyển cảnh ngay."
+    }
+  ]
+}

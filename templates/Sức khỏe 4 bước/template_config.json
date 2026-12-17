@@ -1,0 +1,134 @@
+{
+  "code": "009",
+  "id": "suc_khoe_4_buoc",
+  "folder_name": "Sức khỏe 4 bước",
+  "name": "009 - Chung (Sức khỏe & Làm đẹp)",
+  "subtitle": "TikTok Affiliate 4 bước (~195 ký tự/bước • 40s) • Văn phong mộc mạc đời thường",
+  "badge": "4 BƯỚC • TIKTOK AFFILIATE 40S",
+  "category": "Sức khỏe & Làm đẹp",
+  "description": "Template kịch bản TikTok Affiliate 4 bước ngắn gọn, dễ đọc thành tiếng (≤200 ký tự/bước, tổng 40 giây): (1) Mở đầu 2–3s vào thẳng tình trạng khó chịu quen thuộc giữ chân người lướt; (2) Tình trạng bất tiện phổ biến & nối gọn sang tên sản phẩm; (3) Trải nghiệm, cấu tạo/thành phần thật & sự hỗ trợ tiện lợi (tuyệt đối không từ y khoa/phóng đại); (4) Giá trị tiết kiệm tại nhà & gợi mở nhẹ nhàng bấm giỏ hàng bên tay trái xem chi tiết.",
+  "default_videos_per_character": 1,
+  "preferred_character_keys": [
+    "nv1",
+    "nv2",
+    "nv3",
+    "nv4"
+  ],
+  "character_assignment_rule": "distinct_character_and_outfit_per_product",
+  "one_character_per_product": true,
+  "only_preferred_characters": false,
+  "scenes_per_video": 4,
+  "scene_duration_sec": 10,
+  "video_aspect": "9:16",
+  "image_resolution": "2K (1536x2752)",
+  "video_resolution": "1080p • 30 FPS",
+  "skip_thumbnail": true,
+  "use_first_frame_i2v": true,
+  "use_ai_script": true,
+  "enable_comment_hook": false,
+  "postprocess_speech_continuity": true,
+  "max_internal_pause_sec": 0.16,
+  "speech_tempo": 1.0,
+  "playback_speed": 1.0,
+  "trim_scene_silence": true,
+  "overlay_layout": "top_left_compact",
+  "overlay_box_size": 310,
+  "enable_health_disclaimer": true,
+  "randomize_health_disclaimer": true,
+  "health_disclaimer_text": "Tác dụng trải nghiệm sản phẩm là của chính tôi.\nKết quả với mỗi người dùng có thể khác nhau.",
+  "health_disclaimer_pool": [
+    "Tác dụng trải nghiệm sản phẩm là của chính tôi.\nKết quả với mỗi người dùng có thể khác nhau.",
+    "Trải nghiệm thực tế từ cá nhân người dùng.\nKết quả nhanh hay chậm tùy cơ địa mỗi người.",
+    "Chia sẻ dựa trên cảm nhận cá nhân và thông tin bao bì.\nHiệu quả tùy thuộc vào cơ địa của mỗi người."
+  ],
+  "has_subtitles": true,
+  "tags": [
+    "Sức khỏe 4 bước",
+    "TikTok Affiliate",
+    "<=200 ký tự / bước",
+    "40 giây chuẩn",
+    "Chuẩn Policy TikTok Shop"
+  ],
+  "script_structure": {
+    "steps": 4,
+    "target_chars_per_step": 195,
+    "char_range_per_step": [
+      190,
+      200
+    ],
+    "max_chars_per_step": 200,
+    "addressing": "em / các bác / anh chị",
+    "tone": "Mộc mạc, 'nông dân', dễ hiểu, gần gũi như nói chuyện đời thường, mở rộng tệp khách hàng",
+    "forbidden_words": [
+      "bệnh lý",
+      "bệnh tật",
+      "điều trị",
+      "chữa trị",
+      "đặc trị",
+      "khỏi hẳn",
+      "cam kết",
+      "tuyệt đối",
+      "100%",
+      "nhất",
+      "số 1",
+      "vĩnh viễn",
+      "trị dứt điểm",
+      "rẻ nhất",
+      "ép giá",
+      "công dụng thần kỳ",
+      "lời khẳng định y khoa/phóng đại"
+    ],
+    "parts": [
+      {
+        "step": 1,
+        "title": "Mở đầu giữ chân (2–3 giây đầu)",
+        "max_chars": 200,
+        "rule": "Vào thẳng tình trạng khó chịu quen thuộc phổ biến để hãm ngón tay người lướt TikTok, không rào đón dài dòng, kết câu mở giữ chân ('...thì dừng lại ngay em')."
+      },
+      {
+        "step": 2,
+        "title": "Tình trạng bất tiện phổ biến & Giải pháp",
+        "max_chars": 200,
+        "rule": "Nối gọn sang mong muốn giải quyết bất tiện phổ biến trong sinh hoạt và nêu trực tiếp tên sản phẩm: 'Muốn [kết quả tại nhà] thì dùng ngay [tên sản phẩm] này nhé.'"
+      },
+      {
+        "step": 3,
+        "title": "Trải nghiệm & Sự hỗ trợ từ sản phẩm",
+        "max_chars": 200,
+        "rule": "Mô tả thành phần/cấu tạo nổi bật, cảm nhận thực tế, sự tiện lợi và hỗ trợ sử dụng rõ ràng; tuyệt đối không dùng từ y khoa hay phóng đại."
+      },
+      {
+        "step": 4,
+        "title": "Tiết kiệm tại nhà & Gợi ý bấm giỏ hàng",
+        "max_chars": 200,
+        "rule": "So sánh nhẹ sự tiết kiệm/tiện lợi khi dùng tại nhà và chuyển sang lời nhắc nhẹ nhàng bấm vào giỏ hàng bên tay trái xem chi tiết."
+      }
+    ]
+  },
+  "scene_breakdown": [
+    {
+      "scene": 1,
+      "title": "Bước 1 (0–10s): Mở đầu giữ chân (<=200 ký tự)",
+      "purpose": "2–3s đầu đánh thẳng vào tình trạng khó chịu quen thuộc phổ biến để hãm ngón tay người lướt.",
+      "camera": "Medium close-up tự nhiên trong nhà, ánh mắt gần gũi đời thường, cầm sản phẩm trên tay."
+    },
+    {
+      "scene": 2,
+      "title": "Bước 2 (10–20s): Bất tiện phổ biến & Đưa giải pháp (<=200 ký tự)",
+      "purpose": "Khơi mong muốn xử lý bất tiện hằng ngày và giới thiệu trực tiếp tên sản phẩm.",
+      "camera": "Giữ nguyên bối cảnh, nâng nhẹ sản phẩm rõ nhãn ngang ngực."
+    },
+    {
+      "scene": 3,
+      "title": "Bước 3 (20–30s): Trải nghiệm & Sự hỗ trợ thực tế (<=200 ký tự)",
+      "purpose": "Nêu thành phần/cấu tạo, cảm nhận dễ chịu và sự hỗ trợ tiện lợi (không từ y khoa/phóng đại).",
+      "camera": "Chỉ tay tự nhiên vào chi tiết chất liệu/bao bì sản phẩm trên tay."
+    },
+    {
+      "scene": 4,
+      "title": "Bước 4 (30–40s): Tiết kiệm & Gợi mở giỏ hàng (<=200 ký tự)",
+      "purpose": "Nêu sự tiết kiệm tiện lợi tại nhà và mời rõ ràng dứt khoát bấm giỏ hàng bên tay trái xem chi tiết (nói xong chuyển cảnh luôn, không cười mỉm/không cười thành tiếng).",
+      "camera": "Thần thái tươi tắn rạng rỡ, phấn khởi, giàu năng lượng & cuốn hút (không nhăn mày, không cau có, không cười thành tiếng), chỉ dứt khoát về góc trái màn hình rồi chuyển cảnh ngay."
+    }
+  ]
+}

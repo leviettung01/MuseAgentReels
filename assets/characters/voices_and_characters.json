@@ -1,0 +1,906 @@
+{
+  "default_videos_per_character": 1,
+  "default_image_model": "nano_banana",
+  "default_sheet_template_id": "sheet_6panel_studio",
+  "voices": {
+    "nv1": {
+      "key": "nv1",
+      "name": "Nhân Vật 1 Affi Giọng Bắc (NV1)",
+      "voice_id": "27f51973-e290-4a38-bd7a-9d6fbe81b2f6",
+      "flow_slug": "erinome",
+      "gender": "female",
+      "region": "north",
+      "region_label": "Miền Bắc (Hà Nội)",
+      "tone_style": "energetic_sale",
+      "tone_label": "🔥 Năng lượng cao • Affi Giọng Bắc (NV1)",
+      "speed_wpm": "44-48 từ / 10s (Tốc độ Nhanh)",
+      "sample_url": "https://www.gstatic.com/aitestkitchen/voices/samples/Erinome.wav",
+      "voice_prompt_en": "Vietnamese female commercial presenter, young adult voice, bright and friendly, mid-to-high pitch, clear forward projection, natural Vietnamese pronunciation, energetic TikTok Shop sales delivery, persuasive but not aggressive, warm smile audible in the voice, confident and conversational, fast moderately paced speech with crisp consonants. Emphasize important words and prices such as “bốn trăm ka”, “năm triệu”, “bốn triệu”, “ba triệu”, “hai triệu rưỡi”, “hai triệu”, “cực kỳ rẻ” and “miễn phí ship”. Use short natural pauses after each price, slight playful disbelief when saying “không phải”, and an excited reassuring lift at the end of promotional sentences. Keep the same female voice, pitch, accent, loudness, speaking speed and emotional style across every clip. No announcer voice, no radio voice, no singing, no whispering, no shouting, no male resonance, no English accent, no robotic delivery.",
+      "dialect_markers_vn": "các bác ơi, nhé, đấy ạ, chuẩn chỉnh tận xưởng, miễn phí ship, cực kỳ rẻ",
+      "recommended_templates": [
+        "001",
+        "002"
+      ],
+      "recommended_categories": [
+        "Gia dụng",
+        "Đồ điện tử",
+        "Phụ kiện Nam",
+        "Dụng cụ nhà bếp",
+        "Sức khoẻ"
+      ],
+      "description": "Giọng nữ miền Bắc chuẩn Hà Nội (Nhân Vật 1 Affi Giọng Bắc), phát âm tròn vành rõ chữ, nhấn giá cực chuẩn khi giới thiệu hàng xuất xưởng, báo giá bậc thang và miễn phí ship.",
+      "sample_vn_file": "voice_samples/nv1_flow.mp3",
+      "sample_dialogue_vn": "30k miễn phí ship tới tận nhà cho nguyên một thắt lưng nam tặng thêm đồng hồ này. Ở đâu bán cái giá đó thì em cũng đến",
+      "flow_synced": true,
+      "account_voice_ids": {
+        "flow_acc_4": "3ffcbdc1-1eba-495c-8aef-97b1ebb3fdfa",
+        "flow_acc_6": "a6309180-f5c9-4229-846e-012776c48e04",
+        "flow_acc_7": "d2dc9d5f-26ef-470e-9ec9-a64d1b6918b5"
+      }
+    },
+    "nv2": {
+      "key": "nv2",
+      "name": "Nữ Bắc • Chốt Sale Năng Lượng (NV2)",
+      "voice_id": "75a3d14a-ed10-4bdc-862c-44adb02a5562",
+      "flow_slug": "zephyr",
+      "gender": "female",
+      "region": "north",
+      "region_label": "Miền Bắc (Hà Nội)",
+      "tone_style": "energetic_sale",
+      "tone_label": "🔥 Năng lượng cao • Chốt Sale (NV2)",
+      "speed_wpm": "44-48 từ / 10s (Tốc độ Nhanh)",
+      "sample_url": "https://www.gstatic.com/aitestkitchen/voices/samples/Zephyr.wav",
+      "voice_prompt_en": "Vietnamese female commercial presenter, young adult voice, bright and enthusiastic, mid-to-high pitch, clear forward projection, natural Northern Vietnamese (Hanoi accent) pronunciation, energetic TikTok Shop flash-sale livestream delivery, persuasive but not aggressive, warm smile audible in the voice, confident and conversational, fast moderately paced speech with crisp consonants. Emphasize important words and prices such as “ba mươi cành”, “bốn trăm ka”, “năm triệu”, “bốn triệu”, “ba triệu”, “hai triệu rưỡi”, “hai triệu”, “cực kỳ rẻ” and “miễn phí ship”. Use short natural pauses after each price, slight playful disbelief when saying “không phải”, and an excited reassuring lift at the end of promotional sentences. Keep the same female voice, pitch, accent, loudness, speaking speed and emotional style across every clip. No announcer voice, no radio voice, no singing, no whispering, no shouting, no male resonance, no English accent, no robotic delivery.",
+      "dialect_markers_vn": "mọi người ơi, săn ngay nhé, xả kho sập sàn, mỗi tài khoản một giá, chốt liền tay",
+      "recommended_templates": [
+        "001",
+        "002"
+      ],
+      "recommended_categories": [
+        "Thời trang",
+        "Hàng tiêu dùng nhanh",
+        "Xả kho giá rẻ",
+        "Combo Mua 1 Tặng 1",
+        "Đồ gia dụng"
+      ],
+      "description": "Giọng nữ miền Bắc trẻ trung, tiết tấu nhanh, dồn dập tạo hiệu ứng FOMO cực mạnh cho các video xả kho, flash sale, báo giá bậc thang.",
+      "flow_synthesized_uuid": "4ec6bbcc-5c54-4953-b43c-cb355fa20dad",
+      "sample_vn_file": "voice_samples/nv2_flow.mp3",
+      "sample_dialogue_vn": "Mọi người ơi xả kho trực tiếp tại xưởng chỉ ba mươi cành miễn phí ship tới tận nhà! Săn ngay kẻo hết nhé!",
+      "flow_synced": true,
+      "account_voice_ids": {
+        "flow_acc_4": "3dc4fb01-a389-4ff5-aa4b-2e880b39ce23",
+        "flow_acc_6": "d60ad0e8-7ad5-4048-961a-f21d503fe9a4",
+        "flow_acc_7": "707bb08a-339e-428e-858c-f4c8e665bf74"
+      }
+    },
+    "v5_nam_bac_chuyen_gia": {
+      "key": "v5_nam_bac_chuyen_gia",
+      "name": "Nam Bắc • Chốt Sale Năng Lượng Affi (NV3)",
+      "voice_id": "a5f4e862-16ec-4900-a435-76b37b495f94",
+      "flow_slug": "fenrir",
+      "gender": "male",
+      "region": "north",
+      "region_label": "Miền Bắc (Hà Nội)",
+      "tone_style": "energetic_sale",
+      "tone_label": "🔥 Năng lượng cao • Nam Affi Chốt Sale (NV3)",
+      "speed_wpm": "44-48 từ / 10s (Tốc độ Nhanh)",
+      "sample_url": "https://www.gstatic.com/aitestkitchen/voices/samples/Fenrir.wav",
+      "sample_vn_file": "voice_samples/v5_nam_bac_chuyen_gia_flow.mp3",
+      "sample_dialogue_vn": "30k miễn phí ship tới tận nhà cho nguyên một thắt lưng nam tặng thêm đồng hồ này. Ở đâu bán cái giá đó thì em cũng đến",
+      "flow_synced": true,
+      "voice_prompt_en": "Vietnamese male commercial presenter, young adult masculine voice, bright and energetic baritone-tenor pitch, clear forward chest projection, natural Northern Vietnamese (Hanoi accent) pronunciation, energetic TikTok Shop sales delivery, persuasive but not aggressive, warm confident smile audible in the voice, charismatic and conversational, fast moderately paced speech with crisp consonants. Emphasize important words and prices such as “ba mươi ka”, “bốn trăm ka”, “năm triệu”, “bốn triệu”, “ba triệu”, “hai triệu rưỡi”, “hai triệu”, “cực kỳ rẻ” and “miễn phí ship”. Use short natural pauses after each price, slight playful disbelief when saying “không phải”, and an excited reassuring lift at the end of promotional sentences. Keep the same male voice, masculine pitch, accent, loudness, speaking speed and emotional style across every clip. No announcer voice, no radio voice, no singing, no whispering, no shouting, no female resonance, no high-pitched female voice, no English accent, no robotic delivery.",
+      "dialect_markers_vn": "các bác ơi, mọi người nhé, đấy ạ, chuẩn chỉnh tận xưởng, miễn phí ship, săn ngay",
+      "recommended_templates": [
+        "001",
+        "002"
+      ],
+      "recommended_categories": [
+        "Phụ kiện Nam (Thắt lưng, Ví, Đồng hồ)",
+        "Thời trang Nam",
+        "Đồ cơ khí / Dụng cụ",
+        "Công nghệ & Điện tử",
+        "Ô tô - Xe máy"
+      ],
+      "description": "Giọng nam miền Bắc trẻ trung, nam tính, năng lượng cao (Fenrir), nhấn nhá giá tiền và ưu đãi cực bốc như giọng Nữ Affi, chuyên chốt đơn đồ Nam & gia dụng.",
+      "account_voice_ids": {
+        "flow_acc_4": "92fea072-996f-418f-928c-65c6e41ae55b",
+        "flow_acc_6": "c31e7c50-77ce-4689-9e27-1845a835a85e",
+        "flow_acc_7": "8d84d0df-7dfc-4814-bd20-87d15ba33928"
+      }
+    },
+    "v6_nam_nam_reviewer": {
+      "key": "v6_nam_nam_reviewer",
+      "name": "Nam Miền Nam • Chốt Sale & Review Năng Lượng",
+      "voice_id": "f216db87-54f1-42b7-bd98-582a7cd777b5",
+      "flow_slug": "puck",
+      "gender": "male",
+      "region": "south",
+      "region_label": "Miền Nam (Sài Gòn)",
+      "tone_style": "energetic_sale",
+      "tone_label": "🔥 Năng lượng cao • Nam Sài Gòn Chốt Đơn",
+      "speed_wpm": "44-48 từ / 10s (Tốc độ Nhanh)",
+      "sample_url": "https://www.gstatic.com/aitestkitchen/voices/samples/Puck.wav",
+      "voice_prompt_en": "Vietnamese male commercial presenter, young adult masculine voice, upbeat and friendly mid-low baritone pitch, clear forward chest projection, natural Southern Vietnamese (Saigon accent) pronunciation, energetic TikTok Shop sales and review delivery, persuasive and relatable, warm smile audible in the voice, confident and conversational, fast moderately paced speech with crisp consonants. Emphasize important words and prices such as “ba mươi cành”, “bốn trăm ka”, “hai trăm”, “mỗi tài khoản một giá”, “xịn xò”, “cực kỳ rẻ” and “miễn phí ship”. Use short natural pauses after each price, slight playful disbelief when saying “không phải”, and an excited reassuring lift at the end of promotional sentences. Keep the same male voice, masculine pitch, accent, loudness, speaking speed and emotional style across every clip. No announcer voice, no radio voice, no singing, no whispering, no shouting, no female resonance, no high-pitched female voice, no English accent, no robotic delivery.",
+      "dialect_markers_vn": "anh chị em ơi, xịn xò từng chi tiết, ba mươi cành, miễn phí ship, hốt lẹ liền tay nghen",
+      "recommended_templates": [
+        "001",
+        "002"
+      ],
+      "recommended_categories": [
+        "Đồ ăn vặt",
+        "Đồ nhắm / Khô bò / Khô gà",
+        "Gia dụng thông minh",
+        "Phụ kiện Nam",
+        "Đồ thể thao"
+      ],
+      "description": "Giọng nam miền Nam (Sài Gòn - Puck) hào hứng, nam tính, tốc độ nhanh vừa phải, cực bắt tai khi chốt sale xả kho và review đồ ăn, gia dụng.",
+      "sample_vn_file": "voice_samples/v6_nam_nam_reviewer_flow.mp3",
+      "sample_dialogue_vn": "Anh chị em ơi xả kho tận xưởng chỉ ba mươi cành miễn phí ship tới tận nhà! Xịn xò từng chi tiết, hốt lẹ liền tay nghen!",
+      "flow_synced": true
+    },
+    "v9_nam_bac_chot_sale": {
+      "key": "v9_nam_bac_chot_sale",
+      "name": "Nam Bắc • Chuyên Gia Đồ Nam & Xưởng QC",
+      "voice_id": "5708dfe9-d9a1-4bdb-bc2c-eee5938bac67",
+      "flow_slug": "alnilam",
+      "gender": "male",
+      "region": "north",
+      "region_label": "Miền Bắc (Hà Nội)",
+      "tone_style": "trustworthy_expert",
+      "tone_label": "🛡️ Uy tín • Chuyên Gia Đồ Da & Kỹ Thuật",
+      "speed_wpm": "42-46 từ / 10s (Tốc độ Chuẩn)",
+      "sample_url": "https://www.gstatic.com/aitestkitchen/voices/samples/Alnilam.wav",
+      "voice_prompt_en": "Vietnamese male commercial presenter, young adult masculine voice, firm and trustworthy mid-low baritone pitch, resonant chest projection, natural Northern Vietnamese (Hanoi accent) pronunciation, energetic and authoritative TikTok Shop factory direct sales delivery, persuasive and confident, warm reassurance audible in the voice, fast moderately paced speech with crisp consonants. Emphasize important words, materials and prices such as “da bò nguyên tấm”, “khoá hợp kim chống gỉ”, “ba mươi ka”, “bốn trăm ka”, “cực kỳ rẻ” and “miễn phí ship”. Use short natural pauses after each price, slight playful disbelief when saying “không phải”, and an excited reassuring lift at the end of promotional sentences. Keep the same male voice, masculine pitch, accent, loudness, speaking speed and emotional style across every clip. No announcer voice, no radio voice, no singing, no whispering, no shouting, no female resonance, no high-pitched female voice, no English accent, no robotic delivery.",
+      "dialect_markers_vn": "các bác nhìn kỹ, da bò nguyên tấm, khoá hợp kim chống gỉ, giá tại xưởng cực kỳ rẻ, miễn phí ship",
+      "recommended_templates": [
+        "001",
+        "002"
+      ],
+      "recommended_categories": [
+        "Thắt lưng / Ví da Nam",
+        "Đồng hồ / Kính mắt Nam",
+        "Sơ mi / Quần âu / Polo Nam",
+        "Dụng cụ cơ khí & Điện tử"
+      ],
+      "description": "Giọng nam miền Bắc trầm đĩnh đạc, quyết đoán (Alnilam), chuyên phân tích chất liệu da bò, hợp kim, thông số kỹ thuật tại xưởng cực kỳ uy tín.",
+      "sample_vn_file": "voice_samples/v9_nam_bac_chot_sale_flow.mp3",
+      "sample_dialogue_vn": "Các bác nhìn kỹ chất da bò nguyên tấm và khoá hợp kim chống gỉ này nhé, giá tại xưởng cực kỳ rẻ lại miễn phí ship tận nhà!",
+      "flow_synced": true
+    },
+    "v10_nam_bac_flash_sale": {
+      "key": "v10_nam_bac_flash_sale",
+      "name": "Nam Bắc • Livestream Xả Kho Sôi Động",
+      "voice_id": "6cbec782-0211-4f64-bbac-6c13c0a578a5",
+      "flow_slug": "sadachbia",
+      "gender": "male",
+      "region": "north",
+      "region_label": "Miền Bắc (Hà Nội)",
+      "tone_style": "energetic_sale",
+      "tone_label": "⚡ Sôi động • Nam Livestream Flash Sale",
+      "speed_wpm": "44-48 từ / 10s (Tốc độ Nhanh)",
+      "sample_url": "https://www.gstatic.com/aitestkitchen/voices/samples/Sadachbia.wav",
+      "voice_prompt_en": "Vietnamese male commercial presenter, young adult masculine voice, lively and high-energy tenor-baritone pitch, clear forward chest projection, natural Northern Vietnamese (Hanoi accent) pronunciation, fast-paced TikTok Shop flash-sale livestream delivery, persuasive and exciting, warm smile audible in the voice, confident and conversational, fast moderately paced speech with crisp consonants. Emphasize important words and prices such as “không phải hai trăm”, “ba mươi ka”, “bốn trăm ka”, “trợ giá sập sàn”, “cực kỳ rẻ” and “miễn phí ship”. Use short natural pauses after each price, slight playful disbelief when saying “không phải”, and an excited reassuring lift at the end of promotional sentences. Keep the same male voice, masculine pitch, accent, loudness, speaking speed and emotional style across every clip. No announcer voice, no radio voice, no singing, no whispering, no shouting, no female resonance, no high-pitched female voice, no English accent, no robotic delivery.",
+      "dialect_markers_vn": "mọi người ơi, không phải hai trăm đâu, trợ giá sập sàn, miễn phí ship tận nơi, bấm giỏ hàng săn ngay",
+      "recommended_templates": [
+        "001",
+        "002"
+      ],
+      "recommended_categories": [
+        "Xả kho tận xưởng",
+        "Gia dụng nhà bếp",
+        "Phụ kiện Nam Nữ",
+        "Combo Mua 1 Tặng 1"
+      ],
+      "description": "Giọng nam miền Bắc sôi động, tiết tấu nhanh dồn dập (Sadachbia), nhấn mạnh câu 'không phải hai trăm đâu' tạo hiệu ứng chốt đơn tức thì.",
+      "sample_vn_file": "voice_samples/v10_nam_bac_flash_sale_flow.mp3",
+      "sample_dialogue_vn": "Mọi người ơi không phải hai trăm đâu, hôm nay tại xưởng trợ giá sập sàn miễn phí ship tận nơi, bấm giỏ hàng săn ngay nhé!",
+      "flow_synced": true
+    },
+    "v3_nu_nam_foodie": {
+      "key": "v3_nu_nam_foodie",
+      "name": "Nữ Nam • Review Ẩm Thực & Mỹ Phẩm",
+      "voice_id": "6c15e209-a473-4f17-badc-56777aa6ff2a",
+      "flow_slug": "leda",
+      "gender": "female",
+      "region": "south",
+      "region_label": "Miền Nam (Sài Gòn)",
+      "tone_style": "sweet_foodie",
+      "tone_label": "🍲 Ngọt ngào • Review Đồ Ăn / Mỹ Phẩm",
+      "speed_wpm": "38-42 từ / 10s (Tốc độ Vừa)",
+      "sample_url": "https://www.gstatic.com/aitestkitchen/voices/samples/Leda.wav",
+      "voice_prompt_en": "Vietnamese female commercial presenter, young adult voice, sweet and cheerful, mid-to-high pitch, clear forward projection, natural Southern Vietnamese (Saigon accent) pronunciation, appetizing TikTok Shop food and beauty reviewer delivery, persuasive and friendly, warm smile audible in the voice, confident and conversational, moderately fast speech with crisp consonants. Emphasize important words and prices such as “ba mươi cành”, “thơm nức mũi”, “cuốn xỉu”, “cực kỳ rẻ” and “miễn phí ship”. Use short natural pauses after each price, slight playful disbelief when saying “không phải”, and an excited reassuring lift at the end of promotional sentences. Keep the same female voice, pitch, accent, loudness, speaking speed and emotional style across every clip. No announcer voice, no radio voice, no singing, no whispering, no shouting, no male resonance, no English accent, no robotic delivery.",
+      "dialect_markers_vn": "mấy bà ơi, nha, nghen, thiệt sự cuốn xỉu, thơm nức mũi luôn nè, bấm giỏ hàng liền nha",
+      "recommended_templates": [
+        "002",
+        "003"
+      ],
+      "recommended_categories": [
+        "Đồ ăn vặt",
+        "Đặc sản miền Nam",
+        "Kho quẹt / Cơm cháy",
+        "Mỹ phẩm",
+        "Nước hoa",
+        "Trà / Đồ uống"
+      ],
+      "description": "Giọng nữ miền Nam dễ thương, thân thiện, nhấn nhá cảm xúc vị giác cực hợp cho video quay POV Đồ Ăn Vặt (#002) và review mỹ phẩm.",
+      "sample_vn_file": "voice_samples/v3_nu_nam_foodie_flow.mp3",
+      "sample_dialogue_vn": "Mấy bà ơi mở nắp hũ kho quẹt nồi đất ra là thơm nức mũi luôn nha, chấm rau củ hay ăn cơm nóng là cuốn xỉu!",
+      "flow_synced": true
+    },
+    "v4_nu_nam_sale": {
+      "key": "v4_nu_nam_sale",
+      "name": "Nữ Nam • Livestream Chốt Đơn",
+      "voice_id": "d346e94f-810e-4031-9368-ca1740558bcd",
+      "flow_slug": "laomedeia",
+      "gender": "female",
+      "region": "south",
+      "region_label": "Miền Nam (Sài Gòn)",
+      "tone_style": "energetic_sale",
+      "tone_label": "🔥 Năng lượng cao • Chốt đơn Sài Gòn",
+      "speed_wpm": "44-48 từ / 10s (Tốc độ Nhanh)",
+      "sample_url": "https://www.gstatic.com/aitestkitchen/voices/samples/Laomedeia.wav",
+      "voice_prompt_en": "Vietnamese female commercial presenter, young adult voice, upbeat and energetic, mid-to-high pitch, clear forward projection, natural Southern Vietnamese (Saigon accent) pronunciation, energetic TikTok Shop sales delivery, persuasive but not aggressive, warm smile audible in the voice, confident and conversational, fast moderately paced speech with crisp consonants. Emphasize important words and prices such as “ba mươi cành”, “bốn trăm ka”, “xịn xò từng chi tiết”, “trợ giá sâu”, “cực kỳ rẻ” and “miễn phí ship”. Use short natural pauses after each price, slight playful disbelief when saying “không phải”, and an excited reassuring lift at the end of promotional sentences. Keep the same female voice, pitch, accent, loudness, speaking speed and emotional style across every clip. No announcer voice, no radio voice, no singing, no whispering, no shouting, no male resonance, no English accent, no robotic delivery.",
+      "dialect_markers_vn": "cả nhà ơi, hốt lẹ nha, deal hời chấn động luôn, chạm giỏ hàng góc trái liền tay nghen",
+      "recommended_templates": [
+        "001",
+        "002"
+      ],
+      "recommended_categories": [
+        "Thời trang nữ",
+        "Hóa mỹ phẩm",
+        "Đồ gia dụng",
+        "Combo tiết kiệm",
+        "Đồ ăn vặt"
+      ],
+      "description": "Giọng nữ Sài Gòn năng lượng cao, hoạt ngôn, tạo không khí săn sale sôi động cho tệp khách hàng miền Nam và toàn quốc.",
+      "sample_vn_file": "voice_samples/v4_nu_nam_sale_flow.mp3",
+      "sample_dialogue_vn": "Trời ơi cả nhà coi cái chất lượng của nó nè, xịn xò từng chi tiết mà hôm nay trợ giá sâu dữ lắm, hốt lẹ liền tay nghen",
+      "flow_synced": true
+    },
+    "v7_nu_bac_genz_foodie": {
+      "key": "v7_nu_bac_genz_foodie",
+      "name": "Nữ Bắc • GenZ Review Ăn Vặt",
+      "voice_id": "29f2a669-6ea7-4486-939e-5cef9db7f211",
+      "flow_slug": "autonoe",
+      "gender": "female",
+      "region": "north",
+      "region_label": "Miền Bắc (Hà Nội)",
+      "tone_style": "sweet_foodie",
+      "tone_label": "🧋 GenZ Trẻ trung • Review Đồ Ăn Vặt",
+      "speed_wpm": "40-44 từ / 10s (Tốc độ Chuẩn)",
+      "sample_url": "https://www.gstatic.com/aitestkitchen/voices/samples/Autonoe.wav",
+      "voice_prompt_en": "Vietnamese female commercial presenter, young Gen-Z adult voice, cheerful and expressive, mid-to-high pitch, clear forward projection, natural Northern Vietnamese (Hanoi accent) pronunciation, appetizing TikTok Shop food reviewer delivery with mouth-watering inflection, warm smile audible in the voice, confident and conversational, moderately fast speech with crisp consonants. Emphasize important words and prices such as “ba mươi ka”, “sốt sánh kẹo”, “hết nước chấm”, “cực kỳ rẻ” and “miễn phí ship”. Use short natural pauses after each price, slight playful disbelief when saying “không phải”, and an excited reassuring lift at the end of promotional sentences. Keep the same female voice, pitch, accent, loudness, speaking speed and emotional style across every clip. No announcer voice, no radio voice, no singing, no whispering, no shouting, no male resonance, no English accent, no robotic delivery.",
+      "dialect_markers_vn": "mọi người nha, nhìn phần sốt sánh kẹo mê chữ ê kéo dài, ăn kèm cơm nóng thì hết nước chấm",
+      "recommended_templates": [
+        "002",
+        "003"
+      ],
+      "recommended_categories": [
+        "Đồ ăn vặt",
+        "Trà / Kombucha / Đồ uống",
+        "Bánh kẹo",
+        "Góc bàn học GenZ"
+      ],
+      "description": "Giọng nữ GenZ Hà Nội tươi sáng, bắt trend, cực hợp với bối cảnh bàn học GenZ, tiệm ăn vặt Hà Nội và trà trái cây.",
+      "sample_vn_file": "voice_samples/v7_nu_bac_genz_foodie_flow.mp3",
+      "sample_dialogue_vn": "Mọi người nha, nhìn phần sốt sánh kẹo mê chữ ê kéo dài luôn, ăn kèm cơm nóng thì đúng là hết nước chấm nhé!",
+      "flow_synced": true
+    },
+    "v8_nu_trung_truyen_cam": {
+      "key": "v8_nu_trung_truyen_cam",
+      "name": "Nữ Trung • Kể Chuyện Đặc Sản",
+      "voice_id": "0a70e0a0-8d2c-4f7a-b649-a049096b3ed3",
+      "flow_slug": "sulafat",
+      "gender": "female",
+      "region": "central",
+      "region_label": "Miền Trung (Huế / Đà Nẵng)",
+      "tone_style": "chill_story",
+      "tone_label": "🌿 Dịu dàng • Đặc sản & Quà tặng",
+      "speed_wpm": "36-40 từ / 10s (Tốc độ Thư thả)",
+      "sample_url": "https://www.gstatic.com/aitestkitchen/voices/samples/Sulafat.wav",
+      "voice_prompt_en": "Vietnamese female commercial presenter, young adult voice, warm and gentle, mid pitch, clear forward projection, natural Central Vietnamese (Hue/Da Nang accent) pronunciation, sincere TikTok Shop storytelling and specialty gift delivery, persuasive and trustworthy, warm smile audible in the voice, smooth conversational speech with crisp consonants. Emphasize important words and prices such as “đặc sản quê hương”, “chế biến thủ công”, “làm quà biếu rất quý”, “cực kỳ rẻ” and “miễn phí ship”. Use short natural pauses after each price, slight playful disbelief when saying “không phải”, and an excited reassuring lift at the end of promotional sentences. Keep the same female voice, pitch, accent, loudness, speaking speed and emotional style across every clip. No announcer voice, no radio voice, no singing, no whispering, no shouting, no male resonance, no English accent, no robotic delivery.",
+      "dialect_markers_vn": "mọi người ơi, hương vị quê nhà đậm đà khó quên, làm quà biếu hay dùng trong gia đình đều quý",
+      "recommended_templates": [
+        "002",
+        "001"
+      ],
+      "recommended_categories": [
+        "Đặc sản truyền thống",
+        "Quà biếu sức khoẻ",
+        "Trà thảo mộc",
+        "Nhang / Trầm hương / Phong thuỷ"
+      ],
+      "description": "Giọng nữ nhẹ nhàng, sâu lắng, tạo cảm giác chân thật và trân quý cho các dòng sản phẩm truyền thống, sức khỏe, tâm linh.",
+      "sample_vn_file": "voice_samples/v8_nu_trung_truyen_cam_flow.mp3",
+      "sample_dialogue_vn": "Mọi người ơi, từng mẻ đặc sản quê hương đều được chế biến thủ công đậm đà hương vị truyền thống, làm quà biếu rất quý!",
+      "flow_synced": true
+    },
+    "v11_nam_bac_trung_nien_suc_khoe": {
+      "key": "v11_nam_bac_trung_nien_suc_khoe",
+      "name": "Giọng Miền Bắc (Hà Nội) (v11_nam_bac_trung_nien_suc_khoe)",
+      "voice_id": "96532603-b278-4706-bd35-735c3a9c9d82",
+      "flow_slug": "sadaltager",
+      "gender": "male",
+      "region": "north",
+      "region_label": "Miền Bắc (Hà Nội)",
+      "tone_style": "trustworthy_expert",
+      "tone_label": "🛡️ Uy tín • Tư vấn Xưởng & QC",
+      "speed_wpm": "42-46 từ / 10s",
+      "sample_url": "https://www.gstatic.com/aitestkitchen/voices/samples/Sadaltager.wav",
+      "sample_vn_file": "voice_samples/v11_nam_bac_trung_nien_suc_khoe_flow.mp3",
+      "sample_dialogue_vn": "Bác nào hay thức khuya tiếp khách bia rượu người nóng trong mệt mỏi thì lưu ý ngay giúp em cách hỗ trợ lá gan từ bên t",
+      "flow_synced": true,
+      "owner_profile": "leviettung04",
+      "account_voice_ids": {
+        "leviettung04": "5708dfe9-d9a1-4bdb-bc2c-eee5938bac67",
+        "flow_acc_7": "8d84d0df-7dfc-4814-bd20-87d15ba33928",
+        "flow_acc_8": "96532603-b278-4706-bd35-735c3a9c9d82"
+      },
+      "voice_prompt_en": "Middle-aged Vietnamese male health and herbal wellness consultant (around 45-48 years old), warm, calm, authoritative and deeply trustworthy mid-low baritone chest voice, clear natural Northern Vietnamese (Hanoi accent) pronunciation, empathetic pharmacist and Eastern-Western wellness advisor delivery, conversational and reassuring tone as if advising family members directly across a consultation desk, steady even speaking pace (40-44 syllables per 10 seconds) with crisp Vietnamese consonants and accurate tonal contours, smooth connected prosody across sentence clauses without abrupt drops or robotic pauses. Keep the exact same middle-aged male voice, baritone pitch, Hanoi accent, loudness, speaking speed and warm consultative style across every clip. No announcer voice, no shouting, no hype flash-sale screaming, no female resonance, no high-pitched voice, no English accent, no robotic delivery.",
+      "dialect_markers_vn": "các bác ơi, mọi người nhé, đấy ạ, chuẩn chỉnh tận xưởng, rinh ngay",
+      "recommended_templates": [
+        "001",
+        "002"
+      ],
+      "recommended_categories": [
+        "Đa ngành hàng",
+        "TikTok Affiliate"
+      ],
+      "description": "Giọng Nữ Miền Bắc (Hà Nội) — 🛡️ Uy tín • Tư vấn Xưởng & QC"
+    },
+    "v12_nu_bac_duoc_si_suc_khoe": {
+      "key": "v12_nu_bac_duoc_si_suc_khoe",
+      "name": "Giọng Miền Bắc (Hà Nội) (v12_nu_bac_duoc_si_suc_khoe)",
+      "voice_id": "147b0dc5-1578-4609-bf8a-1d050ecf2d70",
+      "flow_slug": "gacrux",
+      "gender": "female",
+      "region": "north",
+      "region_label": "Miền Bắc (Hà Nội)",
+      "tone_style": "trustworthy_expert",
+      "tone_label": "🛡️ Uy tín • Tư vấn Xưởng & QC",
+      "speed_wpm": "42-46 từ / 10s",
+      "sample_url": "https://www.gstatic.com/aitestkitchen/voices/samples/Gacrux.wav",
+      "sample_vn_file": "voice_samples/v12_nu_bac_duoc_si_suc_khoe_flow.mp3",
+      "sample_dialogue_vn": "Dạ các bác ơi, mình chủ động chăm sóc sức khoẻ đều đặn mỗi ngày từ bên trong thì cơ thể nhẹ nhõm khoẻ khoắn lắm nhé.",
+      "flow_synced": true,
+      "owner_profile": "flow_acc_8",
+      "account_voice_ids": {
+        "flow_acc_8": "147b0dc5-1578-4609-bf8a-1d050ecf2d70"
+      },
+      "voice_prompt_en": "Trustworthy 30-year-old Northern Vietnamese female pharmacist and health wellness consultant, warm, clear, calm yet persuasive mid-pitch feminine voice, natural Hanoi Northern Vietnamese pronunciation, sincere and authoritative pharmacy advisor delivery, warm reassuring smile audible in the voice, steady engaging speaking pace (42-46 syllables per 10 seconds) with crisp Vietnamese consonants and accurate six-tone contours, smooth connected prosody across clauses without abrupt drops or robotic pauses. Keep the exact same 30-year-old female pharmacist voice, pitch, Hanoi accent, loudness, speaking speed and warm consultative style across every clip. No announcer voice, no shouting, no shrill screaming, no male resonance, no English accent, no robotic delivery.",
+      "dialect_markers_vn": "các bác ơi, mọi người nhé, đấy ạ, chuẩn chỉnh tận xưởng, rinh ngay",
+      "recommended_templates": [
+        "001",
+        "002"
+      ],
+      "recommended_categories": [
+        "Đa ngành hàng",
+        "TikTok Affiliate"
+      ],
+      "description": "Giọng Nữ Miền Bắc (Hà Nội) — 🛡️ Uy tín • Tư vấn Xưởng & QC"
+    },
+    "v13_nam_bac_nang_luong_fenrir": {
+      "key": "v13_nam_bac_nang_luong_fenrir",
+      "name": "Nam Bắc Đời Thường Năng Lượng (Fenrir)",
+      "voice_id": "097b403e-386f-41ab-811c-1305e623987e",
+      "flow_slug": "fenrir",
+      "gender": "male",
+      "region": "north",
+      "region_label": "Miền Bắc (Hà Nội)",
+      "tone_style": "energetic_sale",
+      "tone_label": "🔥 Năng lượng cao • Chốt Sale",
+      "speed_wpm": "42-46 từ / 10s",
+      "sample_url": "https://www.gstatic.com/aitestkitchen/voices/samples/Fenrir.wav",
+      "sample_vn_file": "voice_samples/v13_nam_bac_nang_luong_fenrir_flow.mp3",
+      "sample_dialogue_vn": "Em đố các bác đêm còn nghe tiếng sụt sịt đấy, bôi kem này không êm cứ đến tận nơi vả thẳng mặt em thoải mái nhá!",
+      "flow_synced": true,
+      "owner_profile": "flow_acc_8",
+      "account_voice_ids": {
+        "flow_acc_8": "097b403e-386f-41ab-811c-1305e623987e"
+      },
+      "voice_prompt_en": "Vietnamese male everyday reviewer and neighborhood wellness advisor (around 42 years old), energetic, lively, folksy, down-to-earth, candid and relatable mid-baritone-tenor chest voice, crisp natural Northern Vietnamese (Hanoi accent) street-level conversational delivery, fast snappy speaking pace (55-62 syllables per 10 seconds) like an enthusiastic older brother chatting candidly across a home tea table, expressive punchy emphasis on colloquial words like 'nhá', 'đấy', 'luôn', 'em nói thật luôn', 'cực kỳ', 'chả đáng bao nhiêu', zero pauses between clauses. Keep the exact same energetic masculine Hanoi voice, pitch, accent, loudness, brisk speed and folksy relatable charm across every clip. No announcer voice, no slow documentary narrator tone, no robotic reading, no female resonance, no high-pitched female voice, no English accent.",
+      "dialect_markers_vn": "các bác ơi, mọi người nhé, đấy ạ, chuẩn chỉnh tận xưởng, rinh ngay",
+      "recommended_templates": [
+        "001",
+        "002"
+      ],
+      "recommended_categories": [
+        "Đa ngành hàng",
+        "TikTok Affiliate"
+      ],
+      "description": "Giọng Nam Miền Bắc (Hà Nội) — 🔥 Năng lượng cao • Chốt Sale"
+    },
+    "v_u50_sadaltager_nhanh": {
+      "key": "v_u50_sadaltager_nhanh",
+      "name": "Nam Bắc U50 Lương Y Điềm Đạm Nhanh (Sadaltager)",
+      "voice_id": "ec13af1e-62cb-4a5e-859b-88eef359709c",
+      "flow_slug": "sadaltager",
+      "gender": "male",
+      "region": "north",
+      "region_label": "Miền Bắc (Hà Nội)",
+      "tone_style": "trustworthy_expert",
+      "tone_label": "🛡️ Uy tín • Tư vấn Xưởng & QC",
+      "speed_wpm": "50-55 âm tiết / 10s (U50 Nhanh Gọn)",
+      "sample_url": "https://www.gstatic.com/aitestkitchen/voices/samples/Sadaltager.wav",
+      "sample_vn_file": "voice_samples/v_u50_sadaltager_nhanh_flow.mp3",
+      "sample_dialogue_vn": "Dạ chưa hết hộp đầu mà bụng dạ đã êm ru rồi thì mua hộp to làm gì ạ! Mỗi ngày các cô bác dùng đều bốn viên nhé.",
+      "flow_synced": true,
+      "owner_profile": "flow_acc_8",
+      "account_voice_ids": {
+        "flow_acc_8": "ec13af1e-62cb-4a5e-859b-88eef359709c"
+      },
+      "voice_prompt_en": "Middle-aged Vietnamese male traditional herbal specialist (48 years old), warm resonant baritone voice with clear forward chest projection and authentic Northern Vietnamese (standard Hanoi accent) pronunciation. Calm, steady, authoritative yet approachable pharmacy-consultation delivery at a brisk, lively, even pace (~4.5 to 5.0 words per second, 50-55 syllables per 10 seconds) with crisp consonants, smooth connected phrasing, and minimal breath pauses. Speak with sincere conviction when addressing everyday health discomforts, articulate traditional herbal ingredient names and daily dosage numbers clearly and distinctly, and end sentences with warm, reassuring conversational particles (\"nhé\", \"các cô bác ơi\", \"hả anh\"). Keep the exact same mature male voice, baritone pitch, Northern accent, steady loudness, and trustworthy specialist demeanor across every clip. Strictly no background music, no theatrical radio announcer booming, no singing, no whispering, no shouting, no female resonance, no high-pitched voice, no English accent, no robotic monotony.",
+      "dialect_markers_vn": "các bác ơi, mọi người nhé, đấy ạ, chuẩn chỉnh tận xưởng, rinh ngay",
+      "recommended_templates": [
+        "001",
+        "002"
+      ],
+      "recommended_categories": [
+        "Đa ngành hàng",
+        "TikTok Affiliate"
+      ],
+      "description": "Giọng Nam Miền Bắc (Hà Nội) — 🛡️ Uy tín • Tư vấn Xưởng & QC"
+    },
+    "v_u50_orus_nhanh": {
+      "key": "v_u50_orus_nhanh",
+      "name": "Nam Bắc U50 Đĩnh Đạc Chuyên Gia Nhanh (Orus)",
+      "voice_id": "428a0665-e291-4b17-9a84-33965299be49",
+      "flow_slug": "orus",
+      "gender": "male",
+      "region": "north",
+      "region_label": "Miền Bắc (Hà Nội)",
+      "tone_style": "trustworthy_expert",
+      "tone_label": "🛡️ Uy tín • Tư vấn Xưởng & QC",
+      "speed_wpm": "50-55 âm tiết / 10s (U50 Nhanh Gọn)",
+      "sample_url": "https://www.gstatic.com/aitestkitchen/voices/samples/Orus.wav",
+      "sample_vn_file": "voice_samples/v_u50_orus_nhanh_flow.mp3",
+      "sample_dialogue_vn": "Dạ chưa hết hộp đầu mà bụng dạ đã êm ru rồi thì mua hộp to làm gì ạ! Mỗi ngày các cô bác dùng đều bốn viên nhé.",
+      "flow_synced": true,
+      "owner_profile": "flow_acc_8",
+      "account_voice_ids": {
+        "flow_acc_8": "428a0665-e291-4b17-9a84-33965299be49"
+      },
+      "voice_prompt_en": "Middle-aged Vietnamese male traditional herbal specialist (48 years old), warm resonant baritone voice with clear forward chest projection and authentic Northern Vietnamese (standard Hanoi accent) pronunciation. Calm, steady, authoritative yet approachable pharmacy-consultation delivery at a brisk, lively, even pace (~4.5 to 5.0 words per second, 50-55 syllables per 10 seconds) with crisp consonants, smooth connected phrasing, and minimal breath pauses. Speak with sincere conviction when addressing everyday health discomforts, articulate traditional herbal ingredient names and daily dosage numbers clearly and distinctly, and end sentences with warm, reassuring conversational particles (\"nhé\", \"các cô bác ơi\", \"hả anh\"). Keep the exact same mature male voice, baritone pitch, Northern accent, steady loudness, and trustworthy specialist demeanor across every clip. Strictly no background music, no theatrical radio announcer booming, no singing, no whispering, no shouting, no female resonance, no high-pitched voice, no English accent, no robotic monotony.",
+      "dialect_markers_vn": "các bác ơi, mọi người nhé, đấy ạ, chuẩn chỉnh tận xưởng, rinh ngay",
+      "recommended_templates": [
+        "001",
+        "002"
+      ],
+      "recommended_categories": [
+        "Đa ngành hàng",
+        "TikTok Affiliate"
+      ],
+      "description": "Giọng Nam Miền Bắc (Hà Nội) — 🛡️ Uy tín • Tư vấn Xưởng & QC"
+    },
+    "v03_nv8_tu_nhien_mau003": {
+      "key": "v03_nv8_tu_nhien_mau003",
+      "name": "Mẫu 003 • Nam Bắc Trung Niên Tự Nhiên (Chuẩn Sức Khoẻ NV8)",
+      "voice_id": "",
+      "native_omni_voice": true,
+      "flow_slug": "",
+      "gender": "male",
+      "region": "north",
+      "region_label": "Miền Bắc (Hà Nội)",
+      "tone_style": "trustworthy_expert",
+      "tone_label": "🛡️ Uy tín • Tư vấn Xưởng & QC",
+      "speed_wpm": "45-49 âm tiết / 10s (Tự Nhiên Chuẩn Mẫu 003)",
+      "sample_url": "",
+      "sample_vn_file": "voice_samples/v03_nv8_tu_nhien_mau003_flow.mp3",
+      "sample_dialogue_vn": "Đi ngoài nát bét chưa uống hết một hộp giờ đẹp như gạch đỏ xây nhà sao không bán hộp to lên em",
+      "flow_synced": true,
+      "owner_profile": "leviettung04",
+      "account_voice_ids": {},
+      "voice_prompt_en": "Middle-aged Vietnamese male health and herbal wellness consultant (around 45-48 years old), warm, calm, authoritative and deeply trustworthy mid-low baritone chest voice, clear natural Northern Vietnamese (Hanoi accent) pronunciation, empathetic Eastern-Western wellness advisor delivery, conversational and reassuring tone as if advising family members directly across a wooden tea table, brisk engaging speaking pace (46-50 syllables per 10 seconds) with crisp Vietnamese consonants and accurate tonal contours, smooth connected prosody across sentence clauses without abrupt drops or pauses. Keep the exact same middle-aged male voice, baritone pitch, Hanoi accent, loudness, brisk speed and warm consultative style across every clip. No announcer voice, no shouting, no hype flash-sale screaming, no female resonance, no high-pitched voice, no English accent, no robotic delivery.",
+      "dialect_markers_vn": "các bác ơi, mọi người nhé, đấy ạ, chuẩn chỉnh tận xưởng, rinh ngay",
+      "recommended_templates": [
+        "007"
+      ],
+      "recommended_categories": [
+        "Sức khoẻ",
+        "TPCN",
+        "Trà thảo mộc",
+        "Đông y"
+      ],
+      "description": "Giọng Nam Miền Bắc (Hà Nội) — 🛡️ Uy tín • Tư vấn Xưởng & QC"
+    }
+  },
+  "characters": {
+    "nv1": {
+      "key": "nv1",
+      "name": "Nữ Tư Vấn Xưởng",
+      "enabled": true,
+      "videos_per_character": 1,
+      "character_id": "208606a7-a345-48b2-af32-9fd3c37d0c9a",
+      "project_id": "932bc2a1-07ea-4199-b147-80ab0018d41c",
+      "ref_image_file": "characters/nv1_ref.jpg",
+      "default_voice": "nv1",
+      "lock_voice_to_character": true,
+      "voice_id": "27f51973-e290-4a38-bd7a-9d6fbe81b2f6",
+      "voice_name": "Nhân Vật 1 Affi Giọng Bắc (NV1)",
+      "voice_region": "north",
+      "voice_gender": "female",
+      "voice_tone": "energetic_sale",
+      "voice_prompt_en": "Vietnamese female commercial presenter, young adult voice, bright and friendly, mid-to-high pitch, clear forward projection, natural Vietnamese pronunciation, energetic TikTok Shop sales delivery, persuasive but not aggressive, warm smile audible in the voice, confident and conversational, fast moderately paced speech with crisp consonants. Emphasize important words and prices such as “bốn trăm ka”, “năm triệu”, “bốn triệu”, “ba triệu”, “hai triệu rưỡi”, “hai triệu”, “cực kỳ rẻ” and “miễn phí ship”. Use short natural pauses after each price, slight playful disbelief when saying “không phải”, and an excited reassuring lift at the end of promotional sentences. Keep the same female voice, pitch, accent, loudness, speaking speed and emotional style across every clip. No announcer voice, no radio voice, no singing, no whispering, no shouting, no male resonance, no English accent, no robotic delivery.",
+      "appearance_en": "beautiful 23-year-old Vietnamese/East Asian woman with refined symmetrical facial features, fair rosy dewy Douyin glass-skin with visible natural skin pores and subtle light reflection on her nasal bridge, cheekbones, and forehead, expressive bright dark-brown eyes with crisp catchlights, subtle aegyosal, wispy curled eyelashes, thin winged eyeliner, soft pink blush on cheeks and nose tip, glossy ombré cherry-pink lips, wearing thin lightweight black-framed glasses with crystal-clear anti-reflective lenses (zero glare over eyes), voluminous shoulder-length layered glossy black hair with airy see-through bangs and natural strands framing her cheeks; full mature adult feminine physique (90-60-90 proportions, natural C-cup bust, slender waist, graceful posture)",
+      "preferred_image_model": "nano_banana",
+      "sheet_template_id": "sheet_6panel_studio",
+      "subtitle": "Tóc ngang vai • Kính đen"
+    },
+    "nv2": {
+      "key": "nv2",
+      "name": "Nữ Chốt Sale Năng Lượng",
+      "enabled": true,
+      "videos_per_character": 1,
+      "character_id": "562be2fe-3c7c-4fc9-b3f2-c9b87743ec30",
+      "project_id": "bf4979d1-548a-44bd-a265-3927bba76dc1",
+      "ref_image_file": "characters/nv2_ref.png",
+      "default_voice": "nv2",
+      "lock_voice_to_character": true,
+      "voice_id": "75a3d14a-ed10-4bdc-862c-44adb02a5562",
+      "voice_name": "Nữ Bắc • Chốt Sale Năng Lượng (NV2)",
+      "voice_region": "north",
+      "voice_gender": "female",
+      "voice_tone": "energetic_sale",
+      "voice_prompt_en": "Vietnamese female commercial presenter, young adult voice, bright and enthusiastic, mid-to-high pitch, clear forward projection, natural Northern Vietnamese (Hanoi accent) pronunciation, energetic TikTok Shop flash-sale livestream delivery, persuasive but not aggressive, warm smile audible in the voice, confident and conversational, fast moderately paced speech with crisp consonants. Emphasize important words and prices such as “ba mươi cành”, “bốn trăm ka”, “năm triệu”, “bốn triệu”, “ba triệu”, “hai triệu rưỡi”, “hai triệu”, “cực kỳ rẻ” and “miễn phí ship”. Use short natural pauses after each price, slight playful disbelief when saying “không phải”, and an excited reassuring lift at the end of promotional sentences. Keep the same female voice, pitch, accent, loudness, speaking speed and emotional style across every clip. No announcer voice, no radio voice, no singing, no whispering, no shouting, no male resonance, no English accent, no robotic delivery.",
+      "appearance_en": "gorgeous 23-year-old Vietnamese/East Asian woman with refined symmetrical V-line face, radiant fair rosy dewy Douyin glass-skin with visible natural skin pores and subtle specular highlights on her nose bridge, cheeks, and forehead, sparkling dark-brown eyes with natural catchlights, subtle aegyosal, long wispy curled eyelashes, thin defined winged eyeliner, fresh Korean soft-glam pink blush, glossy cherry-blossom ombré lip tint, no glasses, voluminous wavy dark-brown hair styled in a lively high ponytail with lifted roots, colourful pastel hair clips on the sides, and soft wispy tendrils framing her cheeks; full mature adult feminine physique (90-60-90 proportions, natural C-cup bust, slender waist, graceful feminine posture)",
+      "preferred_image_model": "nano_banana",
+      "sheet_template_id": "sheet_6panel_studio",
+      "subtitle": "Tóc buộc cao • Kẹp màu"
+    },
+    "nv3": {
+      "key": "nv3",
+      "name": "Nam Mẫu Thời Trang",
+      "enabled": false,
+      "videos_per_character": 1,
+      "character_id": "",
+      "project_id": "932bc2a1-07ea-4199-b147-80ab0018d41c",
+      "ref_image_file": "characters/nv3_ref.jpg",
+      "default_voice": "v5_nam_bac_chuyen_gia",
+      "lock_voice_to_character": true,
+      "voice_id": "a5f4e862-16ec-4900-a435-76b37b495f94",
+      "voice_name": "Nam Bắc • Chốt Sale Năng Lượng Affi (NV3)",
+      "voice_region": "north",
+      "voice_gender": "male",
+      "voice_tone": "energetic_sale",
+      "voice_prompt_en": "Vietnamese male commercial presenter, young adult masculine voice, bright and energetic baritone-tenor pitch, clear forward chest projection, natural Northern Vietnamese (Hanoi accent) pronunciation, energetic TikTok Shop sales delivery, persuasive but not aggressive, warm confident smile audible in the voice, charismatic and conversational, fast moderately paced speech with crisp consonants. Emphasize important words and prices such as “ba mươi ka”, “bốn trăm ka”, “năm triệu”, “bốn triệu”, “ba triệu”, “hai triệu rưỡi”, “hai triệu”, “cực kỳ rẻ” and “miễn phí ship”. Use short natural pauses after each price, slight playful disbelief when saying “không phải”, and an excited reassuring lift at the end of promotional sentences. Keep the same male voice, masculine pitch, accent, loudness, speaking speed and emotional style across every clip. No announcer voice, no radio voice, no singing, no whispering, no shouting, no female resonance, no high-pitched female voice, no English accent, no robotic delivery.",
+      "appearance_en": "handsome 25-year-old Vietnamese/East Asian male fashion model with sharp masculine jawline, high nasal bridge, realistic masculine skin texture with visible natural pores and healthy warm-fair complexion, expressive dark eyes with crisp catchlights, naturally groomed thick eyebrows, short textured black hair with neat modern fade and parted bangs; athletic well-proportioned adult masculine physique with broad shoulders, toned chest, V-taper torso, wearing a crisp white linen shirt with rolled sleeves, thin gold pendant necklace, and silver steel wristwatch",
+      "preferred_image_model": "nano_banana",
+      "sheet_template_id": "sheet_portrait_3body_menswear",
+      "subtitle": "Sơ mi Linen • Đồ Nam cao cấp"
+    },
+    "nv4": {
+      "key": "nv4",
+      "name": "Nữ Luxury Thời Trang & Phụ Kiện (NV4)",
+      "enabled": false,
+      "videos_per_character": 1,
+      "character_id": "",
+      "project_id": "bf4979d1-548a-44bd-a265-3927bba76dc1",
+      "ref_image_file": "characters/nv4_ref.jpg",
+      "default_voice": "v4_nu_nam_sale",
+      "lock_voice_to_character": true,
+      "voice_id": "d346e94f-810e-4031-9368-ca1740558bcd",
+      "voice_name": "Nữ Nam • Livestream Chốt Đơn",
+      "voice_region": "south",
+      "voice_gender": "female",
+      "voice_tone": "energetic_sale",
+      "voice_prompt_en": "Vietnamese female commercial presenter, young adult voice, upbeat and energetic, mid-to-high pitch, clear forward projection, natural Southern Vietnamese (Saigon accent) pronunciation, energetic TikTok Shop sales delivery, persuasive but not aggressive, warm smile audible in the voice, confident and conversational, fast moderately paced speech with crisp consonants. Emphasize important words and prices such as “ba mươi cành”, “bốn trăm ka”, “xịn xò từng chi tiết”, “trợ giá sâu”, “cực kỳ rẻ” and “miễn phí ship”. Use short natural pauses after each price, slight playful disbelief when saying “không phải”, and an excited reassuring lift at the end of promotional sentences. Keep the same female voice, pitch, accent, loudness, speaking speed and emotional style across every clip. No announcer voice, no radio voice, no singing, no whispering, no shouting, no male resonance, no English accent, no robotic delivery.",
+      "appearance_en": "elegant 24-year-old Vietnamese/East Asian luxury fashion & jewelry presenter, refined symmetrical V-line face, luminous dewy porcelain skin with visible natural pores, expressive dark-brown eyes, soft glam makeup with rose-gold eyeshadow and glossy coral-red lips, sleek dark hair styled with pearl barrette, wearing a tailored cream-white tweed blazer dress, dainty gold clover necklace, pearl drop earrings, and luxury leather watch",
+      "preferred_image_model": "nano_banana",
+      "sheet_template_id": "sheet_fullbody_5detail_zoom",
+      "subtitle": "Blazer Tweed • Trang sức & Phụ kiện Luxury"
+    },
+    "nv5": {
+      "key": "nv5",
+      "name": "Nữ Mẫu Thời Trang Lookbook 2K (NV5)",
+      "enabled": false,
+      "videos_per_character": 1,
+      "character_id": "",
+      "project_id": "bf4979d1-548a-44bd-a265-3927bba76dc1",
+      "ref_image_file": "characters/nv5_ref.png",
+      "bedroom_ref_file": "characters/nv5_bedroom_2k.png",
+      "wardrobe_sheet_file": "characters/nv5_wardrobe_4looks_2k.png",
+      "default_voice": "nv2",
+      "lock_voice_to_character": true,
+      "voice_id": "75a3d14a-ed10-4bdc-862c-44adb02a5562",
+      "voice_name": "Nữ Bắc • Chốt Sale Năng Lượng (NV2)",
+      "voice_region": "north",
+      "voice_gender": "female",
+      "voice_tone": "energetic_sale",
+      "voice_prompt_en": "Vietnamese female commercial presenter, young adult voice, bright and enthusiastic, mid-to-high pitch, clear forward projection, natural Northern Vietnamese (Hanoi accent) pronunciation, energetic TikTok Shop flash-sale livestream delivery, persuasive but not aggressive, warm smile audible in the voice, confident and conversational, fast moderately paced speech with crisp consonants. Emphasize important words and prices such as “ba mươi cành”, “bốn trăm ka”, “năm triệu”, “bốn triệu”, “ba triệu”, “hai triệu rưỡi”, “hai triệu”, “cực kỳ rẻ” and “miễn phí ship”. Use short natural pauses after each price, slight playful disbelief when saying “không phải”, and an excited reassuring lift at the end of promotional sentences. Keep the same female voice, pitch, accent, loudness, speaking speed and emotional style across every clip. No announcer voice, no radio voice, no singing, no whispering, no shouting, no male resonance, no English accent, no robotic delivery.",
+      "appearance_en": "ultra-photorealistic 22-year-old Vietnamese/East Asian female fashion lookbook model, oval V-line face with delicate symmetrical features, porcelain-fair rosy dewy Douyin/Korean glass-skin with visible natural pores and soft specular highlights on her nose bridge and cheekbones, expressive warm dark-brown almond eyes with subtle aegyosal, wispy curled lashes, soft coral-pink blush across cheeks and nose tip, natural plump rose-pink glossy lips, long voluminous chestnut-brown wavy hair parted on the side and cascading over her shoulders; slender hourglass fashion model physique (168cm tall proportion, long toned legs, slender waist, graceful posture), wearing a fitted white crew-neck baby tee, high-waisted light-beige tailored shorts, and cream ballet flats",
+      "preferred_image_model": "nano_banana",
+      "sheet_template_id": "sheet_fashion_model_turnaround_5poses",
+      "subtitle": "Tóc xoăn sóng nâu hạt dẻ • Chuyên Thời Trang & Biến Hình 2K"
+    },
+    "nv6": {
+      "key": "nv6",
+      "name": "Nhân Vật 6",
+      "videos_per_character": 3,
+      "character_id": "",
+      "project_id": "7f17875b-4450-40a4-9362-d504f82eda57",
+      "lock_voice_to_character": true,
+      "default_voice": "v3_nu_nam_foodie",
+      "voice_id": "6c15e209-a473-4f17-badc-56777aa6ff2a",
+      "voice_name": "Nữ Nam • Review Ẩm Thực & Mỹ Phẩm",
+      "voice_region": "south",
+      "voice_gender": "female",
+      "voice_tone": "sweet_foodie",
+      "voice_prompt_en": "Vietnamese female commercial presenter, young adult voice, sweet and cheerful, mid-to-high pitch, clear forward projection, natural Southern Vietnamese (Saigon accent) pronunciation, appetizing TikTok Shop food and beauty reviewer delivery, persuasive and friendly, warm smile audible in the voice, confident and conversational, moderately fast speech with crisp consonants. Emphasize important words and prices such as “ba mươi cành”, “thơm nức mũi”, “cuốn xỉu”, “cực kỳ rẻ” and “miễn phí ship”. Use short natural pauses after each price, slight playful disbelief when saying “không phải”, and an excited reassuring lift at the end of promotional sentences. Keep the same female voice, pitch, accent, loudness, speaking speed and emotional style across every clip. No announcer voice, no radio voice, no singing, no whispering, no shouting, no male resonance, no English accent, no robotic delivery.",
+      "appearance_en": "young Vietnamese woman, friendly confident smile, identical face",
+      "source_image_file": "characters/nv6_source.jpg",
+      "ref_image_file": "characters/nv6_ref.jpg",
+      "enabled": true
+    },
+    "nv7": {
+      "key": "nv7",
+      "name": "Nhân Vật 7",
+      "appearance_en": "young Vietnamese woman, friendly confident smile, identical face",
+      "ref_image_file": "characters/nv7_ref.jpg",
+      "source_image_file": "characters/nv7_source.jpg",
+      "enabled": true,
+      "videos_per_character": 1
+    },
+    "nv8": {
+      "key": "nv8",
+      "name": "Nam Trung Niên Tư Vấn Sức Khoẻ (NV8)",
+      "enabled": true,
+      "videos_per_character": 1,
+      "lock_voice_to_character": true,
+      "default_voice": "v03_nv8_tu_nhien_mau003",
+      "voice_id": "",
+      "voice_name": "Mẫu 003 • Nam Bắc Trung Niên Tự Nhiên (Chuẩn Sức Khoẻ NV8)",
+      "voice_region": "north",
+      "voice_gender": "male",
+      "voice_tone": "trustworthy_expert",
+      "voice_prompt_en": "Middle-aged Vietnamese male health and herbal wellness consultant (around 45-48 years old), warm, calm, authoritative and deeply trustworthy mid-low baritone chest voice, clear natural Northern Vietnamese (Hanoi accent) pronunciation, empathetic Eastern-Western wellness advisor delivery, conversational and reassuring tone as if advising family members directly across a wooden tea table, brisk engaging speaking pace (46-50 syllables per 10 seconds) with crisp Vietnamese consonants and accurate tonal contours, smooth connected prosody across sentence clauses without abrupt drops or pauses. Keep the exact same middle-aged male voice, baritone pitch, Hanoi accent, loudness, brisk speed and warm consultative style across every clip. No announcer voice, no shouting, no hype flash-sale screaming, no female resonance, no high-pitched voice, no English accent, no robotic delivery.",
+      "appearance_en": "trustworthy 46-year-old middle-aged Vietnamese male health and herbal wellness consultant with friendly approachable facial features, natural masculine skin texture with visible pores and realistic subtle age lines around warm dark eyes, neat side-parted short black hair, wearing a crisp light sky-blue short-sleeve collared button-down shirt, classic silver wristwatch, clean natural hands with no tattoos, seated or standing calmly behind a consultation table",
+      "preferred_image_model": "nano_banana",
+      "sheet_template_id": "sheet_6panel_studio",
+      "ref_image_file": "characters/nv8_ref.jpg",
+      "subtitle": "Nam Trung Niên Miền Bắc • Sơ Mi Đời Thường (Chuẩn Mẫu Sức Khoẻ)",
+      "native_omni_voice": true
+    },
+    "nv9": {
+      "key": "nv9",
+      "name": "Nữ Dược Sĩ Tư Vấn Sức Khoẻ (NV9)",
+      "enabled": false,
+      "videos_per_character": 1,
+      "character_id": "",
+      "project_id": "071be2da-b67a-47fc-9b74-8682837cb30a",
+      "owner_profile": "flow_acc_8",
+      "account_character_ids": {},
+      "lock_voice_to_character": true,
+      "default_voice": "v12_nu_bac_duoc_si_suc_khoe",
+      "voice_id": "147b0dc5-1578-4609-bf8a-1d050ecf2d70",
+      "voice_name": "Giọng Miền Bắc (Hà Nội) (v12_nu_bac_duoc_si_suc_khoe)",
+      "voice_region": "north",
+      "voice_gender": "female",
+      "voice_tone": "trustworthy_expert",
+      "voice_prompt_en": "Trustworthy 30-year-old Northern Vietnamese female pharmacist and health wellness consultant, warm, clear, calm yet persuasive mid-pitch feminine voice, natural Hanoi Northern Vietnamese pronunciation, sincere and authoritative pharmacy advisor delivery, warm reassuring smile audible in the voice, steady engaging speaking pace (42-46 syllables per 10 seconds) with crisp Vietnamese consonants and accurate six-tone contours, smooth connected prosody across clauses without abrupt drops or robotic pauses. Keep the exact same 30-year-old female pharmacist voice, pitch, Hanoi accent, loudness, speaking speed and warm consultative style across every clip. No announcer voice, no shouting, no shrill screaming, no male resonance, no English accent, no robotic delivery.",
+      "appearance_en": "trustworthy warm approachable 30-year-old Vietnamese female pharmacist and health wellness consultant with symmetrical oval face, intelligent warm dark-brown eyes with natural catchlights, realistic natural feminine skin texture with visible pores, subtle daytime makeup with soft rose-coral lips, glossy dark-black hair neatly tied back in a tidy low ponytail with soft side-parted strands framing her temples, clean natural hands with no tattoos and a minimalist silver wristwatch",
+      "preferred_image_model": "nano_banana",
+      "sheet_template_id": "sheet_6panel_studio",
+      "ref_image_file": "characters/nv9_ref.jpg",
+      "subtitle": "Tóc buộc thấp thanh lịch • Sơ mi đời thường"
+    }
+  },
+  "custom_voices": [
+    {
+      "key": "nv1",
+      "voice_id": "27f51973-e290-4a38-bd7a-9d6fbe81b2f6",
+      "name": "Nhân Vật 1 Affi Giọng Bắc (NV1)",
+      "gender": "female",
+      "region": "north",
+      "flow_slug": "erinome",
+      "owner_profile": "",
+      "account_voice_ids": {
+        "flow_acc_4": "3ffcbdc1-1eba-495c-8aef-97b1ebb3fdfa",
+        "flow_acc_6": "a6309180-f5c9-4229-846e-012776c48e04",
+        "flow_acc_7": "d2dc9d5f-26ef-470e-9ec9-a64d1b6918b5"
+      },
+      "project_id": "7f17875b-4450-40a4-9362-d504f82eda57",
+      "description": "Giọng nữ miền Bắc chuẩn Hà Nội (Nhân Vật 1 Affi Giọng Bắc), phát âm tròn vành rõ chữ, nhấn giá cực chuẩn khi giới thiệu hàng xuất xưởng, báo giá bậc thang và miễn phí ship."
+    },
+    {
+      "key": "nv2",
+      "voice_id": "75a3d14a-ed10-4bdc-862c-44adb02a5562",
+      "name": "Nữ Bắc • Chốt Sale Năng Lượng (NV2)",
+      "gender": "female",
+      "region": "north",
+      "flow_slug": "zephyr",
+      "owner_profile": "",
+      "account_voice_ids": {
+        "flow_acc_4": "3dc4fb01-a389-4ff5-aa4b-2e880b39ce23",
+        "flow_acc_6": "d60ad0e8-7ad5-4048-961a-f21d503fe9a4",
+        "flow_acc_7": "707bb08a-339e-428e-858c-f4c8e665bf74"
+      },
+      "project_id": "7f17875b-4450-40a4-9362-d504f82eda57",
+      "description": "Giọng nữ miền Bắc trẻ trung, tiết tấu nhanh, dồn dập tạo hiệu ứng FOMO cực mạnh cho các video xả kho, flash sale, báo giá bậc thang."
+    },
+    {
+      "key": "v5_nam_bac_chuyen_gia",
+      "voice_id": "a5f4e862-16ec-4900-a435-76b37b495f94",
+      "name": "Nam Bắc • Chốt Sale Năng Lượng Affi (NV3)",
+      "gender": "male",
+      "region": "north",
+      "flow_slug": "fenrir",
+      "owner_profile": "",
+      "account_voice_ids": {
+        "flow_acc_4": "92fea072-996f-418f-928c-65c6e41ae55b",
+        "flow_acc_6": "c31e7c50-77ce-4689-9e27-1845a835a85e",
+        "flow_acc_7": "8d84d0df-7dfc-4814-bd20-87d15ba33928"
+      },
+      "project_id": "7f17875b-4450-40a4-9362-d504f82eda57",
+      "description": "Giọng nam miền Bắc trẻ trung, nam tính, năng lượng cao (Fenrir), nhấn nhá giá tiền và ưu đãi cực bốc như giọng Nữ Affi, chuyên chốt đơn đồ Nam & gia dụng."
+    },
+    {
+      "key": "v6_nam_nam_reviewer",
+      "voice_id": "f216db87-54f1-42b7-bd98-582a7cd777b5",
+      "name": "Nam Miền Nam • Chốt Sale & Review Năng Lượng",
+      "gender": "male",
+      "region": "south",
+      "flow_slug": "puck",
+      "owner_profile": "",
+      "account_voice_ids": {},
+      "project_id": "7f17875b-4450-40a4-9362-d504f82eda57",
+      "description": "Giọng nam miền Nam (Sài Gòn - Puck) hào hứng, nam tính, tốc độ nhanh vừa phải, cực bắt tai khi chốt sale xả kho và review đồ ăn, gia dụng."
+    },
+    {
+      "key": "v9_nam_bac_chot_sale",
+      "voice_id": "5708dfe9-d9a1-4bdb-bc2c-eee5938bac67",
+      "name": "Nam Bắc • Chuyên Gia Đồ Nam & Xưởng QC",
+      "gender": "male",
+      "region": "north",
+      "flow_slug": "alnilam",
+      "owner_profile": "",
+      "account_voice_ids": {},
+      "project_id": "7f17875b-4450-40a4-9362-d504f82eda57",
+      "description": "Giọng nam miền Bắc trầm đĩnh đạc, quyết đoán (Alnilam), chuyên phân tích chất liệu da bò, hợp kim, thông số kỹ thuật tại xưởng cực kỳ uy tín."
+    },
+    {
+      "key": "v10_nam_bac_flash_sale",
+      "voice_id": "6cbec782-0211-4f64-bbac-6c13c0a578a5",
+      "name": "Nam Bắc • Livestream Xả Kho Sôi Động",
+      "gender": "male",
+      "region": "north",
+      "flow_slug": "sadachbia",
+      "owner_profile": "",
+      "account_voice_ids": {},
+      "project_id": "7f17875b-4450-40a4-9362-d504f82eda57",
+      "description": "Giọng nam miền Bắc sôi động, tiết tấu nhanh dồn dập (Sadachbia), nhấn mạnh câu 'không phải hai trăm đâu' tạo hiệu ứng chốt đơn tức thì."
+    },
+    {
+      "key": "v3_nu_nam_foodie",
+      "voice_id": "6c15e209-a473-4f17-badc-56777aa6ff2a",
+      "name": "Nữ Nam • Review Ẩm Thực & Mỹ Phẩm",
+      "gender": "female",
+      "region": "south",
+      "flow_slug": "leda",
+      "owner_profile": "",
+      "account_voice_ids": {},
+      "project_id": "7f17875b-4450-40a4-9362-d504f82eda57",
+      "description": "Giọng nữ miền Nam dễ thương, thân thiện, nhấn nhá cảm xúc vị giác cực hợp cho video quay POV Đồ Ăn Vặt (#002) và review mỹ phẩm."
+    },
+    {
+      "key": "v4_nu_nam_sale",
+      "voice_id": "d346e94f-810e-4031-9368-ca1740558bcd",
+      "name": "Nữ Nam • Livestream Chốt Đơn",
+      "gender": "female",
+      "region": "south",
+      "flow_slug": "laomedeia",
+      "owner_profile": "",
+      "account_voice_ids": {},
+      "project_id": "7f17875b-4450-40a4-9362-d504f82eda57",
+      "description": "Giọng nữ Sài Gòn năng lượng cao, hoạt ngôn, tạo không khí săn sale sôi động cho tệp khách hàng miền Nam và toàn quốc."
+    },
+    {
+      "key": "v7_nu_bac_genz_foodie",
+      "voice_id": "29f2a669-6ea7-4486-939e-5cef9db7f211",
+      "name": "Nữ Bắc • GenZ Review Ăn Vặt",
+      "gender": "female",
+      "region": "north",
+      "flow_slug": "autonoe",
+      "owner_profile": "",
+      "account_voice_ids": {},
+      "project_id": "7f17875b-4450-40a4-9362-d504f82eda57",
+      "description": "Giọng nữ GenZ Hà Nội tươi sáng, bắt trend, cực hợp với bối cảnh bàn học GenZ, tiệm ăn vặt Hà Nội và trà trái cây."
+    },
+    {
+      "key": "v8_nu_trung_truyen_cam",
+      "voice_id": "0a70e0a0-8d2c-4f7a-b649-a049096b3ed3",
+      "name": "Nữ Trung • Kể Chuyện Đặc Sản",
+      "gender": "female",
+      "region": "central",
+      "flow_slug": "sulafat",
+      "owner_profile": "",
+      "account_voice_ids": {},
+      "project_id": "7f17875b-4450-40a4-9362-d504f82eda57",
+      "description": "Giọng nữ nhẹ nhàng, sâu lắng, tạo cảm giác chân thật và trân quý cho các dòng sản phẩm truyền thống, sức khỏe, tâm linh."
+    },
+    {
+      "key": "v11_nam_bac_trung_nien_suc_khoe",
+      "voice_id": "96532603-b278-4706-bd35-735c3a9c9d82",
+      "name": "Giọng Miền Bắc (Hà Nội) (v11_nam_bac_trung_nien_suc_khoe)",
+      "gender": "male",
+      "region": "north",
+      "flow_slug": "sadaltager",
+      "owner_profile": "leviettung04",
+      "account_voice_ids": {
+        "leviettung04": "5708dfe9-d9a1-4bdb-bc2c-eee5938bac67",
+        "flow_acc_7": "8d84d0df-7dfc-4814-bd20-87d15ba33928",
+        "flow_acc_8": "96532603-b278-4706-bd35-735c3a9c9d82"
+      },
+      "project_id": "7f17875b-4450-40a4-9362-d504f82eda57",
+      "description": "Giọng Nữ Miền Bắc (Hà Nội) — 🛡️ Uy tín • Tư vấn Xưởng & QC"
+    },
+    {
+      "key": "v12_nu_bac_duoc_si_suc_khoe",
+      "voice_id": "147b0dc5-1578-4609-bf8a-1d050ecf2d70",
+      "name": "Giọng Miền Bắc (Hà Nội) (v12_nu_bac_duoc_si_suc_khoe)",
+      "gender": "female",
+      "region": "north",
+      "flow_slug": "gacrux",
+      "owner_profile": "flow_acc_8",
+      "account_voice_ids": {
+        "flow_acc_8": "147b0dc5-1578-4609-bf8a-1d050ecf2d70"
+      },
+      "project_id": "071be2da-b67a-47fc-9b74-8682837cb30a",
+      "description": "Giọng Nữ Miền Bắc (Hà Nội) — 🛡️ Uy tín • Tư vấn Xưởng & QC"
+    },
+    {
+      "key": "v13_nam_bac_nang_luong_fenrir",
+      "voice_id": "097b403e-386f-41ab-811c-1305e623987e",
+      "name": "Nam Bắc Đời Thường Năng Lượng (Fenrir)",
+      "gender": "male",
+      "region": "north",
+      "flow_slug": "fenrir",
+      "owner_profile": "flow_acc_8",
+      "account_voice_ids": {
+        "flow_acc_8": "097b403e-386f-41ab-811c-1305e623987e"
+      },
+      "project_id": "071be2da-b67a-47fc-9b74-8682837cb30a",
+      "description": "Giọng Nam Miền Bắc (Hà Nội) — 🔥 Năng lượng cao • Chốt Sale"
+    },
+    {
+      "key": "v_u50_sadaltager_nhanh",
+      "voice_id": "ec13af1e-62cb-4a5e-859b-88eef359709c",
+      "name": "Nam Bắc U50 Lương Y Điềm Đạm Nhanh (Sadaltager)",
+      "gender": "male",
+      "region": "north",
+      "flow_slug": "sadaltager",
+      "owner_profile": "flow_acc_8",
+      "account_voice_ids": {
+        "flow_acc_8": "ec13af1e-62cb-4a5e-859b-88eef359709c"
+      },
+      "project_id": "071be2da-b67a-47fc-9b74-8682837cb30a",
+      "description": "Giọng Nam Miền Bắc (Hà Nội) — 🛡️ Uy tín • Tư vấn Xưởng & QC"
+    },
+    {
+      "key": "v_u50_orus_nhanh",
+      "voice_id": "428a0665-e291-4b17-9a84-33965299be49",
+      "name": "Nam Bắc U50 Đĩnh Đạc Chuyên Gia Nhanh (Orus)",
+      "gender": "male",
+      "region": "north",
+      "flow_slug": "orus",
+      "owner_profile": "flow_acc_8",
+      "account_voice_ids": {
+        "flow_acc_8": "428a0665-e291-4b17-9a84-33965299be49"
+      },
+      "project_id": "071be2da-b67a-47fc-9b74-8682837cb30a",
+      "description": "Giọng Nam Miền Bắc (Hà Nội) — 🛡️ Uy tín • Tư vấn Xưởng & QC"
+    },
+    {
+      "key": "v03_nv8_tu_nhien_mau003",
+      "voice_id": "",
+      "name": "Mẫu 003 • Nam Bắc Trung Niên Tự Nhiên (Chuẩn Sức Khoẻ NV8)",
+      "gender": "male",
+      "region": "north",
+      "flow_slug": "",
+      "owner_profile": "leviettung04",
+      "account_voice_ids": {},
+      "project_id": "7f17875b-4450-40a4-9362-d504f82eda57",
+      "description": "Giọng Nam Miền Bắc (Hà Nội) — 🛡️ Uy tín • Tư vấn Xưởng & QC"
+    }
+  ]
+}

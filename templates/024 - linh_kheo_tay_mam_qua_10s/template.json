@@ -1,0 +1,81 @@
+{
+  "template_name": "Linh Khéo Tay — Mâm quả cận tay 10s",
+  "template_id_local": "linh_kheo_tay_mam_qua_10s",
+  "version": 1,
+  "created_at": "2026-12-13",
+  "channel": {
+    "name": "Linh Khéo Tay",
+    "facebook_page": "https://www.facebook.com/linh.kheo.tay",
+    "page_registry_id": "fbp_ac832e17bc"
+  },
+  "format_lock": {
+    "scene_count": 1,
+    "duration_sec": 10,
+    "aspect_ratio": "9:16",
+    "resolution": "1080x1920",
+    "fps": 30,
+    "camera": "fixed frontal, slightly above tabletop, close on tray and hands, very slow 5 percent push-in",
+    "visible_subject": "only forearms and hands entering from left/right edges; no face, no body, no other people",
+    "wardrobe_lock": "cream-white ruffled sleeves, neat short natural nails, thin gold bracelet on left wrist",
+    "pacing": "one continuous accelerated arranging sequence, no hard cuts; hands withdraw at 8s, completed arrangement hero hold 8-10s",
+    "on_screen_text": "none: no subtitles burned into generation prompt, no captions, logos, watermarks, product cards or UI",
+    "physics_lock": "every object is picked up before moving, supported against gravity, lands with contact shadow and slight settling; no floating, teleporting, morphing, duplication, passing through objects, or extra fingers"
+  },
+  "voice_lock": {
+    "voice_id_local": "linh_kheo_tay_voice_v1",
+    "description_vi": "Giọng nữ Việt khoảng 28 tuổi, ấm, dịu, thân mật như người thật đang xếp mâm tại nhà; tiếng Bắc rõ, tròn vành rõ chữ, đúng dấu, nhịp vừa, mỉm cười nhẹ; không giọng quảng cáo, không hô bán hàng, không đổi giọng giữa các video.",
+    "description_en": "Warm gentle Vietnamese female creator voice, about 28 years old, clear Northern Vietnamese pronunciation, friendly intimate home-arranging narration, natural smile, crisp consonants, accurate tones, medium pace, same voice identity, pitch, timbre and loudness in every video; no sales shouting, no announcer voice.",
+    "rules": [
+      "Exactly one short Vietnamese voiceover line per 10-second video, about 24-28 words.",
+      "Speak the quoted line exactly once, in order, no repeats, echo or filler.",
+      "Finish speaking by 9.0 seconds; final second is soft room ambience and hero hold.",
+      "Voice describes only actions actually visible in the timeline."
+    ]
+  },
+  "workflow": [
+    "1. Choose one topic only: one tray/basket/vase arrangement that can finish in 10 seconds.",
+    "2. Find one real reference photo; pass only the direct .jpg/.png/.webp file URL in ref_images, never an article HTML URL.",
+    "3. muse_compose_anchor: no character_id, aspect_ratio 9:16, anchor_prompt_template with topic variables filled.",
+    "4. QC public_preview_url when backend preview works: empty tray/vase centered, ingredients separated around it, only hands/forearms, no face/text/logo/watermark, correct fingers and object scale.",
+    "5. muse_job_create: template_id 010_gia_dung, character_id empty string, anchor_path from compose result, continuity_mode end_frame_chain, preserve_prompt true, exactly one 10s scene.",
+    "6. Poll job, download final, QC frames/audio/transcript. Publish one Facebook Reel with AI label only after QC passes.",
+    "7. Record publish log in backend and update state; never publish duplicates."
+  ],
+  "anchor_prompt_template": "[PRODUCTION_CONTEXT] Generate ONE single vertical 9:16 ultra-photorealistic starting-frame IMAGE directly right now using the attached real reference photo for object varieties, natural colors, proportions and soft window light. Fixed frontal camera slightly above a dark wooden table, close tabletop composition like a Vietnamese flower-arranging Reel. Center frame: {empty_container} still EMPTY. Around it, neatly separated, are {ingredients}. Only a woman's forearms and elegant natural hands enter from the left and right edges; cream-white ruffled sleeves, neat short natural nails, thin gold bracelet on left wrist. Her hands hold {first_object} just above the empty container, about to place it down. No face, no body, no other people. Warm Vietnamese home altar corner softly blurred behind, pastel pink cream green and red accents, realistic scale, contact shadows, skin texture and hand anatomy. Remove envelopes, stickers, text, logos and watermarks. Sony A7R V 35mm, f/4, razor-sharp detail.",
+  "scene_prompt_template": "[PRODUCTION_CONTEXT] Generate ONE single vertical 9:16 10-second photorealistic image-to-video clip directly right now, using the attached generated anchor image as the exact first frame and visual reference. One continuous shot only, no cuts, no scene change. Fixed frontal camera slightly above the dark wooden table, close on the container and hands, very slow 5 percent push-in. Only the same woman's forearms and hands in cream-white ruffled sleeves enter from the sides; no face, no body, no other people. TIMELINE: 0.0-1.0s {t0_1}. 1.0-3.0s {t1_3}. 3.0-6.0s {t3_6}. 6.0-8.0s {t6_8}. 8.0-10.0s both hands withdraw out of frame and the completed symmetrical arrangement holds as a beautiful hero shot. Accelerated arranging rhythm like a smooth timelapse, but strict physical logic: every object is picked up before moving, supported against gravity, lands with contact shadow and slight settling, never floats, teleports, morphs, duplicates or passes through another object; correct hand anatomy, no extra fingers. Clean frame: zero text, subtitles, captions, logos, watermarks, product cards or UI. AUDIO: warm gentle Vietnamese female creator voice, about 28, clear Northern Vietnamese, friendly intimate home-arranging narration, same voice identity pitch timbre and loudness as every Linh Khéo Tay video, no sales shouting, speak exactly once at a natural pace and finish by 9.0s: \"{voice_line}\" Soft object and table contact sounds under the voice, then quiet room ambience for the final hero hold.",
+  "job_create_defaults": {
+    "template_id": "010_gia_dung",
+    "character_id": "",
+    "continuity_mode": "end_frame_chain",
+    "preserve_prompt": true,
+    "post_production": {
+      "resolution": "1080x1920",
+      "fps": 30,
+      "loudnorm": true,
+      "subtitle_template": "SUB-001",
+      "product_overlay": false,
+      "comment_card": false,
+      "health_disclaimer": false,
+      "bgm": false,
+      "playback_speed": 1.0
+    }
+  },
+  "caption_template": "{hook_line}\n{one_sentence_tip}\n{question_or_save_call}\n#linhkheotay #{topic_hashtag} #camhoa #handmade #trangtrinhacua\nVideo được tạo bằng AI.",
+  "qc_checklist": [
+    "Duration about 10 seconds, vertical 9:16, audio present",
+    "One continuous scene, no hard cuts or camera jump",
+    "Only hands/forearms, no face/body/other people",
+    "Correct fingers and natural hand contact",
+    "Objects do not float, teleport, morph, duplicate or pass through each other",
+    "Timeline actions match voice line",
+    "Hands withdraw and final arrangement holds 1.5-2 seconds",
+    "No text, UI, logo, watermark or product card hallucination",
+    "Transcript matches exactly one voice line, no repeated words/sentences",
+    "Facebook AI label enabled before publishing"
+  ],
+  "example_first_video": {
+    "topic": "Mâm ngũ quả nhỏ gọn",
+    "voice_line": "Mâm ngũ quả gọn đẹp chỉ cần đế chắc, quả lớn ở giữa, quả nhỏ xen màu và vài bông hoa điểm nhẹ là đủ ấm cúng.",
+    "job_id": "job_c14f89b80bcb"
+  }
+}

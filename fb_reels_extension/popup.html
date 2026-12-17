@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <title>Muse Auto Upload</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="wrap">
+    <div class="hdr">
+      <div class="logo">M</div>
+      <div class="hdr-txt">
+        <div class="title">Muse Auto Upload</div>
+        <div class="sub">100% Browser Reels Worker · v1.0</div>
+      </div>
+      <span class="pill off" id="status-pill">OFFLINE</span>
+    </div>
+
+    <div class="field">
+      <label>Tên Profile / VIA (VD: VIA_01, VIA_BM_02)</label>
+      <input id="profileName" placeholder="VIA_01" />
+    </div>
+    <div class="field">
+      <label>Muse Agent Studio Server URL</label>
+      <input id="serverUrl" placeholder="http://127.0.0.1:18630" />
+    </div>
+    <label class="chk">
+      <input type="checkbox" id="autoCloseTab" checked />
+      Tự đóng tab Facebook sau khi đăng xong
+    </label>
+
+    <div class="btns">
+      <button class="btn primary" id="btnSave">💾 Lưu &amp; Kết nối</button>
+      <button class="btn cyan" id="btnScan">🔍 Quét toàn bộ Page</button>
+    </div>
+    <button class="btn full" id="btnScanCur" style="margin-bottom:6px">⚡ Quét tab FB/BM đang mở</button>
+    <button class="btn ghost full" id="btnOpenStudio">↗ Mở Giao Diện Studio (Up Reels)</button>
+
+    <div class="log-title">Nhật ký hoạt động</div>
+    <div class="log-box" id="logBox">Đang chờ kết nối...</div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

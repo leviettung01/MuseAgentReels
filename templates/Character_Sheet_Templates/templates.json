@@ -1,0 +1,129 @@
+{
+  "templates": [
+    {
+      "id": "sheet_6panel_studio",
+      "name": "Mẫu #01 • Chuẩn Studio 6 Góc",
+      "badge": "CHUẨN FLOW",
+      "sample_image": "mau_1_turnaround_6_goc.png",
+      "aspect_ratio": "3:2",
+      "use_case_guide": "🎯 Gợi ý ứng dụng: Chuẩn mực cho Nhân vật Tư vấn Nhà Xưởng (#001), Nhân viên Kiểm định QC & KOC Bán Hàng Gia Dụng / Tiêu Dùng phổ thông.",
+      "structure_breakdown": [
+        "Hàng trên (3 khung): Toàn thân đứng thẳng (Chính diện, Sau lưng, Nghiêng 90°)",
+        "Hàng dưới (3 khung): Chân dung cận mặt & vai (Chính diện, Góc 3/4, Góc nghiêng)"
+      ],
+      "description": "Bảng tham chiếu nhân vật 6 khung (2 hàng × 3 cột) trên nền xám studio trung tính: Hàng trên gồm 3 góc toàn thân (Chính diện, Sau lưng, Nghiêng 90 độ); Hàng dưới gồm 3 góc chân dung cận mặt (Chính diện, Góc 3/4, Góc nghiêng).",
+      "character_sheet_prompt": "Hyper-photorealistic 6-panel character reference turnaround sheet arranged in a clean 2x3 grid with thin white borders on a neutral light-grey studio background. Top row (3 panels): full-body standing views of the exact same young Vietnamese/East Asian person ({character_description}), full mature adult proportions (90-60-90 feminine curves or athletic masculine build) — Left: front view, Center: back view, Right: side profile view. Bottom row (3 panels): close-up head-and-shoulders portrait views of the exact same person with detailed visible natural skin pores, rosy dewy Douyin glass-skin glow, expressive eyes with crisp catchlights, wispy lashes, and natural hair strands — Left: front-facing portrait, Center: 3/4 angle portrait, Right: side profile portrait. Shot on Sony A7R V 85mm f/1.4 GM lens, soft diffused studio lighting, 100% identical facial identity across all 6 panels, 8k photorealistic quality, zero AI plastic look.",
+      "product_with_character_prompt": "Subject & Identity: A hyper-photorealistic vertical 9:16 close-medium upper-body portrait (framed from top of head with natural headroom to waist/hips, camera at 1.2 meters distance) of the exact same person from the character reference ({character_description}), preserving their original facial identity 100%. Outfit & Setting: {outfit_en}, {setting_en}. Skin & Makeup: Detailed visible natural skin pores, radiant rosy dewy Douyin glass-skin finish with subtle light reflection on the nose bridge, cheeks, and forehead, matching fair skin tone across face, neck, and hands, expressive eyes with crisp catchlights, wispy eyelashes, thin winged liner, soft pink blush, and glossy ombré cherry-pink lips. PHYSIQUE: Full, mature adult proportions with natural curves (90-60-90 proportions, C-cup natural bust, slender waist). Expression / Pose: Radiant, bright, upbeat, enthusiastic charismatic expression toward the camera (sparkling lively eyes, warm engaging energy, NO frowning, NO stern look), subtle head tilt, torso turned slightly (5-10 degrees) for relaxed natural asymmetry, holding and presenting the exact product from the product reference image at chest-to-waist level facing the camera (true-to-life natural hand-held scale, NOT oversized). Keep the product 100% identical to the product reference image. Camera & Lighting: Shot on Sony A7R V with 50mm f/1.4 GM lens at f/2.0, soft diffused key lighting illuminating the face evenly without harsh shadows, creamy background bokeh, 2K (1536x2752) resolution, zero AI look. Negative prompt: AI look, plastic skin, waxy face, stiff frontal mannequin pose, dead eyes, blurry eyes, glasses glare, altered identity, oversized or redesigned product.",
+      "subtitle": "3 Toàn Thân + 3 Cận Mặt"
+    },
+    {
+      "id": "sheet_3d_pixar_story_15",
+      "name": "Mẫu #02 • Hoạt Hình 3D Pixar",
+      "badge": "3D ANIMATION",
+      "sample_image": "mau_2_3d_pixar_story_sheet_15.jpg",
+      "aspect_ratio": "3:4",
+      "use_case_guide": "🎯 Gợi ý ứng dụng: Chuyên làm Phim Hoạt Hình 3D (Pixar / Disney / DreamWorks), Truyện Cổ Tích, Phim Ngắn Phiêu Lưu, Kênh Kể Chuyện Thiếu Nhi & Linh Vật Thương Hiệu (Mascot).",
+      "structure_breakdown": [
+        "Góc trên trái: Hồ sơ nhân vật (Tên, Loài, Vai trò, Tính cách, Chiều cao) + Bảng 12 mã màu (Color Swatches)",
+        "Hàng 1: 4 góc xoay toàn thân đứng tự nhiên (FRONT, SIDE, BACK, 3/4 VIEW)",
+        "Hàng 2: 4 góc T-Pose chuẩn dựng khung xương 3D & giữ tỷ lệ trang phục/balo",
+        "Hàng 3: Khung NEUTRAL POSE + Khung ACTION POSE (chống gậy chỉ tay trên đá) + 4 biểu cảm khuôn mặt cận cảnh"
+      ],
+      "description": "3D Character Reference Sheet Prompt for your story #15 — Bảng thiết kế nhân vật hoạt hình 3D phong cách Pixar/Disney/DreamWorks đầy đủ nhất: Turnaround 4 góc (Front, Side, Back, 3/4), hàng T-Pose, Neutral Pose, Action Pose kịch tính, 4 biểu cảm gương mặt và bảng 12 ô màu (Color Palette Swatches).",
+      "default_character_example": "A bipedal goat mountain guide, rugged hiking gear, coiled rope over one shoulder, weathered confident face",
+      "raw_reference_prompt": "@Create image A bipedal goat mountain guide, rugged hiking gear, coiled rope over one shoulder, weathered confident face, turnaround reference sheet with action pose.\n\nCharacter reference sheet, full body turnaround (front, side, back, 3/4 views), T-pose and neutral pose, consistent proportions, clean white studio background, soft even lighting, color palette swatches in corner, Pixar/Disney/DreamWorks 3D animated feature film style, high detail, subsurface scattering skin, expressive large eyes, smooth stylized shading.",
+      "character_sheet_prompt": "A bipedal goat mountain guide, rugged hiking gear, coiled rope over one shoulder, weathered confident face, turnaround reference sheet with action pose ({character_description}). Character reference sheet, full body turnaround (front, side, back, 3/4 views), T-pose and neutral pose, consistent proportions, clean white studio background, soft even lighting, color palette swatches in corner, Pixar/Disney/DreamWorks 3D animated feature film style, high detail, subsurface scattering skin, expressive large eyes, smooth stylized shading.",
+      "product_with_character_prompt": "3D Pixar/Disney/DreamWorks animated feature film style vertical 9:16 close-medium shot: the exact same 3D animated character from the character reference sheet ({character_description}), {outfit_en}, {setting_en}, holding and presenting the exact product from the product reference image with a radiant, bright, enthusiastic high-energy expression (NO frowning). Soft cinematic rim lighting, subsurface scattering, ultra-detailed 8k 3D render, keep the product 100% identical to the reference image.",
+      "subtitle": "Turnaround + T-Pose + Action"
+    },
+    {
+      "id": "sheet_fullbody_5detail_zoom",
+      "name": "Mẫu #03 • Lookbook & 5 Macro Zoom",
+      "badge": "FASHION KOC",
+      "sample_image": "mau_3_full_body_and_5_detail_zoom_ai_demo.jpg",
+      "reference_image": "mau_3_full_body_and_5_detail_ref.jpg",
+      "aspect_ratio": "16:9",
+      "use_case_guide": "🎯 Gợi ý ứng dụng: Lý tưởng cho Nhân vật KOC Thời Trang, Cosplay, Đồng Phục Studio/Thương Hiệu & Video cần khóa chặt 100% chi tiết từ khuôn mặt, cổ áo, vòng eo, chất liệu tất đến giày cao gót.",
+      "structure_breakdown": [
+        "Góc trên trái: Thông số hình thể chi tiết (Tên, Chiều cao 165cm, Cân nặng 50kg, Kiểu tóc, Trang phục)",
+        "Khu vực chính (78% ngang): 4 góc đứng toàn thân từ đầu tới chân (FRONT VIEW, SIDE VIEW, BACK VIEW, 3/4 VIEW)",
+        "Cột dọc bên phải (5 ô Macro 1:1): Zoom cận cảnh theo trục dọc từ trên xuống: (1) Gương mặt & Băng đô, (2) Cổ áo & Choker, (3) Tạp dề & Chân váy, (4) Họa tiết tất/chân, (5) Giày cao gót"
+      ],
+      "description": "Bảng phân tích nhân vật siêu chi tiết từ Body đến Khuôn mặt (đã dùng AI render ảnh Demo 'Linh Chi — Studio Fashion KOC' từ ảnh Ref gốc): Kết hợp 4 góc toàn thân (Front, Side, Back, 3/4) với cột 5 ô Macro Zoom-in bóc tách từng chi tiết phụ kiện từ đỉnh đầu xuống gót chân.",
+      "default_character_example": "gorgeous young Vietnamese female model (23 years old, 165cm, 50kg, fair porcelain Douyin glass-skin with visible natural pores, symmetrical photogenic face, sleek shoulder-length black bob hair with a delicate black-and-white lace headband, 90-60-90 C-cup proportions, wearing a fitted black-and-white lace-trimmed studio uniform dress with white waist apron, sheer floral-patterned stockings, and glossy black platform heels)",
+      "character_sheet_prompt": "Hyper-photorealistic 16:9 widescreen character reference sheet on a pure clean white studio background (#FFFFFF). Top-left corner: clean minimalist character specification text block ('Character Profile | Height: 165cm | Weight: 50kg | Body: 90-60-90 Proportional | Hair & Outfit Specs'). Main center-left section (78% width): 4 full-body standing turnaround views side-by-side (labeled 'FRONT VIEW', 'SIDE VIEW', 'BACK VIEW', '3/4 VIEW') of the exact same person ({character_description}) with full mature adult feminine curves. Rightmost column (20% width): a vertical stack of 5 framed square macro zoom-in detail inset boxes from top to bottom with clean captions underneath: (1) 'DETAIL FACE & HEADBAND' close-up front beauty portrait with visible skin pores, rosy dewy glass-skin, and crisp eye catchlights, (2) 'DETAIL COLLAR & NECKLINE' close-up of ribbon choker and lace neckline, (3) 'DETAIL WAIST & SKIRT' close-up of waist apron and pleated skirt hem, (4) 'DETAIL LEGWEAR TEXTURE' close-up of stocking/garment weave texture, (5) 'DETAIL HIGH HEELS' close-up of glossy platform footwear. Shot on Sony A7R V 50mm f/1.4 GM, 100% identical face, body proportions, and outfit details across all views, commercial fashion catalog lighting, 8k ultra-detailed photorealistic.",
+      "product_with_character_prompt": "Subject & Identity: A hyper-photorealistic vertical 9:16 close-medium upper-body portrait (framed from top of head with natural headroom to waist/hips, camera at 1.2m distance) of the exact same female model from the character reference sheet ({character_description}), {outfit_en}, {setting_en}. Skin & Makeup: Detailed visible skin pores, rosy dewy Douyin glass-skin, pink gloss ombré lips, subtle aegyosal, wispy lashes, thin winged liner, matching fair skin tone across face, neck, and hands. PHYSIQUE: Full mature adult feminine proportions (90-60-90 curves, C-cup bust, slender waist). Expression / Pose: Radiant, bright, upbeat, enthusiastic charismatic expression toward the camera (sparkling lively eyes, warm engaging energy, NO frowning, NO stern look), subtle head tilt and relaxed three-quarter torso asymmetry, holding and showcasing the exact product from the product reference image at chest-to-waist level (natural true-to-life scale, 100% identical packaging and details). Shot on Sony A7R V 50mm f/1.4 GM at f/2.0, soft diffused beauty lighting, creamy background bokeh, 2K photorealistic, zero AI look.",
+      "subtitle": "4 Toàn Thân + 5 Chi Tiết Phụ Kiện"
+    },
+    {
+      "id": "sheet_portrait_3body_menswear",
+      "name": "Mẫu #04 • Thời Trang & Phim AI",
+      "badge": "MENSWEAR & AI FILM",
+      "sample_image": "mau_4_menswear_portrait_3body_sheet.jpg",
+      "reference_image": "mau_4_portrait_3body_ref.jpg",
+      "aspect_ratio": "16:9",
+      "use_case_guide": "🎯 Gợi ý ứng dụng: Chuyên dùng cho Thời Trang Nam (Sơ mi, Quần Âu/Short Linen, Thắt lưng da, Đồng hồ, Giày Sneaker) & Tạo Nhân Vật Phim AI cố định khuôn mặt để thay đổi hàng loạt trang phục mà không bị lệch nét mặt.",
+      "structure_breakdown": [
+        "Khung Lớn Bên Trái (38% ngang): 1 Chân dung Cận Mặt & Ngực (Chest-Up Portrait) siêu nét khóa chặt 100% đường nét gương mặt, kiểu tóc, dây chuyền & cổ áo",
+        "Khu vực Bên Phải (62% ngang): 3 Dáng đứng Toàn Thân từ đầu đến chân (Chính diện tay đút túi quần khoe đồng hồ & thắt lưng • Góc nghiêng 90° • Góc sau lưng 180°)"
+      ],
+      "description": "Bố cục '1 Cận Mặt Lớn Bên Trái + 3 Toàn Thân Bên Phải' tối ưu nhất để giữ nguyên khuôn mặt nhân vật AI khi thay đổi trang phục hoặc review Thời Trang Nam / Phụ Kiện Nam cao cấp.",
+      "default_character_example": "handsome 25-year-old Asian/Vietnamese male fashion model with sharp masculine jawline, detailed natural masculine skin pores, short textured black hair with neat modern fade and parted bangs, athletic V-taper build, wearing a crisp white long-sleeve linen button-down shirt with sleeves rolled to forearms, thin gold chain necklace with small rectangular gold pendant, dark brown leather belt with silver buckle, beige pleated linen chino shorts, silver steel wristwatch, and clean white leather minimalist sneakers",
+      "character_sheet_prompt": "Hyper-photorealistic 16:9 widescreen character reference sheet on a seamless pure white studio background (#FFFFFF), no text or watermarks. Left side (38% width): one large, ultra-sharp chest-up front portrait of ({character_description}) looking directly at the camera with a radiant, bright, enthusiastic expression with sparkling eyes (NO frowning), detailed visible natural masculine skin pores, expressive eyes with crisp catchlights, clearly showcasing exact facial features, hairstyle, collar, and neck accessories. Right side (62% width): 3 full-body standing turnaround menswear fashion poses side-by-side from head to toe — (1) Front full-body view with natural confident menswear catalog posture (one hand casually in pocket showcasing wristwatch and belt), (2) 90-degree Side profile full-body view, (3) 180-degree Back full-body view. Shot on Sony A7R V 50mm f/1.4 GM, 100% identical face, hair, athletic body proportions, and outfit across all 4 views, high-key commercial fashion lookbook studio lighting, 8k photorealistic.",
+      "product_with_character_prompt": "Subject & Identity: A hyper-photorealistic vertical 9:16 close-medium upper-body menswear fashion & product review portrait (framed from top of head with natural headroom to waist/hips, camera at 1.2 meters distance) of the exact same handsome male model from the character reference sheet ({character_description}), {outfit_en}, {setting_en}. Skin & Physique: Detailed visible masculine skin pores, healthy warm-fair complexion, sharp jawline, expressive eyes with crisp catchlights; athletic masculine build with broad shoulders and V-taper torso. Expression / Pose: Radiant, bright, upbeat, enthusiastic charismatic expression toward the camera (sparkling lively eyes, warm engaging energy, NO frowning) with relaxed slight three-quarter torso asymmetry, holding and presenting the exact product from the product reference image at chest-to-waist level (true-to-life natural scale, 100% identical product design, leather texture, buckle, and packaging). Shot on Sony A7R V 50mm f/1.4 GM at f/2.0, soft diffused commercial lookbook lighting, creamy background bokeh, 2K photorealistic, zero AI plastic look.",
+      "subtitle": "1 Chân Dung Lớn + 3 Toàn Thân"
+    },
+    {
+      "id": "sheet_fashion_model_turnaround_5poses",
+      "name": "Mẫu #05 • Fashion Model 4 Góc & 5 Poses (Chuẩn NV5 Thời Trang)",
+      "badge": "NV5 FASHION 2K",
+      "sample_image": "05_fashion_model_turnaround_5poses_2k.png",
+      "aspect_ratio": "4:5",
+      "use_case_guide": "🎯 Gợi ý ứng dụng: Chuẩn mực cho Người Mẫu Thời Trang Nữ/Nam (NV5) chuyên làm Video Biến Hình Thay Đồ (#004), Lookbook Quần Áo, Thử Đồ Haul & Mặc Thử Nhiều Bộ Trang Phục.",
+      "structure_breakdown": [
+        "Phần trên (CHARACTER SHEET — TURNAROUND): 4 góc đứng toàn thân (Front, 3/4, Side, Back) mặc đồ basic ôm dáng + 1 ảnh chân dung cận mặt lớn (Close-up) bên phải khóa 100% nét mặt & tóc",
+        "Phần dưới (POSE REFERENCES): 5 dáng tạo dáng thời trang chuẩn Lookbook (Pose 1: Đứng thẳng • Pose 2: Chống hông • Pose 3: Bước đi catwalk • Pose 4: Ngồi bục studio • Pose 5: Hai tay đưa lên tóc)"
+      ],
+      "description": "Character Sheet Người Mẫu Thời Trang 2K (2048x2559) chuẩn Nhân Vật 5 (NV5): Kết hợp 4 góc xoay hình thể (Front, 3/4, Side, Back) trong trang phục basic ôm dáng + 1 chân dung cận mặt lớn + 5 dáng Pose mẫu thời trang.",
+      "default_character_example": "ultra-photorealistic 22-year-old Vietnamese/East Asian female fashion lookbook model, oval V-line face with delicate symmetrical features, porcelain-fair rosy dewy Douyin glass-skin with visible natural pores, expressive dark-brown almond eyes, long voluminous chestnut-brown wavy hair parted on the side, slender hourglass fashion model physique (168cm tall, long toned legs, slender waist), wearing a fitted white crew-neck baby tee, high-waisted light-beige tailored shorts, and cream ballet flats",
+      "character_sheet_prompt": "Hyper-photorealistic vertical 4:5 (2048x2559 2K) fashion model character sheet on a clean warm-ivory studio background with minimalist serif typography headers. Top section titled 'CHARACTER SHEET — MODEL / CHARACTER TURNAROUND & POSES': Left 70% shows 4 full-body standing turnaround views side-by-side labeled in italic serif underneath ('Front', '3/4', 'Side', 'Back') of the exact same fashion model ({character_description}) wearing a fitted basic white crew-neck short-sleeve t-shirt, high-waisted light-beige tailored shorts, and neutral nude ballet flats to clearly define body proportions; Right 30% shows 1 large framed 'Close-up' beauty portrait of the exact same face with detailed visible skin pores, rosy dewy glass-skin, soft coral-pink blush, and glossy rose lips. Bottom section titled 'POSE REFERENCES' below a thin horizontal divider line: 5 full-body fashion lookbook poses side-by-side labeled 'Pose 1' (relaxed standing), 'Pose 2' (one hand on hip, legs crossed at ankle), 'Pose 3' (mid-stride runway walk), 'Pose 4' (seated gracefully on a white studio cube), 'Pose 5' (both hands raised touching hair). Shot on Sony A7R V 85mm f/1.4 GM, 100% identical facial identity and body proportions across all 10 figures, 2K photorealistic.",
+      "product_with_character_prompt": "Subject & Identity: A hyper-photorealistic vertical 9:16 full-body fashion lookbook shot in a cozy modern bedroom/studio of the exact same female fashion model from the character reference sheet ({character_description}), wearing {outfit_en}, {setting_en}. Keep her facial identity, chestnut-brown wavy hair, and slender hourglass proportions 100% identical to the reference sheet. Shot on Sony A7R V 35mm f/1.4 GM, 2K resolution.",
+      "subtitle": "4 Góc Xoay + 1 Cận Mặt + 5 Pose Mẫu"
+    },
+    {
+      "id": "sheet_wardrobe_4looks_accessories",
+      "name": "Mẫu #06 • Character Sheet Nhân Vật Mặc Full 4 Bộ Đồ + Phụ Kiện",
+      "badge": "FULL WARDROBE 2K",
+      "sample_image": "06_fashion_wardrobe_4looks_accessories_2k.png",
+      "aspect_ratio": "4:5",
+      "use_case_guide": "🎯 Gợi ý ứng dụng: Dùng trong Template #004 (Motion Control Video Fashion) để AI hiểu chính xác 100% từng bộ đồ (Look 1, Look 2, Look 3, Look 4) và từng phụ kiện (vòng cổ, túi xách, kính, giày) khi mặc lên người nhân vật trông như thế nào.",
+      "structure_breakdown": [
+        "Phần trên: 3 góc xoay toàn thân (Front, 3/4, Side) mặc Bộ Đồ Chủ Đạo (Look 1) + 1 Khung Close-up cận mặt & vòng cổ bên phải",
+        "Phần dưới trái (4 Khung Lookbook): Nhân vật mặc lần lượt 4 bộ đồ hoàn chỉnh đứng cạnh nhau (Look 1 • Look 2 • Look 3 • Look 4)",
+        "Phần dưới phải: Lưới 6 ô Macro phụ kiện (Vòng cổ hoa đỏ, Scrunchie, Kính gọng mảnh, Túi kem, Túi vàng, Giày búp bê) + Bảng 10 ô màu (Color Swatches)"
+      ],
+      "description": "Bảng tổng hợp Nhân Vật Mặc Full Các Bộ Đồ (Multi-Look Wardrobe Sheet 2K) giúp AI khóa chặt form dáng quần áo, độ rủ vải và vị trí phụ kiện trên cơ thể người mẫu trước khi render video biến hình.",
+      "default_character_example": "the exact same 22-year-old Vietnamese female fashion model from the character reference sheet, wearing coordinated pastel yellow & cobalt blue summer outfits across 4 distinct styling looks (Look 1: yellow twist-front halter peplum top + royal blue wide-leg pants; Look 2: yellow halter ruffled mini dress + white crew socks + yellow Mary Jane flats; Look 3: yellow halter top + white pleated shorts; Look 4: yellow halter top + beige wide-leg linen trousers + glasses)",
+      "character_sheet_prompt": "Hyper-photorealistic vertical 4:5 (2048x2559 2K) multi-look fashion wardrobe character sheet on a clean studio background. Keep the model facial identity, hairstyle, and body proportions 100% identical to the attached character reference sheet ({character_description}), and dress her accurately in the exact outfits and accessories from the attached product reference sheets. Top section: Left shows 3 full-body turnaround views ('Front', '3/4', 'Side') of the model wearing Look 1; Right shows a large 'Close-up' portrait highlighting her exact face, collarbone, and necklace from the outfit. Bottom section below a horizontal divider: Left 68% shows 4 full-body front lookbook panels side-by-side labeled 'Look 1', 'Look 2', 'Look 3', 'Look 4', each showing the model wearing one complete coordinated outfit from the product sheets; Right 32% shows a 2x3 grid of 6 macro accessory callout boxes (necklace, hair scrunchie, eyeglasses, shoulder bag 1, tote bag 2, shoes) above a 2x5 palette of 10 rounded color swatches matching the exact garment fabrics. 8k commercial lookbook photography, zero AI distortion.",
+      "product_with_character_prompt": "Subject & Identity: A hyper-photorealistic vertical 9:16 full-body fashion lookbook shot of the exact same female model and exact outfit from the wardrobe character sheet ({character_description}), {outfit_en}, {setting_en}, 2K resolution.",
+      "subtitle": "3 Góc Xoay + 4 Bộ Đồ Look 1-4 + 6 Phụ Kiện"
+    },
+    {
+      "id": "sheet_deconstructed_product_flatlay",
+      "name": "Mẫu #07 • Product Sheet Tách Riêng Quần Áo & Phụ Kiện Nền Trắng 2K",
+      "badge": "OUTFIT FLAT-LAY 2K",
+      "sample_image": "07_fashion_deconstructed_product_sheet_2k.png",
+      "aspect_ratio": "4:5",
+      "use_case_guide": "🎯 Gợi ý ứng dụng: Biến ảnh sản phẩm quần áo gốc (ảnh chụp mẫu mặc hoặc ảnh shop) thành bảng Product Sheet tách rời từng món Quần Áo + Phụ Kiện trên nền trắng tinh (#FFFFFF) để làm ảnh tham chiếu bộ đồ cho AI.",
+      "structure_breakdown": [
+        "Cột bên trái (Quần áo chính): Áo (hoặc Váy liền) đặt phẳng phiu phía trên + Quần (Short / Quần suông / Chân váy) đặt phía dưới với độ phồng 3D tự nhiên",
+        "Cột bên phải (Phụ kiện phối kèm tách rời từ trên xuống): (1) Vòng cổ / Choker, (2) Túi xách đeo vai, (3) Tất cao cổ / Scrunchie buộc tóc, (4) Giày búp bê / Sneaker"
+      ],
+      "description": "Bảng bóc tách trang phục & phụ kiện (Deconstructed Fashion Flat-Lay Product Sheet 2K) trên nền trắng #FFFFFF giúp AI nhận diện rõ từng món đồ (áo, quần, váy, vòng cổ, túi, tất, giày) mà không bị lẫn bối cảnh.",
+      "default_character_example": "pastel yellow halter twist-front peplum top, crisp white high-waisted pleated tailored shorts, blue cord choker necklace with red flower pendant, cream leather flap shoulder bag with gold chain, white ribbed crew socks, and pastel yellow Mary Jane bow ballet flats",
+      "character_sheet_prompt": "Ultra-clean commercial e-commerce deconstructed outfit flat-lay product sheet (vertical 4:5, 2048x2559 2K resolution) isolated on a seamless pure solid white background (#FFFFFF) with soft natural contact shadows and zero text or watermarks. Extract and isolate the exact clothing items and matching accessories from the provided product reference image ({character_description}) into a neat 2-column knolling layout: Left column (55% width): the main upper garment (top/blouse/shirt or full dress) neatly laid out at top-left showing exact neckline, fabric pleats, stitching, and drape, with the lower garment (shorts/trousers/skirt) positioned cleanly below it at bottom-left. Right column (45% width): 3 to 4 coordinated fashion accessories isolated vertically from top to bottom with generous white spacing — (1) necklace/choker or eyewear at top-right, (2) handbag/shoulder bag in upper-middle right, (3) pair of crew socks or hair scrunchie in lower-middle right, (4) pair of shoes/ballet flats/sneakers at bottom-right. Shot on Hasselblad H6D-100c 80mm macro lens, crisp studio product lighting, 100% faithful fabric texture and colors.",
+      "product_with_character_prompt": "Ultra-clean commercial e-commerce deconstructed outfit flat-lay product sheet on a pure white background (#FFFFFF) showcasing {outfit_en}.",
+      "subtitle": "Tách Riêng Áo/Quần/Váy + 4 Phụ Kiện 2K"
+    }
+  ]
+}

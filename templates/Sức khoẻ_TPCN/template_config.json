@@ -1,0 +1,228 @@
+{
+  "code": "007",
+  "id": "suc_khoe_tpcn",
+  "folder_name": "Sức khoẻ_TPCN",
+  "name": "007 - Đọc Comment (Sức khỏe & Làm đẹp)",
+  "subtitle": "Hook Nặng Đời Thường → Nỗi đau → Giải pháp & Thành phần → Khách khen nức nở · Sticker CMT Postfully",
+  "badge": "V2.7 • KHÓA FRAME ĐẦU I2V & VOICE MẪU 003",
+  "category": "Sức khỏe & Làm đẹp",
+  "price_label": "349.000đ • Đã Kích Hoạt",
+  "tier_badge": "🩺 HEALTH EXPERT PRO V2.7",
+  "author": "Lê Việt Tùng - SkillAutoVeo",
+  "zalo": "0915967790",
+  "facebook": "https://www.facebook.com/tungbinh.38/",
+  "description": "Template chuyên sâu thế hệ V2.7 cho ngành Sức Khoẻ, Thực Phẩm Bảo Vệ Sức Khoẻ (TPCN), Trà Thảo Mộc Đông Y & Dược Mỹ Phẩm: Khóa Frame Đầu bằng ảnh 2K nhân vật cầm sản phẩm (First-Frame I2V abra_i2v_10s chống lệch bối cảnh/trang phục), giọng Nam Trung Niên tự nhiên Mẫu 003, kịch bản Hook Nặng chia câu chuẩn âm tiết không hụt chữ, chỉ nói khoảng giá ước lượng (chưa tới 100k / hơn 100k tí thôi) và gắn ảnh sản phẩm gọn ở góc trên trái.",
+  "default_videos_per_character": 3,
+  "preferred_character_keys": [
+    "nv8"
+  ],
+  "only_preferred_characters": true,
+  "scenes_per_video": 4,
+  "scene_duration_sec": 10,
+  "video_aspect": "9:16",
+  "image_resolution": "2K (1536x2752)",
+  "video_resolution": "1080p • 60 FPS",
+  "image_model": "Nano Banana 2.1 (BELUGA 2K)",
+  "video_model": "Omni 1.1 Flash First-Frame I2V (abra_i2v_10s + Voice Mẫu 003 + 1080p)",
+  "skip_thumbnail": true,
+  "use_first_frame_i2v": true,
+  "use_ai_script": true,
+  "script_mode": "auto_diverse",
+  "script_mode_options": [
+    {
+      "id": "auto_diverse",
+      "label": "🎲 Đa dạng tự động (Xoay vòng đủ 6 kịch bản: Không CMT + Rep CMT Postfully)"
+    },
+    {
+      "id": "heavy_raw_pair",
+      "label": "💥 Cặp đôi Hook Nặng Thô Tự Tin (V1: Đố cược thẳng mặt + V2: Rep CMT đốp chát tự tin)"
+    },
+    {
+      "id": "all_no_cmt",
+      "label": "🎯 Chỉ Hook Trực Tiếp — Không CMT (Thách đố / Sai lầm / 3 Triệu chứng)"
+    },
+    {
+      "id": "all_with_cmt",
+      "label": "💬 Chỉ Hook Rep CMT Postfully (Trách yêu / Tâm sự nỗi đau / Hoài nghi)"
+    },
+    {
+      "id": "challenge_dare",
+      "label": "🔥 Kịch bản 1: Thách đố tự tin & Khẳng định trải nghiệm (Không CMT)"
+    },
+    {
+      "id": "reverse_complaint_cmt",
+      "label": "😂 Kịch bản 2: Rep CMT Khách 'Trách yêu' cải thiện nhanh (Sticker Postfully)"
+    },
+    {
+      "id": "pain_confession_cmt",
+      "label": "💬 Kịch bản 3: Rep CMT Tâm sự nỗi khổ khó nói (Sticker Postfully)"
+    },
+    {
+      "id": "skeptic_deal_cmt",
+      "label": "🤝 Kịch bản 4: Rep CMT Hoài nghi lâu năm & Chốt kèo uy tín (Sticker Postfully)"
+    },
+    {
+      "id": "mistake_warning",
+      "label": "⚠️ Kịch bản 5: Cảnh báo sai lầm thói quen hằng ngày (Không CMT)"
+    },
+    {
+      "id": "symptom_checklist",
+      "label": "🩺 Kịch bản 6: Điểm danh 3 triệu chứng báo động trúng tim đen (Không CMT)"
+    },
+    {
+      "id": "raw_pain_skeptic_cmt",
+      "label": "🔥 Kịch bản 7: Trả Lời CMT Nỗi Đau Thật & Phản Biện Giá / Cà Khịa Lượt Bán (Sticker Postfully)"
+    },
+    {
+      "id": "pain_story_confession_cmt",
+      "label": "💔 Kịch bản 7A: CMT Tâm Sự Nỗi Đau Thầm Kín (Mẫu: Gần 40 chồng chê da sạm...)"
+    },
+    {
+      "id": "skeptic_price_rebuttal_cmt",
+      "label": "🤨 Kịch bản 7B: CMT Trách Giá Màn Hình / Phản Biện Thật (Mẫu: Cô không đồng ý 70K vs 280K...)"
+    },
+    {
+      "id": "sales_shock_reversal_cmt",
+      "label": "😮 Kịch bản 7C: CMT Cà Khịa Đắt Mà Sốc Lượt Bán Khủng (Mẫu: Bán gần 13.000 lượt...)"
+    },
+    {
+      "id": "viral_testimonial_cmt",
+      "label": "💬 Kịch bản 7D: CMT Khen Kết Quả Hóm Hỉnh Đời Thường (Mẫu: Men's Vitality...)"
+    }
+  ],
+  "enable_comment_hook": true,
+  "comment_card_style": "postfully_reply",
+  "comment_header_lang": "vi",
+  "comment_pos_x": "48",
+  "comment_pos_y": 840,
+  "postprocess_speech_continuity": true,
+  "max_internal_pause_sec": 0.16,
+  "speech_tempo": 1.0,
+  "playback_speed": 1.0,
+  "trim_scene_silence": true,
+  "overlay_layout": "top_left_compact",
+  "overlay_box_size": 310,
+  "enable_health_disclaimer": true,
+  "randomize_health_disclaimer": true,
+  "health_disclaimer_text": "Tác dụng trải nghiệm sản phẩm là của chính tôi.\nKết quả với mỗi người dùng có thể khác nhau.",
+  "health_disclaimer_pool": [
+    "Tác dụng trải nghiệm sản phẩm là của chính tôi.\nKết quả với mỗi người dùng có thể khác nhau.",
+    "Thực phẩm này không phải là thuốc,\nkhông có tác dụng thay thế thuốc chữa bệnh.",
+    "Hiệu quả của sản phẩm phù hợp và tùy thuộc\nvào cơ địa của từng người sử dụng.",
+    "Chia sẻ dựa trên cảm nhận cá nhân và thông tin bao bì.\nHiệu quả tùy thuộc vào cơ địa của mỗi người.",
+    "Sản phẩm hỗ trợ chăm sóc sức khỏe hàng ngày,\nkhông có tác dụng thay thế thuốc chữa bệnh.",
+    "Trải nghiệm thực tế từ cá nhân người dùng.\nKết quả nhanh hay chậm tùy cơ địa mỗi người.",
+    "Đọc kỹ hướng dẫn sử dụng trên bao bì trước khi dùng.\nHiệu quả sản phẩm tùy thuộc cơ địa từng người.",
+    "Sản phẩm không phải là thuốc chữa bệnh.\nKết quả sử dụng có thể khác nhau ở mỗi người."
+  ],
+  "has_subtitles": true,
+  "tags": [
+    "6 Kịch Bản AI Sức Khoẻ",
+    "Hook -> Nỗi Đau -> Giải Pháp -> Bán Hàng",
+    "Sticker CMT Postfully",
+    "Hook Thách Đố Tự Tin",
+    "Nam Trung Niên Giọng Bắc",
+    "Cắt Khoảng Lặng & Lặp Từ"
+  ],
+  "highlights": [
+    "Hệ thống 6 Khung Kịch Bản AI phong phú (3 khung Hook Trực Tiếp không dùng CMT + 3 khung Rep CMT khách hàng), tự động xoay vòng đa dạng hoặc chọn đích danh từng kiểu trên giao diện",
+    "Đầy đủ 4 mắt xích chuyển đổi đơn hàng thực chiến: (1) Hook giữ chân 3s đầu → (2) Đào sâu Nỗi đau & sai lầm → (3) Giải pháp & Thành phần định lượng → (4) Khách phản hồi khen nức nở + Neo giá trợ giá + Chốt giỏ hàng góc trái",
+    "Sticker Bình Luận TikTok thiết kế chuẩn từng pixel theo postfully.app (4x Supersampling, đuôi thoại vát 45° sát mép trái, avatar tròn #CCD6DD, hỗ trợ Emoji màu tự nhiên)",
+    "Hậu kỳ Whisper word-timestamps + RMS 10ms tự động cắt khoảng lặng đầu/cuối/giữa câu và lọc bỏ từ bị đọc lặp mượt như 1 video quay liền mạch 60 FPS"
+  ],
+  "workflow_steps": [
+    {
+      "step": 1,
+      "icon": "💊",
+      "title": "Bước 1: Phân Tích Sản Phẩm Sức Khoẻ & Lọc Ảnh Sạch Không Dính Mặt Người",
+      "detail": "Nhận diện ngành bệnh lý/chăm sóc sức khoẻ (Gan, Ngủ ngon, Đại tràng, Hô hấp, Răng miệng, Nội tiết, Da liễu, Xương khớp...), trích xuất thành phần, giá bán và lọc ảnh hộp đơn sạch nét."
+    },
+    {
+      "step": 2,
+      "icon": "🧠",
+      "title": "Bước 2: Chọn Chế Độ Kịch Bản (6 Archetypes) & Render Sticker Postfully",
+      "detail": "Sinh kịch bản 4 tầng (Hook → Nỗi đau → Giải pháp & Thành phần → Khách khen nức nở + Trợ giá) qua AI LLM (KICH_BAN.md) hoặc bộ 9 nhóm ngành chuyên sâu; tự tạo Sticker CMT chuẩn postfully.app khi kịch bản có CMT."
+    },
+    {
+      "step": 3,
+      "icon": "🖼️",
+      "title": "Bước 3: Tạo Ảnh Tham Chiếu 2K Chuyên Gia NV8 Cầm Sản Phẩm Đúng Tỉ Lệ",
+      "detail": "Ghép Character Sheet NV8 với lọ/hộp sản phẩm thật trên bàn tư vấn thảo dược/phòng dược sĩ chuẩn 2K, khóa góc máy và ánh sáng xuyên suốt cả 4 phân cảnh."
+    },
+    {
+      "step": 4,
+      "icon": "✂️",
+      "title": "Bước 4: Render Video Có Voice & Hậu Kỳ Cắt Khoảng Lặng + Lọc Lặp Từ",
+      "detail": "Render 4 cảnh 10s bằng giọng Nam Trung Niên Miền Bắc, chạy hậu kỳ cắt khoảng lặng/lặp từ, gắn Sticker CMT Postfully + Slide thành phần + Sub Karaoke 60 FPS."
+    }
+  ],
+  "scene_breakdown": [
+    {
+      "scene": 1,
+      "title": "Cảnh 1 (0–10s): HOOK BÙNG NỔ (THÁCH ĐỐ / SAI LẦM / 3 TRIỆU CHỨNG / REP CMT POSTFULLY)",
+      "purpose": "Giữ chân ngay 2 giây đầu bằng lời thách đố tự tin, cảnh báo sai lầm, điểm danh triệu chứng hoặc đọc CMT khách 'trách yêu'/tâm sự rồi chuyển mượt sang nỗi đau.",
+      "camera": "Medium close-up ngang ngực sau bàn tư vấn, diễn xuất tay & ánh mắt khớp đúng từng khung kịch bản."
+    },
+    {
+      "scene": 2,
+      "title": "Cảnh 2 (10–20s): ĐÀO SÂU NỖI ĐAU & TRAO GIẢI PHÁP CHÍNH HÃNG",
+      "purpose": "[0.0-3.4s] Nối tiếp hậu quả nếu để tình trạng kéo dài -> [3.4-6.8s] Nâng sản phẩm giới thiệu giải pháp chăm sóc từ gốc -> [6.8-10.0s] Nêu cơ chế hỗ trợ cốt lõi.",
+      "camera": "Giữ nguyên khung hình & ánh sáng Cảnh 1, nâng nhẹ lọ/hộp sản phẩm ngang ngực chỉ vào nhãn + hiện Slide góc trên trái."
+    },
+    {
+      "scene": 3,
+      "title": "Cảnh 3 (20–30s): BẢNG THÀNH PHẦN VÀNG & ĐỘ LÀNH TÍNH AN TOÀN",
+      "purpose": "[0.0-3.5s] Kể tên các chiết xuất thảo mộc/hoạt chất quý -> [3.5-7.0s] Nêu định lượng chuẩn trên bao bì -> [7.0-10.0s] Khẳng định độ lành tính, êm dịu dùng lâu dài.",
+      "camera": "Chuyên gia đếm ngón tay phân tích thành phần đĩnh đạc kết hợp Slide Infographic thành phần góc trên trái."
+    },
+    {
+      "scene": 4,
+      "title": "Cảnh 4 (30–40s): BÁN HÀNG — PHẢN HỒI KHÁCH KHEN NỨC NỞ, NEO GIÁ TRỢ GIÁ & CHỐT GIỎ HÀNG",
+      "purpose": "[0.0-3.3s] Hướng dẫn liều dùng & quy cách dôi tiết kiệm -> [3.3-6.9s] Nhắc khách phản hồi tích cực khen nức nở + mức trợ giá hời hôm nay -> [6.9-10.0s] Chốt bấm giỏ hàng góc trái.",
+      "camera": "Chuyên gia giữ thần thái tươi tắn rạng rỡ, phấn khởi, giàu năng lượng & cuốn hút (không nhăn mày, không cau có, không cười thành tiếng), nói rõ ràng dứt khoát và chỉ tay về góc trái màn hình rồi chuyển cảnh ngay."
+    }
+  ],
+  "background_presets": [
+    {
+      "id": "ke_thao_duoc_dong_y",
+      "style": "Phòng Tư Vấn Kệ Thảo Dược & TPCN Đông - Tây Y",
+      "demo_image": "01_bg_ke_thao_duoc_dong_y.jpg",
+      "outfit_en": "wearing a crisp neat light sky-blue short-sleeve collared button-down shirt and a classic silver wristwatch",
+      "setting_en": "seated comfortably behind a clean natural oak consultation table in a bright, warm Vietnamese herbal and health supplement consultation room, with tall wooden shelves behind him neatly organized with colorful herbal tea boxes, traditional wellness supplement boxes, and red-and-gold health gift boxes softly in focus"
+    },
+    {
+      "id": "phong_tra_duoc_lieu",
+      "style": "Phòng Dược Liệu Hũ Thủy Tinh Thảo Mộc Truyền Thống",
+      "demo_image": "02_bg_phong_tra_duoc_lieu.jpg",
+      "outfit_en": "wearing a crisp neat light sky-blue short-sleeve collared button-down shirt and a classic silver wristwatch",
+      "setting_en": "seated behind a wooden consultation table with a tidy dark-grey felt table mat in a traditional Vietnamese Oriental herbal wellness studio, with wooden shelves behind him holding clear glass apothecary jars filled with dried ginseng, turmeric slices, lotus seeds, and medicinal herbs beside a soft mint-blue curtain"
+    },
+    {
+      "id": "ke_go_meo_than_tai_tra",
+      "style": "Phòng Khách Kệ Gỗ Sáng, Mèo Thần Tài & Bàn Trà Ấm Cúng",
+      "demo_image": "03_bg_quay_duoc_si_hien_dai.jpg",
+      "outfit_en": "wearing a crisp neat light sky-blue short-sleeve collared button-down casual shirt and a classic silver wristwatch (strictly everyday civilian attire, NO white coat)",
+      "setting_en": "seated behind a warm dark-wood slatted tea tray table in a cozy Vietnamese home tea and herbal room, with light-wood display shelves behind him holding herbal tea boxes, a lucky beckoning cat figurine, and fresh green indoor bamboo stalks softly in focus"
+    },
+    {
+      "id": "ban_tra_go_chuyen_gia",
+      "style": "Góc Bàn Trà Gỗ & Kệ Thảo Mộc Gia Đình Ấm Cúng",
+      "demo_image": "04_bg_ban_tra_go_chuyen_gia.jpg",
+      "outfit_en": "wearing a neat light sky-blue short-sleeve collared polo shirt and a classic silver wristwatch (strictly everyday civilian attire, NO white coat)",
+      "setting_en": "seated behind a polished wooden table with a carved rosewood tea tray in a warm Vietnamese home living-room tea corner, with warm backlit wooden shelves of herbal tea boxes, trailing green pothos plants, and warm brown curtains behind him"
+    }
+  ],
+  "sample_products": [
+    {
+      "product_id": "1738158146037843775",
+      "name": "DrVitality Viên Uống Hỗ Trợ Thanh Lọc Gan 60 Viên Nén (Kế Sữa, Nghệ, Sắn Dây, Axit Amin)",
+      "sub_type": "Thực Phẩm Bảo Vệ Sức Khoẻ Gan • Đa Dạng 6 Khung Kịch Bản AI & Sticker Postfully"
+    }
+  ],
+  "demo_video_caption": "Demo #007 V2: DrVitality Hỗ Trợ Thanh Lọc Gan — 6 Khung Kịch Bản AI + Sticker CMT Postfully + Voice Liền Mạch (1080p 60FPS)",
+  "role_skill_file": "ROLE_SKILL.md",
+  "ai_agent_command_example": "Tạo video cho sản phẩm 1738158146037843775 theo template 007",
+  "demo_project_ids": [
+    "1738158146037843775"
+  ]
+}

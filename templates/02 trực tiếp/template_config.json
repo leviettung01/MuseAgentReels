@@ -1,0 +1,16 @@
+{
+  "code": "02",
+  "id": "truc_tiep",
+  "name": "02 trực tiếp",
+  "category": "Đa ngành — Bán Hàng Trực Tiếp (Sức khỏe, Làm đẹp & Đời sống)",
+  "scenes_per_video": 5,
+  "scene_duration_sec": 10,
+  "video_aspect": "9:16",
+  "continuity_mode": "anchor_locked",
+  "has_subtitles": true,
+  "default_subtitle": "SUB-002",
+  "overlay_layout": "top_left_compact",
+  "enable_comment_card": false,
+  "enable_health_disclaimer": false,
+  "description": "Bộ 20 công thức Bán Hàng Trực Tiếp chắt lọc từ 20 video tinh hoa (tổng >16,6 triệu view, gồm top 7.25M, 3.83M, 3.79M, 785K, 706K, 137K view): đầy đủ khung kịch bản, từ ngữ đắt giá, chiến thuật tâm lý, cử chỉ, ánh mắt, thần thái, nhịp giọng & bối cảnh chuyên gia."
+}

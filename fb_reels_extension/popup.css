@@ -1,0 +1,28 @@
+* { box-sizing: border-box; font-family: "Segoe UI", system-ui, sans-serif; }
+body { margin: 0; width: 340px; background: #0b1220; color: #e2e8f0; }
+.wrap { padding: 14px; }
+.hdr { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+.logo { width: 32px; height: 32px; border-radius: 8px; background: linear-gradient(135deg, #0ea5e9, #6366f1); display: flex; align-items: center; justify-content: center; font-weight: 800; color: #fff; font-size: 16px; }
+.hdr-txt { flex: 1; }
+.title { font-size: 14px; font-weight: 700; color: #f8fafc; }
+.sub { font-size: 11px; color: #94a3b8; }
+.pill { font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 999px; letter-spacing: .4px; }
+.pill.on { background: rgba(16,185,129,.18); color: #34d399; border: 1px solid rgba(16,185,129,.4); }
+.pill.off { background: rgba(239,68,68,.18); color: #f87171; border: 1px solid rgba(239,68,68,.4); }
+.pill.busy { background: rgba(245,158,11,.2); color: #fbbf24; border: 1px solid rgba(245,158,11,.45); }
+.field { margin-bottom: 9px; }
+.field label { display: block; font-size: 11px; color: #94a3b8; margin-bottom: 4px; }
+.field input { width: 100%; background: #111c33; border: 1px solid #24324d; color: #f1f5f9; border-radius: 7px; padding: 7px 9px; font-size: 12.5px; outline: none; }
+.field input:focus { border-color: #38bdf8; }
+.chk { display: flex; align-items: center; gap: 6px; font-size: 12px; color: #cbd5e1; margin: 8px 0 12px; cursor: pointer; }
+.btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
+.btn { border: 1px solid #2a3a58; background: #16223a; color: #e2e8f0; border-radius: 7px; padding: 8px 10px; font-size: 12px; font-weight: 600; cursor: pointer; }
+.btn:hover { filter: brightness(1.12); }
+.btn.primary { background: #2563eb; border-color: #3b82f6; color: #fff; }
+.btn.cyan { background: #0284c7; border-color: #0ea5e9; color: #fff; }
+.btn.ghost { background: transparent; color: #93c5fd; }
+.btn.full { width: 100%; }
+.log-title { font-size: 11px; color: #94a3b8; margin: 12px 0 5px; font-weight: 600; }
+.log-box { background: #070c16; border: 1px solid #1e293b; border-radius: 7px; padding: 7px 8px; height: 130px; overflow-y: auto; font-size: 11px; line-height: 1.45; color: #cbd5e1; font-family: Consolas, monospace; }
+.log-box .warn { color: #fbbf24; }
+.log-box .error { color: #f87171; }

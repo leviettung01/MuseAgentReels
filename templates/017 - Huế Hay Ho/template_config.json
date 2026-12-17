@@ -1,0 +1,142 @@
+{
+  "code": "017",
+  "id": "hue_hay_ho",
+  "folder_name": "017 - Huế Hay Ho",
+  "name": "017 - Huế Hay Ho",
+  "subtitle": "Kiểm tra giá thực tế SP • Neo giá đầu bài → Cách dùng ví von dân dã → So sánh tương phản → Chốt trợ giá giới hạn (bỏ miễn phí ship)",
+  "badge": "017 • GIÁ + CÔNG NĂNG",
+  "category": "Sức khỏe & Làm đẹp",
+  "description": "Template kịch bản 017 - Huế Hay Ho (Giá + Công năng): Tự động kiểm tra giá bán thực tế của từng sản phẩm để neo mức giá đúng ở Phần 1 & Phần 4 (ví dụ chưa tới 50k / dưới 100k / chưa tới 150k / hơn 100k...). Kết hợp công thức lõi: (1) Mở đầu neo giá thực tế + tình trạng quen thuộc; (2) Hướng dẫn dùng chi tiết + liều lượng + ví von dân dã dễ hình dung; (3) Liệt kê dồn dập tình huống sinh hoạt + phân biệt cảm giác thật (thấm sâu vs nóng rát ngoài da); (4) Chốt trợ giá & giới hạn thời gian hôm nay (TUYỆT ĐỐI BỎ 'miễn phí ship'/'freeship' và các từ vi phạm y khoa/chính sách TikTok).",
+  "default_videos_per_character": 1,
+  "preferred_character_keys": [
+    "nv1",
+    "nv2",
+    "nv3",
+    "nv4"
+  ],
+  "character_assignment_rule": "distinct_character_and_outfit_per_product",
+  "one_character_per_product": true,
+  "only_preferred_characters": false,
+  "scenes_per_video": 4,
+  "scene_duration_sec": 10,
+  "video_aspect": "9:16",
+  "image_resolution": "2K (1536x2752)",
+  "video_resolution": "1080p • 30 FPS",
+  "skip_thumbnail": true,
+  "use_first_frame_i2v": true,
+  "use_ai_script": true,
+  "enable_comment_hook": false,
+  "postprocess_speech_continuity": true,
+  "max_internal_pause_sec": 0.14,
+  "speech_tempo": 1.0,
+  "playback_speed": 1.22,
+  "trim_scene_silence": true,
+  "overlay_layout": "top_left_compact",
+  "overlay_box_size": 310,
+  "enable_health_disclaimer": true,
+  "randomize_health_disclaimer": true,
+  "health_disclaimer_text": "Tác dụng trải nghiệm sản phẩm là của chính tôi.\nKết quả với mỗi người dùng có thể khác nhau.",
+  "health_disclaimer_pool": [
+    "Tác dụng trải nghiệm sản phẩm là của chính tôi.\nKết quả với mỗi người dùng có thể khác nhau.",
+    "Trải nghiệm thực tế từ cá nhân người dùng.\nKết quả nhanh hay chậm tùy cơ địa mỗi người.",
+    "Chia sẻ dựa trên cảm nhận cá nhân và thông tin bao bì.\nHiệu quả tùy thuộc vào cơ địa của mỗi người."
+  ],
+  "has_subtitles": true,
+  "tags": [
+    "017 - Huế Hay Ho",
+    "Giá + Công năng",
+    "Auto kiểm tra giá SP",
+    "Bỏ miễn phí ship",
+    "Nối mượt không khoảng trống"
+  ],
+  "script_structure": {
+    "parts_count": 4,
+    "target_chars_per_part": 195,
+    "char_range_per_part": [
+      185,
+      200
+    ],
+    "price_sync_rule": "Bắt buộc kiểm tra giá bán thực tế của sản phẩm (product.price) trước khi viết: dưới 50k -> 'chưa đến 50 cành'; dưới 100k -> 'chưa tới 100 cành'; 100k-150k -> 'chưa tới 150 cành'; 150k-200k -> 'chưa tới 200 cành'; trên 200k -> nói khoảng giá gần nhất thực tế (tuyệt đối không bịa sai giá).",
+    "addressing": "em / các bác",
+    "tone": "Mộc mạc, gần gũi, đời thường như chia sẻ trải nghiệm thật; tươi tắn nhưng nghiêm túc (không cười mỉm/cười nhẹ/cười tủm); nói rõ ràng dứt khoát và dứt câu nối thẳng cảnh sau không khoảng trống.",
+    "forbidden_words": [
+      "miễn phí ship",
+      "freeship",
+      "free ship",
+      "khắc tinh",
+      "thoái hóa",
+      "tức thì",
+      "cơn đau ngay tức thì",
+      "bệnh",
+      "bệnh lý",
+      "bệnh tật",
+      "điều trị",
+      "chữa trị",
+      "chữa khỏi",
+      "chữa",
+      "đặc trị",
+      "khỏi hẳn",
+      "thuốc",
+      "cam kết",
+      "tuyệt đối",
+      "100%",
+      "nhất",
+      "số 1",
+      "tốt nhất",
+      "rẻ nhất",
+      "vĩnh viễn",
+      "trị dứt điểm",
+      "ép giá",
+      "công dụng thần kỳ",
+      "giỏ hàng vàng"
+    ],
+    "parts": [
+      {
+        "part": 1,
+        "title": "Mở đầu neo giá thực tế + Tình trạng quen thuộc",
+        "rule": "Kiểm tra đúng giá sản phẩm trước khi viết. Mở đầu giữ chân bằng mức giá thực tế ('Chưa đến [giá SP] cành...') kết hợp ngay tình trạng khó chịu quen thuộc trong sinh hoạt (sáng dậy cứng mỏi, khó chịu...)."
+      },
+      {
+        "part": 2,
+        "title": "Hướng dẫn dùng chi tiết + Ví von dân dã",
+        "rule": "Nêu rõ cách dùng dễ hình dung (liều lượng nhỏ gọn, thao tác đơn giản tầm 30 giây...) kèm hình ảnh ví von dân dã tự nhiên (cảm giác nhẹ hẳn, mềm dịu dễ chịu...) giúp người nghe dễ mường tượng trải nghiệm."
+      },
+      {
+        "part": 3,
+        "title": "Liệt kê dồn dập + So sánh tương phản cảm giác thật",
+        "rule": "Liệt kê dồn dập nhiều tình huống sinh hoạt hằng ngày (vùng cổ vai, thắt lưng, tay chân lạnh, trằn trọc khó ngủ...) và so sánh tương phản cảm giác thật (thấm dịu êm ái bên trong, khác hẳn kiểu râm ran khó chịu bên ngoài)."
+      },
+      {
+        "part": 4,
+        "title": "Chốt trợ giá theo giá sản phẩm & Tính thời điểm (KHÔNG miễn phí ship)",
+        "rule": "Nhắc lại mức trợ giá theo đúng giá thực tế sản phẩm trên giỏ hàng góc trái, nhấn mạnh giá này chỉ áp dụng trong hôm nay và có thể thay đổi khi kết thúc chương trình, kết thúc bằng đúng câu 'các bác bấm vào giỏ tham khảo luôn nhé'. TUYỆT ĐỐI không nhắc 'miễn phí ship' hay 'freeship'."
+      }
+    ]
+  },
+  "scene_breakdown": [
+    {
+      "scene": 1,
+      "title": "Phần 1 (0–10s): Neo giá thực tế SP + Tình trạng quen thuộc",
+      "purpose": "Mở đầu bằng đúng khoảng giá thực tế của sản phẩm + tình trạng khó chịu quen thuộc ngay 2s đầu.",
+      "camera": "Medium close-up cầm sản phẩm ngang ngực, thần thái tươi tắn rạng rỡ, phấn khởi, giàu năng lượng (không nhăn mày, không cười thành tiếng), nói dứt khoát và nối liền mạch không khoảng trống sang Cảnh 2."
+    },
+    {
+      "scene": 2,
+      "title": "Phần 2 (10–20s): Cách dùng cụ thể & Ví von dân dã",
+      "purpose": "Mô tả liều lượng nhỏ, thao tác đơn giản và hình ảnh ví von dân dã dễ hình dung cảm giác dịu êm.",
+      "camera": "Đưa sản phẩm gần ống kính minh họa liều lượng/cách thoa, biểu cảm tập trung nghiêm túc, dứt chữ chuyển cảnh liền ngay."
+    },
+    {
+      "scene": 3,
+      "title": "Phần 3 (20–30s): Liệt kê tình huống + So sánh tương phản",
+      "purpose": "Kể dồn dập nhiều tình huống thực tế và phân biệt cảm giác dịu sâu bên trong khác hẳn kiểu rát bề mặt.",
+      "camera": "Đếm nhịp trên tay dứt khoát theo từng tình huống, giữ thần thái tươi nghiêm túc, nối liền không khoảng trống sang Cảnh 4."
+    },
+    {
+      "scene": 4,
+      "title": "Phần 4 (30–40s): Chốt trợ giá hôm nay & Giỏ trái (Bỏ miễn phí ship)",
+      "purpose": "Nhắc mức trợ giá thực tế của sản phẩm hôm nay, lưu ý giá có thể thay đổi khi hết ưu đãi và chốt câu 'các bác bấm vào giỏ tham khảo luôn nhé' kèm chỉ giỏ hàng bên trái.",
+      "camera": "Thần thái tươi tắn rạng rỡ, phấn khởi, giàu năng lượng & cuốn hút (không nhăn mày, không cau có, không cười thành tiếng), chỉ dứt khoát góc trái màn hình."
+    }
+  ]
+}
